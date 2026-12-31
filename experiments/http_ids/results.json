@@ -1,0 +1,45 @@
+{
+  "tiktoken": "0.14.0",
+  "tokens": {
+    "o200k_base": {
+      "1_events_1_ids": {
+        "jsonl": 66,
+        "schema": 105,
+        "inline_ids": 125,
+        "external_ids": 100
+      },
+      "1000_events_1000_ids": {
+        "jsonl": 63524,
+        "schema": 27212,
+        "inline_ids": 29618,
+        "external_ids": 10091
+      },
+      "3000_events_1000_ids": {
+        "jsonl": 190572,
+        "schema": 81484,
+        "inline_ids": 49620,
+        "external_ids": 30093
+      }
+    },
+    "cl100k_base": {
+      "1_events_1_ids": {
+        "jsonl": 65,
+        "schema": 104,
+        "inline_ids": 124,
+        "external_ids": 99
+      },
+      "1000_events_1000_ids": {
+        "jsonl": 62480,
+        "schema": 27182,
+        "inline_ids": 29573,
+        "external_ids": 10090
+      },
+      "3000_events_1000_ids": {
+        "jsonl": 187440,
+        "schema": 81396,
+        "inline_ids": 49575,
+        "external_ids": 30092
+      }
+    }
+  }
+}
