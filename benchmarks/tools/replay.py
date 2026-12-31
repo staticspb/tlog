@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 
-LAB = Path(__file__).resolve().parents[1] / "examples" / "lab"
+LAB = Path(__file__).resolve().parents[2] / "examples" / "lab"
 CASES = {
     "gateway": (8, "504"),
     "services": (8, "DB_LOST"),
@@ -77,7 +77,7 @@ def replay(exe, data, line):
 def check(exe):
     if set(CASES) != {f.stem for f in LAB.glob("*.log")}:
         raise ValueError("fixture list drift")
-    guide = (LAB.parents[1] / "docs/lab.md").read_text(encoding="utf8")
+    guide = (LAB.parent / "README.md").read_text(encoding="utf8")
     for name, (line, tag) in CASES.items():
         data = (LAB / (name + ".log")).read_bytes()
         signal = tag.encode()

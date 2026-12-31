@@ -1,9 +1,9 @@
 """Render the direct logging comparison from reviewed trials, offline."""
 import json
 import statistics
-from pipeline import CASES, PATHS, REPEATS, HERE, SOURCE, fingerprint
+from .pipeline import CASES, PATHS, REPEATS, HERE, SOURCE, fingerprint
 
-report = json.loads((HERE / "pipeline.json").read_text(encoding="utf8"))
+report = json.loads((HERE.parent / "data/pipeline.json").read_text(encoding="utf8"))
 cases = report["cases"]
 
 

@@ -10,7 +10,7 @@ CASES = {"single": 1, "short": 10, "orders": 1000, "nested": 128, "immediate": 1
 PATHS = ("json", "staged", "direct", "previous")
 ENCODINGS = ("o200k_base", "cl100k_base")
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "examples/compare/main.go"
+SOURCE = HERE.parents[1] / "examples/compare/main.go"
 # Count completed batches, normalized by events. The staged immediate
 # path allocates a fresh parser per event and is checked for content only.
 REPEATS = {
@@ -135,11 +135,11 @@ if __name__ == "__main__":
         parser.error("use --previous and --output together")
     else:
         samples = verify(args.current.resolve())
-        guide = (HERE.parent / "docs/logging.md").read_text(encoding="utf8")
+        guide = (HERE.parents[1] / "docs/logging.md").read_text(encoding="utf8")
         if (samples["short"]["direct"].decode() not in guide
                 or samples["short"]["json"].decode().splitlines()[6] not in guide):
             raise ValueError("stale example in logging guide")
-        saved = json.loads((HERE / "pipeline.json").read_text(encoding="utf8"))
+        saved = json.loads((HERE.parent / "data/pipeline.json").read_text(encoding="utf8"))
         for name, forms in samples.items():
             for path, raw in forms.items():
                 row = saved["cases"][name][path]

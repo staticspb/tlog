@@ -21,7 +21,9 @@ def require(value, message):
 
 
 def docs():
-    for doc in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
+    for doc in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md"), *ROOT.glob("examples/**/*.md"),
+                *ROOT.glob("benchmarks/*.md"), *ROOT.glob("benchmarks/guides/*.md"),
+                *ROOT.glob("benchmarks/evaluation/*.md")]:
         text = doc.read_text(encoding="utf8")
         if doc.name == "AGENTS.md":
             sections = re.findall(r"^## .+$", text, re.M)
@@ -42,11 +44,11 @@ def smoke(exe, folder):
 
     for s in ("--session", "--strategy", "--tokenizer", "--new", "--batch-lines", "verify"):
         require(s.encode() in cli("--help"), f"help missing {s}")
-    sample = cli("examples/repeated.log").decode()
+    sample = cli("examples/quickstart/repeated.log").decode()
     require(sample in Path("README.md").read_text(encoding="utf8"), "README view drift")
     tail = b"X" * 8192
     require(cli("show", "--lines", "2", data=b"start\n" + tail) == tail, "final full buffer")
-    require(json.loads(cli("stats", "examples/events.jsonl"))["version"] == 1, "stats schema")
+    require(json.loads(cli("stats", "examples/quickstart/events.jsonl"))["version"] == 1, "stats schema")
     ansi = (b"\x1b[31mFAIL\x1b[0m progress=0\rprogress=1 ~a\n" * 64) + b"ERROR req=A status=504\n"
     coded = cli("--strategy", "ansi", data=ansi)
     require(coded.startswith(b"@t ansi L1-65 ") and b"\x1b" not in coded
@@ -56,7 +58,7 @@ def smoke(exe, folder):
     cli("verify", data=arc)
     require(cli("unpack", data=arc) == b, "round trip")
     log = Path(folder) / "新しい.log"
-    lines = Path("examples/retry.log").read_bytes().splitlines(keepends=True)
+    lines = Path("examples/quickstart/retry.log").read_bytes().splitlines(keepends=True)
     chunks = [b"".join(lines[:3]), b"", b"", lines[3] + lines[4][:9], lines[4][9:]]
     for chunk, count in zip(chunks, [3, 0, 0, 1, 1]):
         with log.open("ab") as f:
@@ -72,9 +74,9 @@ def smoke(exe, folder):
     evidence = cli(data=stress)
     require(evidence.count(rare) == 1 and cli("show", "--lines", "500000", data=stress) == rare,
             "rare event missing or out of position")
-    run(sys.executable, "evaluation/tasks.py", exe)
-    run(sys.executable, "benchmarks/replay.py", exe)
-    run(sys.executable, "benchmarks/stream.py", exe, "--count", "2", "--output",
+    run(sys.executable, "benchmarks/evaluation/tasks.py", exe)
+    run(sys.executable, "benchmarks/tools/replay.py", exe)
+    run(sys.executable, "benchmarks/tools/stream.py", exe, "--count", "2", "--output",
         Path(folder) / "smoke.json")
 
 
@@ -90,5 +92,5 @@ if __name__ == "__main__":
         smoke(exe, folder)
         compare = Path(folder) / "compare.exe"
         run("go", "build", "-trimpath", "-o", compare, "./examples/compare")
-        run(sys.executable, "benchmarks/pipeline.py", compare, "--cli", exe)
+        run(sys.executable, "benchmarks/tools/pipeline.py", compare, "--cli", exe)
     print("Documentation, tests, CLI and incremental smoke checks passed.")

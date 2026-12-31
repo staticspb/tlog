@@ -34,11 +34,11 @@ func TestCLI(t *testing.T) {
 	if _, err := os.Stat(path + ".bad"); !os.IsNotExist(err) {
 		t.Fatal(err)
 	}
-	if cli(t, 0, "", "show", "../../examples/retry.log", "--lines", "5") != "gateway req=A attempt=3 region=us status=200\n" {
+	if cli(t, 0, "", "show", "../../examples/quickstart/retry.log", "--lines", "5") != "gateway req=A attempt=3 region=us status=200\n" {
 		t.Fatal("wrong source line")
 	}
 	var m map[string]any
-	if json.Unmarshal([]byte(cli(t, 0, "", "stats", "--json", "../../examples/events.jsonl")), &m) != nil || m["input_tokens"] != float64(200) || m["output_tokens"] != float64(98) {
+	if json.Unmarshal([]byte(cli(t, 0, "", "stats", "--json", "../../examples/quickstart/events.jsonl")), &m) != nil || m["input_tokens"] != float64(200) || m["output_tokens"] != float64(98) {
 		t.Fatal(m)
 	}
 	cli(t, 2, "", "--missing")

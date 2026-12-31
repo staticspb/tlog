@@ -29,9 +29,9 @@ Keep TLOG provisional. [Terminal session recording](https://scribery.github.io/t
 
 ## When does an ID dictionary help?
 
-The [probe](../experiments/http_ids/probe.py) emits deterministic, minified ASCII JSON Lines with an LF after each record. Each group of 1,000 events contains 990 successes and ten HTTP 504 responses. The first timeout is event 50. The larger case repeats the same 1,000 IDs across three passes. It models ID reuse, without modeling a retry outcome.
+The [probe](../benchmarks/experiments/http_ids/probe.py) emits deterministic, minified ASCII JSON Lines with an LF after each record. Each group of 1,000 events contains 990 successes and ten HTTP 504 responses. The first timeout is event 50. The larger case repeats the same 1,000 IDs across three passes. It models ID reuse, without modeling a retry outcome.
 
-The four texts are the original, a literal template with ordered values, the same structure with an embedded ID table, and a view with a separate ID table. Counts include the instructions, template and any inline table. Each entire string is encoded once as ordinary text. Assertions reconstruct all generated records exactly, using the separate table only for the final variant. The table below transcribes the [saved counts](../experiments/http_ids/results.json).
+The four texts are the original, a literal template with ordered values, the same structure with an embedded ID table, and a view with a separate ID table. Counts include the instructions, template and any inline table. Each entire string is encoded once as ordinary text. Assertions reconstruct all generated records exactly, using the separate table only for the final variant. The table below transcribes the [saved counts](../benchmarks/experiments/http_ids/results.json).
 
 | Encoding | Events | Unique IDs | JSONL | Template | Inline IDs | External IDs, view only |
 |---|---:|---:|---:|---:|---:|---:|
@@ -52,7 +52,7 @@ Use Python 3.10+ in an isolated environment. The recorded run used Python 3.14 o
 
 ```sh
 python -m pip install tiktoken==0.14.0
-python experiments/http_ids/probe.py
+python benchmarks/experiments/http_ids/probe.py
 ```
 
 Compare parsed JSON with the saved counts. Keep assertions enabled. The research dependency is separate from the future CLI.

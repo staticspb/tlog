@@ -22,17 +22,17 @@ def package(target, dest):
         subprocess.run(["go", "build", "-trimpath", "-buildvcs=false", "-ldflags", "-s -w",
                         "-o", binary, "./cmd/tlog"], cwd=ROOT, env=env, check=True)
         paths = ["LICENSE", "THIRD_PARTY.md", "README.md", "AGENTS.md",
-                 "docs/portable.md", "docs/spec.md", "docs/benchmarks.md", "docs/corpora.md",
-                 "examples/repeated.log", "examples/events.jsonl", "examples/retry.log"]
-        paths.extend(["docs/lab.md", "docs/field.md", "docs/logging.md"])
+                 "docs/portable.md", "docs/spec.md", "benchmarks/guides/cli.md", "benchmarks/guides/corpora.md",
+                 "examples/quickstart/repeated.log", "examples/quickstart/events.jsonl", "examples/quickstart/retry.log"]
+        paths.extend(["examples/README.md", "benchmarks/README.md", "benchmarks/guides/field.md", "docs/logging.md"])
         paths.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "examples/lab").glob("*.log")))
         files = [(x, (ROOT / x).read_bytes()) for x in paths]
         orders = subprocess.check_output(
             ["go", "run", "./examples/compare", "-case", "orders", "-path", "json"], cwd=ROOT)
-        report = json.loads((ROOT / "benchmarks/pipeline.json").read_text(encoding="utf8"))
+        report = json.loads((ROOT / "benchmarks/data/pipeline.json").read_text(encoding="utf8"))
         if hashlib.sha256(orders).hexdigest() != report["cases"]["orders"]["json"]["sha256"]:
             raise ValueError("stale orders fixture")
-        files.append(("examples/orders.jsonl", orders))
+        files.append(("examples/quickstart/orders.jsonl", orders))
         files += [(name, binary.read_bytes()), ("START.md", (ROOT / "docs/portable.md").read_bytes())]
         with zipfile.ZipFile(path, "w") as archive:
             for label, data in files:

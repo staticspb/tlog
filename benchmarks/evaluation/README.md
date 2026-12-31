@@ -1,6 +1,6 @@
 # Diagnostic tasks
 
-Run `python evaluation/tasks.py ./tlog.exe` for a structural smoke check. Three synthetic inputs cover retry recovery, a success on a different request and a single exceptional HTTP status. A null model and empty attempt list are intentional. This check proves neither comprehension nor accuracy.
+Run `python benchmarks/evaluation/tasks.py ./tlog.exe` for a structural smoke check. Three synthetic inputs cover retry recovery, a success on a different request and a single exceptional HTTP status. A null model and empty attempt list are intentional. This check proves neither comprehension nor accuracy.
 
 To evaluate a trusted, already configured offline model, add `--runner LOCAL_ADAPTER.py --model "revision and fixed settings"`. The adapter is a local Python program reading one UTF-8 prompt on stdin and returning one JSON answer on stdout. Use independent contexts and identical decoding settings. Never use a remote provider or real logs with this harness. The adapter receives no answer key. Run it in a separate isolated environment if it has access to tools.
 

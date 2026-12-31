@@ -13,8 +13,8 @@ from pathlib import Path
 
 import tiktoken
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "experiments"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "benchmarks/experiments"))
 from corpus.check import load
 from http_ids.probe import case
 
@@ -61,7 +61,7 @@ def inputs(folder):
 
 
 def compare(data, node_dir):
-    src = (ROOT / "benchmarks/compare.mjs").read_text("utf8")
+    src = (ROOT / "benchmarks/baselines/compare.mjs").read_text("utf8")
     command = ["node", "--input-type=module", "--eval", src]
     outputs = json.loads(subprocess.check_output(command, input=data, cwd=node_dir))
     rows = [json.loads(line) for line in data.splitlines()]

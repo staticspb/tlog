@@ -10,7 +10,9 @@ __pycache__/
 /.cache/
 /.tlog/
 /datasets/
-/benchmarks/node_modules/
+/benchmarks/baselines/node_modules/
 /demo-state/
 /demo.log
 /restored.log
+/compare.exe
+/compare

@@ -6,11 +6,11 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def cases():
-    base = (ROOT / "examples/retry.log").read_text("utf8")
+    base = (ROOT / "examples/quickstart/retry.log").read_text("utf8")
     retry = ("For request A give the first HTTP 504 line, total 504 count and "
              "first subsequent 200 line. Return only JSON with integers "
              "in fields first, failures and recovery. Use null for no recovery.")
@@ -18,7 +18,7 @@ def cases():
     for n, data, success in [("retry", base, 53),
                              ("unrelated", base.replace("req=A attempt=3", "req=B attempt=3"), None)]:
         yield n, padding + data, retry, dict(first=49, failures=2, recovery=success)
-    rows = (ROOT / "examples/events.jsonl").read_text("utf8")
+    rows = (ROOT / "examples/quickstart/events.jsonl").read_text("utf8")
     yield "outlier", rows, ("Find the first HTTP 504 and its request ID. Return JSON "
                             "with integer fields line and request_id."), dict(line=7, request_id=106)
 

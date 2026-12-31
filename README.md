@@ -2,6 +2,8 @@
 
 Shrink repeated log lines for an AI agent while keeping the original evidence easy to find. Local Go library and CLI, currently a development preview.
 
+[Examples](examples/README.md) · [Benchmark guide](benchmarks/README.md) · [Go integration](docs/logging.md) · [Format and guarantees](docs/spec.md) · [Portable setup](docs/portable.md)
+
 | What you have | Where to start |
 |---|---|
 | Existing logs | Run `./tlog.exe stats FILE --json` on a sample up to 1 MiB. Check a rare event with `show`. |
@@ -9,7 +11,7 @@ Shrink repeated log lines for an AI agent while keeping the original evidence ea
 | A growing file | [Read only new events](#read-only-new-events) and keep the session generation. |
 | A per-event JSON consumer | Keep JSON at the destination. Give an agent a separate view of retained logs. |
 
-Eight identical heartbeats followed by a timeout and a successful retry become three lines. Try [the input](examples/repeated.log).
+Eight identical heartbeats followed by a timeout and a successful retry become three lines. Try [the input](examples/quickstart/repeated.log).
 
 ```text
 @t repeat L1-8 x8 INFO worker heartbeat queue=orders
@@ -25,9 +27,9 @@ INFO req=A status=200
 | CI, 12 prior holdout projects | 353,263 | 309,735 | 12.32% |
 | All 50 inputs | 1,540,176 | 1,228,045 | 20.27% |
 
-Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 6.07%. The suite includes overlapping representations. See [results and limitations](docs/benchmarks.md). No model accuracy measurements yet.
+Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 6.07%. The suite includes overlapping representations. See [results and limitations](benchmarks/guides/cli.md). No model accuracy measurements yet.
 
-Across 78 [additional public samples](docs/field.md) from Elasticsearch, Sock Shop and Android, the default saved 25.51% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 27.76% in dev.3. These samples are separate from the table above.
+Across 78 [additional public samples](benchmarks/guides/field.md) from Elasticsearch, Sock Shop and Android, the default saved 25.51% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 27.76% in dev.3. These samples are separate from the table above.
 
 For 1,000 synthetic Go requests, the direct handler used **21,068 instead of 39,999 tokens** (47.33% saved with o200k_base). Direct and staged compression produced identical bytes. Median times were 263 ns/event for plain JSON, 373 for direct TLOG and 1,189 for JSON followed by TLOG. Flushing every event saved zero tokens. See the [Go comparison and reproduction guide](docs/logging.md) for conditions, verification and trade-offs.
 <!-- /measurements -->
@@ -40,10 +42,10 @@ Install Go 1.26 or newer. The first build downloads modules. Runtime works offli
 
 ```sh
 go build -o tlog.exe ./cmd/tlog
-./tlog.exe examples/repeated.log
-./tlog.exe stats examples/events.jsonl --json
-./tlog.exe show examples/retry.log --lines 3-5
-./tlog.exe pack examples/retry.log -o sample.tlog
+./tlog.exe examples/quickstart/repeated.log
+./tlog.exe stats examples/quickstart/events.jsonl --json
+./tlog.exe show examples/quickstart/retry.log --lines 3-5
+./tlog.exe pack examples/quickstart/retry.log -o sample.tlog
 ./tlog.exe verify sample.tlog
 ./tlog.exe unpack sample.tlog -o restored.log
 ```
@@ -54,7 +56,7 @@ The view preserves occurrence order. It groups adjacent repeats and homogeneous 
 
 Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
 
-A `@t dict` block defines aliases such as `~a` once and keeps one body line per source line. Use `--strategy dict` to isolate the dictionary, or `--strategy basic` to skip its CPU and memory overhead while keeping the previous automatic strategies. Default mode tries a dictionary on ungrouped safe text. Exact mode also tries it on mixed groups. See [the paired comparison](docs/field.md) for results and costs.
+A `@t dict` block defines aliases such as `~a` once and keeps one body line per source line. Use `--strategy dict` to isolate the dictionary, or `--strategy basic` to skip its CPU and memory overhead while keeping the previous automatic strategies. Default mode tries a dictionary on ungrouped safe text. Exact mode also tries it on mixed groups. See [the paired comparison](benchmarks/guides/field.md) for results and costs.
 
 For colorized CI output, automatic mode can replace repeated terminal commands with printable aliases. Each `@t ansi` block defines its own mapping. Literal tildes are doubled. Use `--strategy ansi` to compare this candidate with safe text alone. The archive still stores every original byte.
 
@@ -62,7 +64,7 @@ The counter treats log text as ordinary input. The CLI includes a compatibility 
 
 ## Try different formats
 
-The [inspection lab](docs/lab.md) has 16 offline examples with questions, expected signals and source line numbers. Start with `./tlog.exe examples/lab/services.log` and check the failed worker with `./tlog.exe show examples/lab/services.log --lines 8`. Try the mixed JSON, mobile, Unicode and traceback cases next.
+The [inspection lab](examples/README.md) has 16 offline examples with questions, expected signals and source line numbers. Start with `./tlog.exe examples/lab/services.log` and check the failed worker with `./tlog.exe show examples/lab/services.log --lines 8`. Try the mixed JSON, mobile, Unicode and traceback cases next.
 
 ## Watch an open pipe
 
@@ -77,8 +79,8 @@ The same option works with `stats` and as `Options.BatchLines` in Go. Use a file
 ## Read only new events
 
 ```sh
-./tlog.exe examples/retry.log --session demo --new
-./tlog.exe examples/retry.log --session demo --new --json
+./tlog.exe examples/quickstart/retry.log --session demo --new
+./tlog.exe examples/quickstart/retry.log --session demo --new --json
 ./tlog.exe --session demo --status
 ./tlog.exe --session demo --reset
 ```
@@ -111,17 +113,17 @@ In an isolated Python 3.10+ environment, run these commands from the project roo
 
 ```sh
 python -m pip install tiktoken==0.14.0
-python experiments/http_ids/probe.py
+python benchmarks/experiments/http_ids/probe.py
 ```
 
-Compare the output with the [recorded counts](experiments/http_ids/results.json). The probe compares raw JSON Lines with a shared template, an inline identifier table and an external mapping. It checks reconstruction on a fixed synthetic schema. It does not measure real-world compression, speed or model accuracy.
+Compare the output with the [recorded counts](benchmarks/experiments/http_ids/results.json). The probe compares raw JSON Lines with a shared template, an inline identifier table and an external mapping. It checks reconstruction on a fixed synthetic schema. It does not measure real-world compression, speed or model accuracy.
 
 ## Replay public logs
 
-The [corpus guide](docs/corpora.md) lists ten sources, their stated data terms and the exact artifacts checked so far. The optional command below reads about 28 MB of pinned AWS and LogChunks data into memory. No installation beyond Python 3.10+ is required for this check.
+The [corpus guide](benchmarks/guides/corpora.md) lists ten sources, their stated data terms and the exact artifacts checked so far. The optional command below reads about 28 MB of pinned AWS and LogChunks data into memory. No installation beyond Python 3.10+ is required for this check.
 
 ```sh
-python experiments/corpus/check.py --fetch
+python benchmarks/experiments/corpus/check.py --fetch
 ```
 
 The reference replay reconstructed all 798 byte streams, including three that ended without a newline. This checks fixture preparation and append boundaries. The Go cursor has separate tests for appends, replay, partial records and gaps.
@@ -134,6 +136,6 @@ Run `python scripts/check.py` from the source root for the local build, formatti
 - [Research notes](docs/research.md) explain the evidence, trade-offs and limitations.
 - [Contributor and agent instructions](AGENTS.md) describe the current checks and documentation rules.
 - [Contributing](CONTRIBUTING.md), [security](SECURITY.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
-- [Optional diagnostic tasks](evaluation/README.md) distinguish structural checks from model evaluation.
+- [Optional diagnostic tasks](benchmarks/evaluation/README.md) distinguish structural checks from model evaluation.
 
 [MIT license](LICENSE) and [third-party notices](THIRD_PARTY.md). External datasets retain their own terms.

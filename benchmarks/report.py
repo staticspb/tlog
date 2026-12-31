@@ -1,16 +1,16 @@
 """Regenerate release-facing evidence from local machine-readable results."""
 import argparse
-import field_report
-import pipeline_report
 import json
 import statistics
 from pathlib import Path
 
+from tools import field_report, pipeline_report
+
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
-report = json.loads((BASE / "results.json").read_text(encoding="utf8"))
+report = json.loads((BASE / "data/results.json").read_text(encoding="utf8"))
 cases = report["results"]
-stream = json.loads((BASE / "stream.json").read_text(encoding="utf8"))
+stream = json.loads((BASE / "data/stream.json").read_text(encoding="utf8"))
 start, end = "<!-- measurements -->", "<!-- /measurements -->"
 
 
@@ -33,7 +33,7 @@ def brief():
     rows += ["", f"Whole-text `o200k_base` counts with token selection. {a['expanded']} of "
              f"{a['samples']} inputs grew. Median savings were {a['median']:.2f}%. "
              "The suite includes overlapping representations. See [results and limitations]"
-             "(docs/benchmarks.md). No model accuracy measurements yet."]
+             "(benchmarks/guides/cli.md). No model accuracy measurements yet."]
     return "\n".join(rows)
 
 
@@ -78,7 +78,7 @@ def tables():
           "| Workload | Runs | MB/s | ns/op | Bytes allocated/op | Allocations/op |",
           "|---|---:|---:|---:|---:|---:|"]
     samples = {}
-    for line in (BASE / "speed.txt").read_text(encoding="utf8").splitlines():
+    for line in (BASE / "data/speed.txt").read_text(encoding="utf8").splitlines():
         if not line.startswith("Benchmark"):
             continue
         label, count, *fields = line.split()
@@ -120,5 +120,5 @@ if __name__ == "__main__":
     update(ROOT / "README.md", brief() + "\n\n" + field_report.summary() + "\n\n"
            + pipeline_report.brief(), args.check)
     update(ROOT / "docs/logging.md", pipeline_report.tables(), args.check)
-    update(ROOT / "docs/field.md", field_report.tables(), args.check)
-    update(ROOT / "docs/benchmarks.md", tables(), args.check)
+    update(ROOT / "benchmarks/guides/field.md", field_report.tables(), args.check)
+    update(ROOT / "benchmarks/guides/cli.md", tables(), args.check)

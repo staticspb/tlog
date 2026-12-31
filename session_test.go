@@ -27,7 +27,7 @@ func appendData(t *testing.T, path string, p []byte) {
 func TestResume(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "events.log")
-	input, e := os.ReadFile("examples/retry.log")
+	input, e := os.ReadFile("examples/quickstart/retry.log")
 	if e != nil {
 		t.Fatal(e)
 	}

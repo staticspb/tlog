@@ -14,13 +14,13 @@ Reviewed 2026-12-31. Use pinned sources and publish attributed aggregate results
 Use Python 3.10+ from the project root. The verifier uses the standard library. Its opt-in online mode reads about 28 MB into memory. Both modes verify exact file sizes and pinned SHA-256 digests before parsing. No data is uploaded, executed or extracted to disk by this check.
 
 ```sh
-python experiments/corpus/check.py --fetch
+python benchmarks/experiments/corpus/check.py --fetch
 ```
 
 For offline use, put the [AWS text](https://raw.githubusercontent.com/aws-samples/sample-webserver-logs-dataset/e0114267b3b8c6c039196474c139afd394da24c8/synthetic-webserver-logs-10k.txt) under the name `aws-10k.txt` and [LogChunks.zip](https://zenodo.org/records/3632351/files/LogChunks.zip?download=1) in one external directory. Replace `DATA_DIR` with that directory.
 
 ```sh
-python experiments/corpus/check.py --local DATA_DIR
+python benchmarks/experiments/corpus/check.py --local DATA_DIR
 ```
 
 | Local filename | Download bytes | SHA-256 |
@@ -32,7 +32,7 @@ The [reference replay](../experiments/corpus/check.py) advances by 4,093 bytes p
 
 ## Mixed-format replay and additional sources
 
-The [mixed-format replay](field.md) checks the complete Elasticsearch, RCAEval RE3-SS and ABRLog archive digests and reads 78 bounded windows. See the [SHA-256 pins](../benchmarks/field.py) and [results](../benchmarks/field.json). These three records list [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Derived results contain counts and fingerprints only. The other entries below are metadata candidates. Pin each file and checksum before use. Treat overlapping projects as one family across development and holdout splits.
+The [mixed-format replay](field.md) checks the complete Elasticsearch, RCAEval RE3-SS and ABRLog archive digests and reads 78 bounded windows. See the [SHA-256 pins](../tools/field.py) and [results](../data/field.json). These three records list [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Derived results contain counts and fingerprints only. The other entries below are metadata candidates. Pin each file and checksum before use. Treat overlapping projects as one family across development and holdout splits.
 
 | Source and credit | Candidate data | Diagnostic use | Listed data terms |
 |---|---|---|---|

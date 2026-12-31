@@ -7,7 +7,10 @@ import re
 import tarfile
 import zipfile
 
-from replay import LAB, replay, run
+if __package__:
+    from .replay import LAB, replay, run
+else:
+    from replay import LAB, replay, run
 
 FILES = {
     "elasticsearch.tar.gz": "0c11428f9046d7839d80eb1fab0a4a6eb8a97f2184ef708900dab5534aae53d6",

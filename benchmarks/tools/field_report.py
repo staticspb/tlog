@@ -3,8 +3,8 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from field import FILES
-from replay import CASES
+from .field import FILES
+from .replay import CASES
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = {"Elasticsearch": 24, "Sock Shop": 30, "Android": 24}
@@ -12,7 +12,7 @@ ENC = ("o200k_base", "cl100k_base")
 
 
 def groups():
-    report = json.loads((HERE / "field.json").read_text(encoding="utf8"))
+    report = json.loads((HERE.parent / "data/field.json").read_text(encoding="utf8"))
     rows = report["rows"]
     expected = {**PUBLIC, **dict.fromkeys(CASES, 1)}
     if (report["schema"] != 1 or report["files"] != FILES
@@ -41,7 +41,7 @@ def summary():
     rows = dict(groups())["Public windows"]
     c = totals(rows, ENC[0])
     pct = lambda key: 100 * (1 - c[key] / c["source"])
-    return (f"Across {len(rows)} [additional public samples](docs/field.md) from Elasticsearch, "
+    return (f"Across {len(rows)} [additional public samples](benchmarks/guides/field.md) from Elasticsearch, "
             f"Sock Shop and Android, the default saved {pct('default'):.2f}% of o200k_base tokens. "
             f"With `--tokenizer o200k_base` the savings rose from {pct('previous'):.2f}% "
             f"in dev.2 to {pct('selected'):.2f}% in dev.3. These samples are separate from the table above.")
