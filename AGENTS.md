@@ -20,7 +20,9 @@ Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See doc
 
 Run `python scripts/check.py` as the local and CI entry point with Python 3.10+ and Go 1.26+. It runs formatting, dependency verification, vet, tests, build, help, synthetic CLI checks and documentation checks. `python scripts/package.py windows/amd64` prepares an unsigned ZIP and checksum under dist. The other targets are linux and darwin with amd64 or arm64, plus windows/arm64. Do not mark a target as tested based on cross-compilation. See ROADMAP.md for open validation. Model adapters in evaluation are optional and never enabled in normal checks.
 
-## Tokenizer compatibility
+## Rendering and tokenizer compatibility
+
+For stream and retrieval changes, run `go test -run 'TestLiveBatch|TestBatchRange|TestShowFinalBuffer' .`. Keep the writer open during the first read and verify unterminated final lines of exact buffer multiples. CLI batch limits are 1–1,024. The Go zero value selects the default.
 
 For terminal rendering run `go test -run 'TestANSI|TestFactoring' .` and `go test -run '^$' -fuzz=FuzzANSI -fuzztime=15s .`. Test reversibility, reserved markers, no live escape bytes and both counter profiles. For the paired report, use a4f04af as the previous executable. The original 38 inputs and the new 12 projects have now been scored. Use fresh sources for any further blind evaluation.
 

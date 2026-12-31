@@ -24,6 +24,9 @@ type Options struct {
 	Strategy  string
 	Count     Counter
 	FirstLine int64
+	// BatchLines limits buffering to this many physical lines (0 defaults
+	// to 1024). Use 1 to deliver each complete line as it arrives.
+	BatchLines int
 }
 
 type Stats struct {
@@ -58,6 +61,8 @@ func (s *Stats) Add(t Stats) {
 
 var ErrStrategy = errors.New("strategy must be auto, raw, runs, rows or ansi")
 
+var ErrBatch = errors.New("batch size must be between 1 and 1024 lines")
+
 // View groups only adjacent physical lines. It buffers up to 1024 lines or
 // 64 KiB plus one lookahead line. No global state or external map is required.
 func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, error) {
@@ -70,9 +75,15 @@ func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, erro
 	if o.FirstLine < 1 {
 		o.FirstLine = 1
 	}
+	if o.BatchLines == 0 {
+		o.BatchLines = maxRows
+	}
+	if o.BatchLines < 1 || o.BatchLines > maxRows {
+		return s, ErrBatch
+	}
 	br := bufio.NewReaderSize(r, blockSize)
 	var data []byte
-	ends := make([]int, 0, maxRows)
+	ends := make([]int, 0, o.BatchLines)
 	flush := func() error {
 		if len(ends) == 0 {
 			return nil
@@ -118,7 +129,7 @@ func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, erro
 			}
 			data = append(data, p...)
 			ends = append(ends, len(data))
-			if len(ends) == maxRows || len(data) >= blockSize {
+			if len(ends) == o.BatchLines || len(data) >= blockSize {
 				if e := flush(); e != nil {
 					return s, e
 				}
@@ -405,9 +416,14 @@ func Show(w io.Writer, r io.Reader, first, last int64) error {
 		return errors.New("expected a positive, inclusive line range")
 	}
 	br := bufio.NewReader(r)
+	partial := false
 	for line := int64(1); ; {
 		p, e := br.ReadSlice('\n')
 		if e == io.EOF && len(p) == 0 {
+			// An unterminated final record can fill the read buffer exactly.
+			if partial && line == last {
+				return nil
+			}
 			return io.ErrUnexpectedEOF
 		}
 		if e != nil && e != bufio.ErrBufferFull && e != io.EOF {
@@ -418,7 +434,8 @@ func Show(w io.Writer, r io.Reader, first, last int64) error {
 				return err
 			}
 		}
-		if e != bufio.ErrBufferFull {
+		partial = e == bufio.ErrBufferFull
+		if !partial {
 			if line == last {
 				return nil
 			}

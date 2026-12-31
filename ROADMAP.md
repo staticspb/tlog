@@ -2,7 +2,7 @@
 
 ## Next verification
 
-1. Run the test matrix on native Linux and macOS, Linux race detection and extended fuzzing. Check live pipelines, locked checkpoints, concurrent writers, power loss and network filesystem behavior before widening support.
+1. Run the test matrix on native Linux and macOS, Linux race detection and extended fuzzing. Repeat open-pipe and checkpoint lock tests there. Check concurrent writers, power loss and network filesystem behavior before widening support.
 2. Investigate residual expansion in terminal logs on both tokenizers. Reserve new project families beyond the 42 already measured. Verify generation-independent readability with real diagnostic tasks.
 3. Measure paired diagnosis accuracy and total session cost with an approved local model. Extend the first three tasks to request chains, cross-service latency and ambiguous failures.
 4. Investigate memory peaks, allocation profiles, strict validation costs and calibrated performance gates on stable hardware. Review tokenizer vocabulary terms, third-party notices and the provisional name before public distribution.

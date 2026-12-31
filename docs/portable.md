@@ -7,6 +7,7 @@ Extract the ZIP into a new directory and open a terminal there. No installer, ac
 .\tlog.exe examples\repeated.log
 .\tlog.exe stats examples\events.jsonl --json
 .\tlog.exe show examples\retry.log --lines 3-5
+Get-Content examples\retry.log | .\tlog.exe --batch-lines 1
 ```
 
 To see incremental behavior, copy the retry example to a new scratch file. These PowerShell commands keep the cursor in the extracted folder for this demonstration.

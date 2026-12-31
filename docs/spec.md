@@ -60,3 +60,9 @@ Automatic selection considers short periods (up to eight), prefixes, repeated ru
 Read the body once from left to right. Translate a doubled tilde to one tilde, ~E to byte 27, ~R to 13, ~B to 8 and ~xHH to one byte specified by two hex digits. For a dynamic alias substitute byte 27 followed by the characters after ESC in the definition. Treat other bytes and original LF or CRLF delimiters literally. Do not expand the resulting text again. Reject unknown, incomplete or duplicate codes. Never replay reconstructed control bytes directly to a terminal.
 
 The encoder counts at most 128 distinct CSI sequences per block, each up to 32 bytes. It ranks by estimated byte savings with a lexical tie-break and defines up to 25 aliases. Unrecognized escapes use literal byte codes. The candidate is compared as a whole with its complete legend. In automatic mode the simpler control legend and other grouping strategies remain eligible. JSON stats report selected `ansi_blocks` separately from simple `control_tables`. Neither type removes error text or changes line order.
+
+## Live delivery
+
+The view flushes a block at `--batch-lines N` complete lines (1–1,024), the byte limit or EOF, whichever occurs first. The default is 1,024. For a single-line batch the writer receives each complete line without waiting for another read. A split delimiter or UTF-8 sequence stays pending until LF or EOF. A buffered writer supplied by a Go client may require an explicit client flush. The CLI writes directly to stdout. An upstream application or shell can still buffer data independently.
+
+Batch boundaries can affect compression and per-block token choices. Line numbers remain absolute. Stats records `batch_lines`. A session continues to checkpoint only after successful delivery of the entire snapshot. `show` returns physical bytes independently of batching, including a final line without LF.

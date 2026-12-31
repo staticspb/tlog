@@ -37,10 +37,12 @@ def smoke(exe, folder):
     def cli(*args, data=b""):
         return subprocess.check_output([exe, *args], input=data, env=env, timeout=30)
 
-    for s in ("--session", "--strategy", "--tokenizer", "--new", "verify"):
+    for s in ("--session", "--strategy", "--tokenizer", "--new", "--batch-lines", "verify"):
         require(s.encode() in cli("--help"), f"help missing {s}")
     sample = cli("examples/repeated.log").decode()
     require(sample in Path("README.md").read_text(encoding="utf8"), "README view drift")
+    tail = b"X" * 8192
+    require(cli("show", "--lines", "2", data=b"start\n" + tail) == tail, "final full buffer")
     require(json.loads(cli("stats", "examples/events.jsonl"))["version"] == 1, "stats schema")
     ansi = (b"\x1b[31mFAIL\x1b[0m progress=0\rprogress=1 ~a\n" * 64) + b"ERROR req=A status=504\n"
     coded = cli("--strategy", "ansi", data=ansi)

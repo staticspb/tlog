@@ -21,6 +21,7 @@ import (
 const version = "0.1.0-dev.2"
 const usage = "tlog " + version + `  Local log evidence for agents
   tlog [view] [FILE ...] [--strategy auto|runs|rows|ansi|raw] [--tokenizer NAME]
+  tlog [view] --batch-lines N  (1..1024, use 1 for immediate pipe output)
   tlog FILE --session NAME --new [--final] [--strict] [--json]
   tlog --session NAME --status | --reset
   tlog stats [FILE] [--json] [--tokenizer o200k_base|cl100k_base]
@@ -35,6 +36,7 @@ Default view compares bytes per block. Explicit tokenizer compares block tokens.
 `
 
 type config struct {
+	batchLines                           int
 	generation                           string
 	session                              string
 	poll, final, strict, status, reset   bool
@@ -64,6 +66,7 @@ func parse(args []string) (config, error) {
 		fs.StringVar(&c.path, "o", "", "")
 	}
 	if c.cmd == "view" || c.cmd == "stats" {
+		fs.IntVar(&c.batchLines, "batch-lines", 1024, "")
 		fs.StringVar(&c.strategy, "strategy", "auto", "")
 		fs.StringVar(&c.encoding, "tokenizer", "", "")
 	}
@@ -106,6 +109,9 @@ func parse(args []string) (config, error) {
 	}
 	if err := fs.Parse(opts); err != nil {
 		return c, err
+	}
+	if (c.cmd == "view" || c.cmd == "stats") && (c.batchLines < 1 || c.batchLines > 1024) {
+		return c, tlog.ErrBatch
 	}
 	if len(c.files) == 0 {
 		c.files = []string{"-"}
@@ -232,7 +238,7 @@ func destination(path string, out io.Writer, fn func(io.Writer) error) error {
 }
 
 func (c config) execute(ctx context.Context, in io.Reader, w, diag io.Writer) error {
-	o := tlog.Options{Strategy: c.strategy}
+	o := tlog.Options{Strategy: c.strategy, BatchLines: c.batchLines}
 	if c.encoding != "" {
 		codec, e := counter(c.encoding)
 		if e != nil {
@@ -359,6 +365,7 @@ func stats(ctx context.Context, w io.Writer, r io.Reader, name string, o tlog.Op
 		return e
 	}
 	m := map[string]any{"version": 1, "mode": "view", "tokenizer": name, "strategy": o.Strategy, "metrics": s, "omitted_lines": 0, "external_map": false, "input_tokens": nil, "output_tokens": nil, "reduction_pct": nil}
+	m["batch_lines"] = o.BatchLines
 	switch {
 	case input.full || output.full:
 		m["count"] = "unavailable_over_1_MiB"

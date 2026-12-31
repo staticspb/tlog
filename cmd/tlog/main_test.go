@@ -58,6 +58,19 @@ func TestTokenCounts(t *testing.T) {
 	}
 }
 
+func TestBatchCLI(t *testing.T) {
+	data := strings.Repeat("repeated worker message\n", 20)
+	if cli(t, 0, data, "--batch-lines", "1") != data {
+		t.Fatal("unexpected grouping")
+	}
+	if !strings.Contains(cli(t, 0, data, "stats", "--batch-lines=4"), `"batch_lines":4`) {
+		t.Fatal("missing batch size")
+	}
+	for _, n := range []string{"0", "-1", "1025"} {
+		cli(t, 2, data, "--batch-lines", n)
+	}
+}
+
 // Whole-input reference counts from tiktoken 0.14.0, encode_ordinary.
 func TestWhitespaceParity(t *testing.T) {
 	for _, name := range []string{"o200k_base", "cl100k_base"} {
