@@ -23,6 +23,9 @@ def require(value, message):
 def docs():
     for doc in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
         text = doc.read_text(encoding="utf8")
+        if doc.name == "AGENTS.md":
+            sections = re.findall(r"^## .+$", text, re.M)
+            require(len(sections) == len(set(sections)), "duplicate agent instructions")
         require(text.count("```") % 2 == 0, f"incomplete code block in {doc.name}")
         for link in re.findall(r"\]\(([^)]+)\)", text):
             if "://" not in link:
@@ -85,4 +88,7 @@ if __name__ == "__main__":
         exe = Path(folder) / "tlog.exe"
         run("go", "build", "-trimpath", "-o", exe, "./cmd/tlog")
         smoke(exe, folder)
+        compare = Path(folder) / "compare.exe"
+        run("go", "build", "-trimpath", "-o", compare, "./examples/compare")
+        run(sys.executable, "benchmarks/pipeline.py", compare, "--cli", exe)
     print("Documentation, tests, CLI and incremental smoke checks passed.")

@@ -89,7 +89,7 @@ Timings varied substantially on the local Windows host. In the [full run](../ben
 
 ## Reproduce
 
-Follow the [build and environment instructions](benchmarks.md). The field experiment needs no Node tools. Put the three checked archives in DATA_DIR. Keep both executables and the tokenizer caches local.
+Follow the [build and environment instructions](benchmarks.md). The field experiment needs no Node tools. Put the three checked archives in DATA_DIR. Keep both executables and the tokenizer caches local. PREVIOUS_BINARY must be dev.2 (26bb0c6) because this experiment checks basic mode against the last automatic selector without dictionaries. The [direct logging experiment](logging.md) uses a separate baseline.
 
 ```sh
 python benchmarks/field.py ./tlog.exe --previous PREVIOUS_BINARY --local DATA_DIR --output .cache/field.json

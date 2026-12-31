@@ -1,18 +1,20 @@
 package tlog
 
 import (
+	"encoding/json"
 	"log/slog"
 	"strconv"
 	"time"
 )
 
-// flatRecord handles common scalar events in a single contiguous allocation.
-// Delegate escaping, groups and custom values to the full JSON path.
-func flatRecord(r slog.Record, bound []field) (record, bool) {
+// flatRecord handles common scalar events using caller-owned scratch space.
+// Delegate deep groups and custom values to the full JSON path.
+func flatRecord(r slog.Record, bound []field, buf *[512]byte) (record, bool) {
 	if r.NumAttrs()+len(bound) > 12 || len(r.Message) > 192 {
 		return record{}, false
 	}
-	var buf [512]byte
+	var cuts [15]uint8
+	n := 0
 	raw, keys, vals := buf[:1:256], buf[256:257:352], buf[352:353:512]
 	raw[0] = '{'
 	keys[0] = '['
@@ -28,6 +30,10 @@ func flatRecord(r slog.Record, bound []field) (record, bool) {
 		raw = append(raw, val...)
 		keys = append(keys, key...)
 		vals = append(vals, val...)
+		if len(vals) <= 255 {
+			cuts[n] = uint8(len(vals))
+		}
+		n++
 	}
 	if !r.Time.IsZero() {
 		year := r.Time.Year()
@@ -60,6 +66,7 @@ func flatRecord(r slog.Record, bound []field) (record, bool) {
 		add(f.key, f.value)
 	}
 	ok := true
+	ascii := len(bound) == 0
 	r.Attrs(func(a slog.Attr) bool {
 		if len(a.Key) > 80 || !simple(a.Key) {
 			ok = false
@@ -68,23 +75,37 @@ func flatRecord(r slog.Record, bound []field) (record, bool) {
 		var k [82]byte
 		var v [130]byte
 		var p []byte
-		switch a.Value.Kind() {
-		case slog.KindInt64:
-			p = strconv.AppendInt(v[:0], a.Value.Int64(), 10)
-		case slog.KindUint64:
-			p = strconv.AppendUint(v[:0], a.Value.Uint64(), 10)
-		case slog.KindBool:
-			p = strconv.AppendBool(v[:0], a.Value.Bool())
-		case slog.KindString:
-			s := a.Value.String()
-			if len(s) > 128 || !simple(s) {
+		if a.Value.Kind() == slog.KindGroup {
+			// Empty or anonymous groups require flattening on the general path.
+			fields := a.Value.Group()
+			if a.Key == "" || len(fields) == 0 || len(fields) > 12 {
 				ok = false
 				return false
 			}
-			p = quoted(v[:0], s)
-		default:
-			ok = false
-			return false
+			ascii = false
+			p = append(v[:0], '{')
+			for i, f := range fields {
+				if len(f.Key) > 80 || !simple(f.Key) {
+					ok = false
+					return false
+				}
+				if i > 0 {
+					p = append(p, ',')
+				}
+				p = append(quoted(p, f.Key), ':')
+				p = scalarValue(p, f.Value, &ascii)
+				if p == nil {
+					ok = false
+					return false
+				}
+			}
+			p = append(p, '}')
+		} else {
+			p = scalarValue(v[:0], a.Value, &ascii)
+			if p == nil {
+				ok = false
+				return false
+			}
 		}
 		add(quoted(k[:0], a.Key), p)
 		return true
@@ -92,7 +113,35 @@ func flatRecord(r slog.Record, bound []field) (record, bool) {
 	if !ok || len(raw)+2 > MaxLine {
 		return record{}, false
 	}
-	return record{native: true, raw: append(raw, '}', '\n'), keys: append(keys, ']'), values: append(vals, ']')}, true
+	if len(vals) > 255 {
+		cuts = [15]uint8{}
+	}
+	return record{cuts: cuts, ascii: ascii, raw: append(raw, '}', '\n'), keys: append(keys, ']'), values: append(vals, ']')}, true
+}
+
+// Resolve no custom values here. A fallback must never invoke a user
+// LogValuer or Marshaler twice.
+func scalarValue(dst []byte, v slog.Value, ascii *bool) []byte {
+	switch v.Kind() {
+	case slog.KindInt64:
+		return strconv.AppendInt(dst, v.Int64(), 10)
+	case slog.KindUint64:
+		return strconv.AppendUint(dst, v.Uint64(), 10)
+	case slog.KindBool:
+		return strconv.AppendBool(dst, v.Bool())
+	case slog.KindString:
+		s := v.String()
+		if len(s) > 128 {
+			return nil
+		}
+		if simple(s) {
+			return quoted(dst, s)
+		}
+		*ascii = false
+		p, _ := json.Marshal(s)
+		return append(dst, p...)
+	}
+	return nil
 }
 
 func simple(s string) bool {

@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"testing"
+	"time"
 )
 
 func BenchmarkEngine(b *testing.B) {
@@ -40,21 +41,39 @@ func BenchmarkEngine(b *testing.B) {
 	}
 }
 
-func BenchmarkWriter(b *testing.B) {
+// One operation is a complete batch including handler creation and the
+// final drain. Keep this separate from the historical single-write series.
+func BenchmarkWriterBatch(b *testing.B) {
+	var events [256]slog.Record
+	for i := range events {
+		events[i] = slog.NewRecord(time.Unix(0, int64(i)*1e6).UTC(), slog.LevelInfo, "response", 0)
+		events[i].AddAttrs(slog.String("service", "orders"), slog.Int("request_id", i), slog.Int("status", 200))
+	}
 	for _, name := range []string{"json", "direct"} {
 		b.Run(name, func(b *testing.B) {
-			h := NewHandler(io.Discard)
-			logger := slog.New(h)
-			if name == "json" {
-				logger = slog.New(slog.NewJSONHandler(io.Discard, nil))
-			}
 			b.ReportAllocs()
+			ctx := b.Context()
 			for b.Loop() {
-				logger.LogAttrs(b.Context(), slog.LevelInfo, "response", slog.String("service", "orders"), slog.Int("status", 200))
+				var h slog.Handler
+				var direct *Handler
+				if name == "json" {
+					h = slog.NewJSONHandler(io.Discard, nil)
+				} else {
+					direct = NewHandler(io.Discard)
+					h = direct
+				}
+				for _, r := range events {
+					if err := h.Handle(ctx, r); err != nil {
+						b.Fatal(err)
+					}
+				}
+				if direct != nil {
+					if err := direct.Close(); err != nil {
+						b.Fatal(err)
+					}
+				}
 			}
-			if e := h.Close(); e != nil {
-				b.Fatal(e)
-			}
+			b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N)/float64(len(events)), "ns/event")
 		})
 	}
 }

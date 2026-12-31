@@ -1,6 +1,7 @@
 """Regenerate release-facing evidence from local machine-readable results."""
 import argparse
 import field_report
+import pipeline_report
 import json
 import statistics
 from pathlib import Path
@@ -116,6 +117,8 @@ if __name__ == "__main__":
         raise SystemExit("Unexpected CI sample order")
     if [r.get("split")=="holdout" for r in cases] != [False]*38+[True]*12:
         raise SystemExit("Unexpected holdout split")
-    update(ROOT / "README.md", brief() + "\n\n" + field_report.summary(), args.check)
+    update(ROOT / "README.md", brief() + "\n\n" + field_report.summary() + "\n\n"
+           + pipeline_report.brief(), args.check)
+    update(ROOT / "docs/logging.md", pipeline_report.tables(), args.check)
     update(ROOT / "docs/field.md", field_report.tables(), args.check)
     update(ROOT / "docs/benchmarks.md", tables(), args.check)

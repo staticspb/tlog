@@ -176,7 +176,8 @@ func safe(p []byte) bool {
 }
 
 type record struct {
-	native                     bool
+	cuts                       [15]uint8 // End positions of short scalar values, zero when unavailable.
+	ascii                      bool      // Known-safe generated ASCII JSON.
 	raw, literal, keys, values []byte
 	escaped                    bool
 }
@@ -200,7 +201,7 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		p := r.raw
 		st.In += int64(len(p))
 		r.literal = p
-		if !safe(body(p)) {
+		if !r.ascii && !safe(body(p)) {
 			r.keys = nil
 			r.escaped = true
 			st.Escaped++
@@ -281,24 +282,11 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 				j++
 			}
 			if j-i >= 2 {
-				var b bytes.Buffer
-				fmt.Fprintf(&b, "@t rows L%d-%d keys %s\n", first, first+int64(j-i)-1, r.keys)
-				for _, v := range rows[i:j] {
-					b.Write(v.values)
-					b.WriteByte('\n')
-				}
-				if auto {
-					if p := factored(rows[i:j], first); len(p) > 0 && len(p) < min(size, b.Len()) {
-						compressed.Write(p)
-						st.Tables++
-						st.Factored++
-						i = j
-						continue
-					}
-				}
-				if b.Len() < size {
-					compressed.Write(b.Bytes())
+				if ok, fixed := writeTable(&compressed, rows[i:j], first, size, auto); ok {
 					st.Tables++
+					if fixed {
+						st.Factored++
+					}
 					i = j
 					continue
 				}

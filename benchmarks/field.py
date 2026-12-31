@@ -110,6 +110,8 @@ def session(exe, data, lines):
 
 def measure(exe, previous, folder):
     import tiktoken
+    if run(previous, b"", "--version").strip() != b"0.1.0-dev.2":
+        raise ValueError("field replay requires the pre-dictionary baseline 26bb0c6 (dev.2)")
     encodings = {name: tiktoken.get_encoding(name) for name in ("o200k_base", "cl100k_base")}
     rows = []
     seen = set()

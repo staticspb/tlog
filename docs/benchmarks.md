@@ -1,4 +1,6 @@
-# Measured behavior of the development preview
+# CLI measurements for dev.3
+
+For current direct logging results use the [dev.4 logging guide](logging.md). This page records the prior CLI and timing baseline at e170403. Replaying dev.4 preserved selected token counts on all 50 inputs and the full 94-case mixed-format report rows, including 16 lab cases. The current Go microbenchmark `BenchmarkWriterBatch` times complete 256-record batches, including the final drain. The historical single-event timing below excludes that drain. Keep the units and revisions separate.
 
 2026-12-31 · Windows x64 · Core i5-13600KF · Go 1.27.0 · Python 3.14.8 · tiktoken 0.14.0 · Node 26.10.0. The CLI was built with `-trimpath -buildvcs=false -ldflags "-s -w"`. These are local observations, not service-level commitments.
 

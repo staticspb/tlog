@@ -2,6 +2,13 @@
 
 Shrink repeated log lines for an AI agent while keeping the original evidence easy to find. Local Go library and CLI, currently a development preview.
 
+| What you have | Where to start |
+|---|---|
+| Existing logs | Run `./tlog.exe stats FILE --json` on a sample up to 1 MiB. Check a rare event with `show`. |
+| A Go application | Compare [direct logging and staged conversion](docs/logging.md) before choosing a handler. |
+| A growing file | [Read only new events](#read-only-new-events) and keep the session generation. |
+| A per-event JSON consumer | Keep JSON at the destination. Give an agent a separate view of retained logs. |
+
 Eight identical heartbeats followed by a timeout and a successful retry become three lines. Try [the input](examples/repeated.log).
 
 ```text
@@ -21,6 +28,8 @@ INFO req=A status=200
 Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 6.07%. The suite includes overlapping representations. See [results and limitations](docs/benchmarks.md). No model accuracy measurements yet.
 
 Across 78 [additional public samples](docs/field.md) from Elasticsearch, Sock Shop and Android, the default saved 25.51% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 27.76% in dev.3. These samples are separate from the table above.
+
+For 1,000 synthetic Go requests, the direct handler used **21,068 instead of 39,999 tokens** (47.33% saved with o200k_base). Direct and staged compression produced identical bytes. Median times were 263 ns/event for plain JSON, 373 for direct TLOG and 1,189 for JSON followed by TLOG. Flushing every event saved zero tokens. See the [Go comparison and reproduction guide](docs/logging.md) for conditions, verification and trade-offs.
 <!-- /measurements -->
 
 ## Build and try
@@ -88,6 +97,13 @@ if err := h.Close(); err != nil {
 ```
 
 Try `go run ./examples/direct`. The [example](examples/direct/main.go) writes structured events directly into the view encoder. Call `Flush` at a visibility boundary and check `Close` before shutdown. The writer remains yours. Read the [logging contract](docs/spec.md#structured-logging) before using it for persistent logs.
+
+For the same ten deterministic requests through both handlers, run the following commands. Look for request 7, which returns 504. The next request has a different ID. [Reproduce all five comparisons](docs/logging.md), including nested attributes and immediate delivery.
+
+```sh
+go run ./examples/compare -case short -path json
+go run ./examples/compare -case short -path direct
+```
 
 ## Try the research experiment
 

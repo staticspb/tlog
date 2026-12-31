@@ -27,6 +27,7 @@ type batchWriter struct {
 	mu     sync.Mutex
 	dest   io.Writer
 	rows   []record
+	arena  []byte
 	size   int
 	lines  int64
 	err    error
@@ -150,8 +151,9 @@ func object(fields []field) []byte {
 // ordered attributes. It never reparses text or retains the original Record.
 func (h *Handler) Handle(_ context.Context, r slog.Record) error {
 	if len(h.groups) == 1 {
-		if row, ok := flatRecord(r, h.groups[0].attrs); ok {
-			return h.sink.push(row)
+		var scratch [512]byte
+		if row, ok := flatRecord(r, h.groups[0].attrs, &scratch); ok {
+			return h.sink.pushScalar(row)
 		}
 	}
 	var attrs []slog.Attr
@@ -186,7 +188,7 @@ func (h *Handler) Handle(_ context.Context, r slog.Record) error {
 	if fieldSize(fields) > MaxLine {
 		return h.sink.fail(ErrLimit)
 	}
-	row := record{native: true, raw: append(object(fields), '\n'), keys: []byte{'['}, values: []byte{'['}}
+	row := record{raw: append(object(fields), '\n'), keys: []byte{'['}, values: []byte{'['}}
 	for i, f := range fields {
 		if i > 0 {
 			row.keys = append(row.keys, ',')
@@ -208,18 +210,61 @@ func (b *batchWriter) fail(e error) error {
 	}
 	return b.err
 }
+
+// Copy the short-lived scalar scratch into reusable batch storage. Old
+// backing arrays stay alive through the rows that reference them until flush.
+// A normal block needs at most twice its raw size plus one byte per row.
+func (b *batchWriter) pushScalar(r record) error {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if err := b.prepare(len(r.raw)); err != nil {
+		return err
+	}
+	needed := len(r.raw) + len(r.keys) + len(r.values)
+	if cap(b.arena)-len(b.arena) < needed {
+		next := max(512, cap(b.arena)*4)
+		if next > blockSize {
+			next = 2*blockSize + maxRows
+		}
+		b.arena = make([]byte, 0, max(needed, next))
+	}
+	save := func(p []byte) []byte {
+		start := len(b.arena)
+		b.arena = append(b.arena, p...)
+		return b.arena[start:len(b.arena):len(b.arena)]
+	}
+	return b.enqueue(record{raw: save(r.raw), keys: save(r.keys), values: save(r.values), cuts: r.cuts, ascii: r.ascii})
+}
+
 func (b *batchWriter) push(r record) error {
 	b.mu.Lock()
 	defer b.mu.Unlock()
+	if err := b.prepare(len(r.raw)); err != nil {
+		return err
+	}
+	return b.enqueue(r)
+}
+
+func (b *batchWriter) prepare(size int) error {
 	if b.closed {
 		return io.ErrClosedPipe
 	}
 	if b.err != nil {
 		return b.err
 	}
-	if b.size+len(r.raw) > blockSize {
-		if e := b.flush(); e != nil {
-			return e
+	if b.size+size > blockSize {
+		return b.flush()
+	}
+	return nil
+}
+
+func (b *batchWriter) enqueue(r record) error {
+	// Once a batch has some history, estimate the remaining number of
+	// events from observed sizes instead of repeatedly copying the rows.
+	if len(b.rows) == cap(b.rows) && len(b.rows) >= 32 {
+		want := min(maxRows, blockSize*len(b.rows)/b.size+1)
+		if want > len(b.rows) {
+			b.rows = slices.Grow(b.rows, want-len(b.rows))
 		}
 	}
 	b.rows = append(b.rows, r)
@@ -235,10 +280,19 @@ func (b *batchWriter) flush() error {
 		return b.err
 	}
 	if len(b.rows) > 0 {
-		_, b.err = renderRecords(b.dest, b.rows, Options{FirstLine: b.lines + 1})
+		if len(b.rows) == 1 && (b.rows[0].ascii || safe(body(b.rows[0].raw))) {
+			b.err = write(b.dest, b.rows[0].raw)
+		} else {
+			_, b.err = renderRecords(b.dest, b.rows, Options{FirstLine: b.lines + 1})
+		}
 		b.lines += int64(len(b.rows))
 		clear(b.rows)
 		b.rows = b.rows[:0]
+		if cap(b.arena) > 2*blockSize+maxRows {
+			b.arena = nil
+		} else {
+			b.arena = b.arena[:0]
+		}
 		b.size = 0
 	}
 	if f, ok := b.dest.(interface{ Flush() error }); ok && b.err == nil {
@@ -265,7 +319,9 @@ func (h *Handler) Close() error {
 	defer b.mu.Unlock()
 	if !b.closed {
 		b.closed = true
-		return b.flush()
+		err := b.flush()
+		b.arena, b.rows = nil, nil
+		return err
 	}
 	return b.err
 }
