@@ -22,8 +22,10 @@ import (
 const version = "0.1.0-dev"
 const usage = `tlog 0.1.0-dev  Local log evidence for agents
   tlog [view] [FILE ...] [--strategy auto|runs|rows|raw] [--tokenizer NAME]
+  tlog FILE --session NAME --new [--final] [--strict] [--json]
+  tlog --session NAME --status | --reset
   tlog stats [FILE] [--json] [--tokenizer o200k_base|cl100k_base]
-  tlog show FILE --lines FIRST-LAST
+  tlog show FILE --lines FIRST-LAST [--session NAME --generation ID]
   tlog pack [FILE] -o ARCHIVE
   tlog unpack [ARCHIVE] -o FILE [--limit BYTES]
   tlog verify [ARCHIVE] [--limit BYTES]
@@ -34,6 +36,9 @@ Default view compares bytes per block. Explicit tokenizer compares block tokens.
 `
 
 type config struct {
+	generation                           string
+	session                              string
+	poll, final, strict, status, reset   bool
 	cmd, path, lines, strategy, encoding string
 	files                                []string
 	limit                                int64
@@ -63,11 +68,21 @@ func parse(args []string) (config, error) {
 		fs.StringVar(&c.strategy, "strategy", "auto", "")
 		fs.StringVar(&c.encoding, "tokenizer", "", "")
 	}
-	if c.cmd == "stats" {
+	if c.cmd == "view" {
+		fs.StringVar(&c.session, "session", "", "")
+		fs.BoolVar(&c.poll, "new", false, "")
+		fs.BoolVar(&c.final, "final", false, "")
+		fs.BoolVar(&c.strict, "strict", false, "")
+		fs.BoolVar(&c.status, "status", false, "")
+		fs.BoolVar(&c.reset, "reset", false, "")
+	}
+	if c.cmd == "stats" || c.cmd == "view" {
 		fs.BoolVar(&c.json, "json", false, "")
 	}
 	if c.cmd == "show" {
 		fs.StringVar(&c.lines, "lines", "", "")
+		fs.StringVar(&c.session, "session", "", "")
+		fs.StringVar(&c.generation, "generation", "", "")
 	}
 	if c.cmd == "unpack" || c.cmd == "verify" {
 		fs.Int64Var(&c.limit, "limit", tlog.DefaultLimit, "")
@@ -96,8 +111,16 @@ func parse(args []string) (config, error) {
 	if len(c.files) == 0 {
 		c.files = []string{"-"}
 	}
+	if c.cmd == "view" && (c.session != "" || c.poll || c.final || c.strict || c.status || c.reset || c.json) {
+		if c.session == "" || c.path != "" || len(c.files) != 1 || c.poll == (c.reset || c.status) || c.reset && c.status || c.poll == (c.files[0] == "-") || !c.poll && (c.final || c.strict) {
+			return c, errors.New("use FILE --session NAME --new or --session NAME --status/--reset without an output file")
+		}
+	}
 	if c.cmd != "view" && len(c.files) != 1 {
 		return c, errors.New("expected one input")
+	}
+	if c.cmd == "show" && ((c.generation == "") != (c.session == "") || c.session != "" && c.files[0] == "-") {
+		return c, errors.New("use --session and --generation together with a file")
 	}
 	if c.limit < 0 {
 		return c, errors.New("negative output limit")
@@ -140,6 +163,12 @@ func run(ctx context.Context, args []string, in io.Reader, out, diag io.Writer) 
 		}
 		if errors.Is(e, tlog.ErrStrategy) {
 			code = 2
+		}
+		if errors.Is(e, tlog.ErrGap) || errors.Is(e, tlog.ErrState) {
+			code = 5
+		}
+		if errors.Is(e, tlog.ErrLock) {
+			code = 6
 		}
 	}
 	if e == nil {
@@ -212,6 +241,39 @@ func (c config) execute(ctx context.Context, in io.Reader, w, diag io.Writer) er
 		}
 		o.Count = codec.Count
 	}
+	if c.session != "" {
+		dir := os.Getenv("TLOG_STATE_DIR")
+		if dir == "" {
+			base, e := os.UserConfigDir()
+			if e != nil {
+				return e
+			}
+			dir = filepath.Join(base, "tlog", "cursors")
+		}
+		session := tlog.Session{Name: c.session, Dir: dir}
+		if c.cmd == "show" {
+			a, b, err := lineRange(c.lines)
+			if err != nil {
+				return err
+			}
+			return session.Show(ctx, w, c.files[0], c.generation, a, b)
+		}
+		if c.reset {
+			return session.Reset()
+		}
+		if c.status {
+			u, e := session.Status()
+			if e != nil {
+				return e
+			}
+			return json.NewEncoder(w).Encode(u)
+		}
+		u, e := session.Poll(ctx, w, c.files[0], tlog.PollOptions{View: o, Final: c.final, Strict: c.strict})
+		if e == nil && c.json {
+			return json.NewEncoder(diag).Encode(u)
+		}
+		return e
+	}
 	for i, path := range c.files {
 		if len(c.files) > 1 {
 			if i > 0 {
@@ -253,14 +315,9 @@ func (c config) one(ctx context.Context, w io.Writer, r io.Reader, o tlog.Option
 	case "verify":
 		return tlog.Unpack(ctx, io.Discard, r, c.limit)
 	case "show":
-		a, b, found := strings.Cut(c.lines, "-")
-		if !found {
-			b = a
-		}
-		first, e := strconv.ParseInt(a, 10, 64)
-		last, f := strconv.ParseInt(b, 10, 64)
-		if e != nil || f != nil {
-			return errors.New("use --lines FIRST-LAST")
+		first, last, e := lineRange(c.lines)
+		if e != nil {
+			return e
 		}
 		return tlog.Show(w, r, first, last)
 	case "stats":
@@ -269,6 +326,19 @@ func (c config) one(ctx context.Context, w io.Writer, r io.Reader, o tlog.Option
 		_, err := tlog.View(ctx, w, r, o)
 		return err
 	}
+}
+
+func lineRange(lines string) (int64, int64, error) {
+	a, b, found := strings.Cut(lines, "-")
+	if !found {
+		b = a
+	}
+	first, e := strconv.ParseInt(a, 10, 64)
+	last, f := strconv.ParseInt(b, 10, 64)
+	if e != nil || f != nil || first < 1 || last < first {
+		return 0, 0, errors.New("use --lines FIRST-LAST")
+	}
+	return first, last, nil
 }
 
 type capture struct {

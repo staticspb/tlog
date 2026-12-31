@@ -10,7 +10,9 @@ These rules apply across the project. Read this file, README.md and any more spe
 - docs/corpora.md lists citable data sources, usage terms and the verified append experiment. experiments/corpus/check.py holds the source pins.
 - experiments/http_ids/probe.py and results.json form a synthetic reference experiment. They are separate from production code.
 
-The root Go library implements views and archives. cmd/tlog contains the CLI and token stats. Read docs/spec.md for byte and display contracts. Go 1.26+ is required. Run `go build ./cmd/tlog`, `go test ./...` and `go vet ./...` from the root. Use `go test -fuzz=FuzzArchive -fuzztime=10s .` for a local fuzz run. Keep examples LF-stable. Next, implement incremental cursor recovery and test the five-line fixture across polls.
+The root Go library implements views, archives and file cursors. cmd/tlog contains the CLI and token stats. Read docs/spec.md for byte, display and cursor contracts. Go 1.26+ is required. Run `go build ./cmd/tlog`, `go test ./...` and `go vet ./...` from the root. Use `go test -fuzz=FuzzArchive -fuzztime=10s .` for a local fuzz run. Keep examples LF-stable.
+
+Use `go test -run 'TestResume|TestContinuity|TestSuffixCost' .` for focused cursor checks. Set TLOG_STATE_DIR to a private temporary directory for CLI experiments. Never reset a user's cursor as part of tests. Next, exercise structured logging with a failing writer and concurrent producers.
 
 ## Reproduce the current check
 

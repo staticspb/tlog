@@ -30,6 +30,17 @@ The view preserves occurrence order. It groups adjacent repeats and homogeneous 
 
 Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
 
+## Read only new events
+
+```sh
+./tlog.exe examples/retry.log --session demo --new
+./tlog.exe examples/retry.log --session demo --new --json
+./tlog.exe --session demo --status
+./tlog.exe --session demo --reset
+```
+
+With a new session the first call returns five events and a generation ID. The second emits no payload unless the file grew. `--json` puts poll metadata on stderr. Use `show FILE --lines 1-3 --session demo --generation ID` to verify previously delivered evidence. The cursor waits for LF. Use `--final` once a source is closed. Exit 5 reports incompatible state or a gap, exit 6 a lock problem. On rotation, inspect the old file and start a new session for the new file. See [recovery guarantees](docs/spec.md#incremental-cursors).
+
 ## Try the research experiment
 
 In an isolated Python 3.10+ environment, run these commands from the project root. The first run may download the tokenizer vocabularies. The experiment generates all log records locally.
@@ -49,7 +60,7 @@ The [corpus guide](docs/corpora.md) lists ten sources, their stated data terms a
 python experiments/corpus/check.py --fetch
 ```
 
-The reference replay reconstructed all 798 byte streams, including three that ended without a newline. This checks fixture preparation and append boundaries. Production resume behavior and performance still require implementation and testing.
+The reference replay reconstructed all 798 byte streams, including three that ended without a newline. This checks fixture preparation and append boundaries. The Go cursor has separate tests for appends, replay, partial records and gaps.
 
 ## Continue the work
 
