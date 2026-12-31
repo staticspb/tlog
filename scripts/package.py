@@ -42,7 +42,7 @@ def package(target, dest):
                  "docs/cli.md", "docs/spec.md", "benchmarks/guides/cli.md", "benchmarks/guides/corpora.md",
                  "examples/quickstart/repeated.log", "examples/quickstart/events.jsonl", "examples/quickstart/retry.log"]
         paths.extend(["examples/README.md", "benchmarks/README.md", "benchmarks/guides/field.md", "docs/logging.md"])
-        paths.extend(["benchmarks/index.html", "benchmarks/charts/volume.svg", "benchmarks/charts/go.svg",
+        paths.extend(["benchmarks/index.html", "benchmarks/charts/cost.svg", "benchmarks/charts/volume.svg", "benchmarks/charts/go.svg",
                       "benchmarks/guides/scale.md"])
         paths.extend(f"docs/brand/tlog-on-{theme}.{ext}" for theme in ("light", "dark")
                      for ext in ("svg", "png"))

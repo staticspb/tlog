@@ -121,29 +121,29 @@ if __name__ == "__main__":
     pipeline_report.check()
     charts.render(rows, stream_run, cases, stream, args.check)
     a, b, n = charts.token_totals(rows)
-    public = dict(field_report.groups())["Public windows"]
-    delta = field_report.totals(public, "o200k_base")
-    savings = charts.savings(delta["literal_delta"], delta["delta"])
+    size = sum(r["source_bytes"] for r in rows)
     es = next(r for r in rows if r["name"] == "Elasticsearch")
-    raw, view, _ = charts.token_totals([es])
-    overview = (f"## One Elasticsearch log, {es['lines']:,} lines\n\n"
-                f"Reading every line of this {es['source_bytes']/1e9:.2f} GB public log through TLOG "
-                f"saved **{raw-view:,} tokens ({charts.savings(raw, view)})**. "
-                f"We split the file at line boundaries into {es['requests']:,} independent chunks "
-                "of up to 2 MiB and counted `o200k_base` tokens across all chunks.\n\n"
-                "| Public logs | Original tokens | TLOG tokens | Saved |\n"
-                "|---|---:|---:|---:|\n"
-                f"| Elasticsearch | {raw:,} | {view:,} | {charts.savings(raw, view)} |\n"
-                f"| All three collections including Elasticsearch | {a:,} | {b:,} | {charts.savings(a, b)} |\n\n"
-                f"Across {sum(r['files'] for r in rows):,} files ({sum(r['source_bytes'] for r in rows)/1e9:.2f} GB), "
-                f"{n} of {sum(r['requests'] for r in rows):,} chunks grew with the default byte-based selection. "
-                "Elasticsearch drives most of the [gain over dev.4](benchmarks/guides/scale.md#what-changed-since-dev4). These counts measure token cost only. No model was called.\n\n"
-                "<details>\n<summary>Compare Elasticsearch, Android and Sock Shop</summary>\n\n"
-                "![Token savings by log collection](benchmarks/charts/volume.svg)\n\n"
-                f"A [separate four-poll test](benchmarks/guides/field.md) saved **{savings}** "
-                f"over plain text with the same cursor on {len(public)} short samples.\n\n"
-                "See [datasets and methodology](benchmarks/guides/scale.md) or open the "
-                "[interactive report](benchmarks/index.html) locally after extraction.\n\n</details>")
+    seconds = stream_run["elapsed_ns"] / 1e9
+    overview = (
+        f"On **{size/1e9:.2f} GB of public logs**, TLOG cut input tokens by **{charts.savings(a,b)}**. "
+        f"At an illustrative USD {charts.EXAMPLE_USD} per million input tokens, that would save "
+        f"**{charts.input_cost(a-b)}** across the full benchmark.\n\n"
+        f"![Estimated input cost falls from {charts.input_cost(a)} to {charts.input_cost(b)}]"
+        "(benchmarks/charts/cost.svg)\n\n"
+        f"**Estimate your savings** with the [offline calculator](benchmarks/index.html) "
+        f"after downloading it. The benchmark counted {a:,} original and {b:,} compressed "
+        f"`o200k_base` tokens. Elasticsearch dominates the mix. "
+        f"Of {sum(r['requests'] for r in rows):,} chunks, {n} grew. "
+        "The estimate assumes all text is billed once at the same uncached rate. "
+        "It excludes processing, follow-up calls and output tokens.\n\n"
+        "## Processing speed\n\n"
+        f"**{es['lines']:,} lines in {seconds:.2f} seconds** "
+        f"({es['source_bytes']/charts.MIB/seconds:.1f} MiB/s). "
+        f"The Go library processed one {es['source_bytes']/1e9:.2f} GB Elasticsearch file locally. "
+        "Median of three runs including gzip decompression and hashing, without token counting or model calls.\n\n"
+        "[Compare log types](benchmarks/guides/scale.md) · "
+        "[See the test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · "
+        "[Measure incremental updates](benchmarks/guides/field.md)")
     update(ROOT / "README.md", overview, args.check)
     update(BASE / "guides/scale.md", charts.scale_tables(rows, stream_run), args.check)
     summary = ("### Go logging\n\n![Go logging paths](charts/go.svg)\n\n" + pipeline_report.brief()

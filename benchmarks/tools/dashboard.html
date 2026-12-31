@@ -24,7 +24,7 @@ nav button[aria-pressed=true]{color:white;border-color:#48ddbd}
 nav button:hover{color:#fff}
 label,.tiny,th{font:600 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
 label{display:flex;align-items:center;gap:10px}
-select{font:500 14px/1.4 "Segoe UI",system-ui,sans-serif;background:white;color:var(--ink);border:1px solid #bfcbd5;padding:8px 10px;border-radius:6px;max-width:100%}
+input,select{font:500 14px/1.4 "Segoe UI",system-ui,sans-serif;background:white;color:var(--ink);border:1px solid #bfcbd5;padding:8px 10px;border-radius:6px;max-width:100%}
 header label{color:#a6bbd0}
 header select{background:#203c59;color:white;border-color:#4c667e}
 :focus-visible{outline:3px solid #e99a21;outline-offset:3px}
@@ -84,6 +84,10 @@ nav{gap:0;justify-content:space-between}nav button{font-size:12px}
 main{padding-top:20px}.controls{gap:8px}.row label{flex-wrap:wrap}
 }
 @media print{body{background:white}header{background:white;color:var(--ink)}nav,.brand span{display:none}*{print-color-adjust:exact}section,.stat{break-inside:avoid}}
+.estimate{margin:14px 0;display:flex;gap:16px;flex-wrap:wrap}
+.estimate label{display:grid;gap:4px;flex:1 1 180px;min-width:0}
+.estimate input,.estimate select{width:100%;min-width:0}
+#costResult{display:block;font-weight:600;color:var(--teal);font-size:19px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -139,17 +143,50 @@ function layout(title,subtitle,controls,html,method){
  el('content').innerHTML=html
  el('method').textContent=method
 }
+const estimate={mix:'all',price:String(data.examplePrice),volume:''}
+function costCalculator(rows){
+ return section('Estimate input savings',
+ '<div class="estimate"><label>Log mix<select id="mix"><option value="all">Full benchmark</option>'+
+ rows.map(r=>'<option>'+r.name+'</option>').join('')+'</select></label>'+
+ '<label>USD per 1M input tokens<input type="number" step="any" min="0" id="price" required></label>'+
+ '<label>Original input tokens<input type="number" min="0" step="1" id="volume"></label></div>'+
+ '<output id="costResult" for="mix price volume"></output>'+
+ note('Leave volume empty to use the selected benchmark. Custom volumes assume the same compression ratio. Flat uncached input rate only. Excludes local compute, model output and additional requests.'))
+}
+function wireCalculator(rows){
+ const refresh=()=>{
+  const chosen=rows.filter(r=>estimate.mix==='all'||r.name===estimate.mix)
+  const original=sum(chosen,'source'),view=sum(chosen,'view')
+  el('volume').placeholder=fmt(original)
+  const qty=estimate.volume===''?original:Number(estimate.volume)
+  const cost=qty*Number(estimate.price)/1e6
+  const usd=n=>'$'+fmt(n,2)
+  const valid=el('price').validity.valid && el('volume').validity.valid &&
+   Number.isSafeInteger(qty) && Number.isFinite(cost) && cost<=Number.MAX_SAFE_INTEGER/100
+  el('costResult').textContent=valid?
+   usd(cost*(1-view/original))+' estimated savings  ·  '+usd(cost)+' original  →  '+usd(cost*(view/original))+' with TLOG  ('+rate(original,view)+')':
+   'Check the price and enter a nonnegative whole token count within range.'
+ }
+ for(const id of ['mix','price','volume']){
+  const control=el(id)
+  control.value=estimate[id]
+  control.oninput=control.onchange=()=>{estimate[id]=control.value;refresh()}
+ }
+ refresh()
+}
 function scale(enc){
  const rows=data.scale.map(r=>({...r,...r.tokens[enc]}))
  const a=sum(rows,'source'),b=sum(rows,'view'),s=data.stream
  layout('Full log collections','Default byte selection on all matching log files. Each request ends at a line boundary or EOF, up to 2 MiB. Token counts include the view headers.','',
  stats(card('Tokens saved',rate(a,b),fmt(a-b)+' fewer tokens'),card('Input volume',fmt(sum(rows,'source_bytes')/1e9,2)+' GB',fmt(sum(rows,'lines'))+' lines across '+fmt(sum(rows,'files'))+' files'),card('View tokens',fmt(b),fmt(a)+' original tokens'))+
+ costCalculator(rows)+
  section('Tokens by collection',pairs(rows.map(r=>[r.name,r.source,r.view]))+note('Bars start at zero and share one scale. Percentages show savings within each collection. Totals weight by token count, so Elasticsearch has the most influence.'),legend('Original','TLOG'))+
  section('Full coverage',grid(['Collection','Files','Lines','Requests','Input tokens','View tokens','Saved','Grew¹'],rows.map(r=>[r.name,fmt(r.files),fmt(r.lines),fmt(r.requests),fmt(r.source),fmt(r.view),change(r.source,r.view),fmt(r.grew)]))+
  '<p class="note">¹ Requests whose view exceeded the source. UTF-8 files only. No deduplication or sampling. Decimal GB.</p>')+
  section('Elasticsearch in one pass',grid(['Go library','Source bytes','View bytes','Byte savings','Median time','Sampled heap²'],[['One call to View',fmt(s.stats.input_bytes),fmt(s.stats.output_bytes),change(s.stats.input_bytes,s.stats.output_bytes),fmt(s.elapsed_ns/1e9,1)+' s',fmt(s.max_sampled_heap_object_bytes/1048576,1)+' MiB']])+
  '<p class="note">Three continuous runs including decompression and hashing. ² Highest observed Go heap object bytes, sampled every 16 MiB. Peak process memory and tokenizer time are outside this measure.</p>'),
  'dev.5 · Scale and continuous stream')
+ wireCalculator(rows)
 }
 function go(enc){
  const labels={orders:'1,000 orders',short:'10 orders',single:'1 order',nested:'128 nested events',immediate:'1,000 immediate flushes'}

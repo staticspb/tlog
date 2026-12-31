@@ -114,6 +114,37 @@ def svg(title, desc, height, items):
     return xml
 
 
+EXAMPLE_USD = 2
+
+
+def input_cost(tokens):
+    return f"${tokens * EXAMPLE_USD / 1e6:,.2f}"
+
+
+def cost_chart(rows):
+    raw, view, _ = token_totals(rows)
+    delta = raw - view
+    title = f"{input_cost(delta)} less in input costs"
+    p = [text(34, 38, "TLOG   /   INPUT COST ESTIMATE", 17, MUTED, 700),
+         text(1006, 38, f"${EXAMPLE_USD} per 1M input tokens   ·   o200k_base", 18, MUTED, 500, True),
+         text(32, 91, title, 41, INK, 700),
+         text(1006, 89, savings(raw, view) + " saved", 29, TEAL, 700, True),
+         rect(28, 114, 984, 137, "#ffffff", 12)]
+    for i, (name, value, color) in enumerate([("Original", raw, BLUE), ("TLOG", view, TEAL)]):
+        y = 158 + 55*i
+        p.extend([text(50, y, name, 21, INK, 600),
+                  rect(163, y-22, 650*value/raw, 28, color, 5),
+                  text(985, y, input_cost(value), 24, color, 700, True)])
+    p.append(text(34, 290, "Estimated savings at the same log mix", 20, MUTED, 600))
+    for i, (label, amount) in enumerate([("100M tokens", 100_000_000), ("1B tokens", 1_000_000_000),
+                                        ("Full benchmark", raw)]):
+        x = 34 + 330*i
+        p.extend([text(x, 333, label, 19, INK, 500),
+                  text(x, 372, input_cost(amount*delta/raw), 30, TEAL, 700)])
+    desc = f"At the example price, original {input_cost(raw)}, TLOG {input_cost(view)}. Both bars start at zero."
+    return svg(title, desc, 402, p)
+
+
 def volume_chart(rows):
     a,b,n = token_totals(rows)
     size = sum(r["source_bytes"] for r in rows)
@@ -174,7 +205,7 @@ def dashboard(rows, stream, cli, latency):
     def cases(items, label, source):
         return [dict(label=r[label], **{e:[r["tokens"][e][source], r["tokens"][e]["selected"]] for e in ENC})
                 for r in items]
-    data = dict(scale=rows, stream=stream, field=field, go=go, cli=cases(cli,"dataset","input"),
+    data = dict(examplePrice=EXAMPLE_USD, scale=rows, stream=stream, field=field, go=go, cli=cases(cli,"dataset","input"),
                 lab=cases(groups["Synthetic lab"],"family","source"),
                 latency=[dict(mib=v["history_mib"],idle=v["idle"]["p50_ms"],one=v["one"]["p50_ms"],
                               tail=v["one"]["p95_ms"],read=v["one"]["max_read"]) for v in latency["cases"]])
@@ -185,7 +216,7 @@ def dashboard(rows, stream, cli, latency):
 
 
 def render(rows, stream, cli, latency, check):
-    for name,content in (("charts/volume.svg",volume_chart(rows)), ("charts/go.svg",go_chart()),
+    for name,content in (("charts/cost.svg",cost_chart(rows)), ("charts/volume.svg",volume_chart(rows)), ("charts/go.svg",go_chart()),
                          ("index.html",dashboard(rows,stream,cli,latency))):
         path = BASE / name
         if check:

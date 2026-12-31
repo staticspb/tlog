@@ -37,6 +37,12 @@ The primary measurement asks how many tokens an agent would receive if it inspec
 Elasticsearch covered 14,001,234 lines in one call. Output fell from 8,565,304,619 to 2,434,363,480 bytes (71.58% saved). The median of three runs was 38.54 seconds (211.9 MiB/s). The highest of 1,530 samples of Go heap objects was 3.64 MiB. The source digest and line count match the independent CLI replay.
 <!-- /measurements -->
 
+## Estimate input costs
+
+Open the [calculator](../index.html) locally. Select the closest workload and tokenizer. Enter your uncached price in USD per million tokens and the original log tokens you actually send. Leave volume blank for the measured input. If your agent already filters logs, use only the tokens remaining after filtering.
+
+Estimated savings equal original billed log tokens × (1 − view tokens / original tokens) × price per million ÷ 1,000,000. The README scales this ratio to two hypothetical volumes. They assume the same mix and chunking. The benchmark measures token counts offline. The example rate is illustrative. The calculator excludes cache discounts, variable pricing, output, extra calls and local compute. A fresh file may compress differently.
+
 ## What changed since dev.4?
 
 The default CLI used the same three archives, request limits and reference tokenizers in both versions. The [current counts](../data/scale.json) match the source hashes, line counts, request counts and input token totals at edac8e8 (benchmarks/data/scale.json). These collections were used to develop the selector. They are not a blind evaluation.

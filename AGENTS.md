@@ -49,6 +49,8 @@ Run `go test ./cmd/tlog -run 'TestTokenCounts|TestWhitespaceParity'` after chang
 
 Keep the Shell wordmark in docs/brand. File names identify the background color. Use the light and dark SVGs in the README picture and retain transparent PNG exports for portable use. The report generator embeds the dark-background SVG in the offline dashboard. Regenerate the report after a logo change.
 
+Keep the example USD rate in EXAMPLE_USD in benchmarks/tools/charts.py. Derive the README, cost chart and offline calculator from the same token counts. Label estimates and assumptions. Keep stream timing separate from token scoring. Test both encodings, per-collection estimates, empty volume, custom volume and zero price in the offline ZIP.
+
 Read benchmarks/guides/scale.md before full runs. Use benchmarks/tools/scale.py for bounded CLI requests, benchmarks/stream for one continuous Go call and benchmarks/tools/field.py for four-poll comparisons. The latter requires dev.2 as its reference. Compare automatic and literal deltas at identical source boundaries. Keep large-log coverage separate from overlapping short windows and synthetic examples.
 
 After reviewing measurements, run `python benchmarks/report.py` to update the guides, README, SVGs and standalone benchmarks/index.html together. Edit the template in benchmarks/tools/dashboard.html and the renderer in benchmarks/tools/charts.py. Do not hand-edit generated outputs. Run `python benchmarks/report.py --check` and `python scripts/check.py`. Verify both tokenizers, all navigation tabs, small screens and the offline ZIP. Keep the dashboard self-contained and free of log excerpts.

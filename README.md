@@ -6,37 +6,27 @@
   </picture>
 </h1>
 
-**Give AI agents more log history for the same token budget.**
+**Spend fewer tokens on repetitive logs.**
 
-TLOG is a local CLI and Go library that turns logs into compact, readable text. It groups repeated messages and shared JSON fields, keeps events in order, and lets an agent go back to the original lines. When a file grows, the agent can pick up where it left off.
-
-[Quickstart](#quickstart) · [CLI guide](docs/cli.md) · [Go integration](docs/logging.md) · [Examples](examples/README.md) · [Benchmarks](benchmarks/README.md)
+TLOG compresses logs into readable text for AI agents. The local CLI and Go library keep events in order, let agents verify original lines and send only new events as logs grow.
 
 <!-- measurements -->
-## One Elasticsearch log, 14,001,234 lines
+On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illustrative USD 2 per million input tokens, that would save **$3,275.25** across the full benchmark.
 
-Reading every line of this 8.57 GB public log through TLOG saved **1,499,298,770 tokens (56.67%)**. We split the file at line boundaries into 4,088 independent chunks of up to 2 MiB and counted `o200k_base` tokens across all chunks.
+![Estimated input cost falls from $6,757.44 to $3,482.19](benchmarks/charts/cost.svg)
 
-| Public logs | Original tokens | TLOG tokens | Saved |
-|---|---:|---:|---:|
-| Elasticsearch | 2,645,640,764 | 1,146,341,994 | 56.67% |
-| All three collections including Elasticsearch | 3,378,717,587 | 1,741,093,957 | 48.47% |
+**Estimate your savings** with the [offline calculator](benchmarks/index.html) after downloading it. The benchmark counted 3,378,717,587 original and 1,741,093,957 compressed `o200k_base` tokens. Elasticsearch dominates the mix. Of 5,853 chunks, 23 grew. The estimate assumes all text is billed once at the same uncached rate. It excludes processing, follow-up calls and output tokens.
 
-Across 1,043 files (10.47 GB), 23 of 5,853 chunks grew with the default byte-based selection. Elasticsearch drives most of the [gain over dev.4](benchmarks/guides/scale.md#what-changed-since-dev4). These counts measure token cost only. No model was called.
+## Processing speed
 
-<details>
-<summary>Compare Elasticsearch, Android and Sock Shop</summary>
+**14,001,234 lines in 38.54 seconds** (211.9 MiB/s). The Go library processed one 8.57 GB Elasticsearch file locally. Median of three runs including gzip decompression and hashing, without token counting or model calls.
 
-![Token savings by log collection](benchmarks/charts/volume.svg)
-
-A [separate four-poll test](benchmarks/guides/field.md) saved **24.37%** over plain text with the same cursor on 78 short samples.
-
-See [datasets and methodology](benchmarks/guides/scale.md) or open the [interactive report](benchmarks/index.html) locally after extraction.
-
-</details>
+[Compare log types](benchmarks/guides/scale.md) · [See the test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · [Measure incremental updates](benchmarks/guides/field.md)
 <!-- /measurements -->
 
 ## Quickstart
+
+[CLI guide](docs/cli.md) · [Go integration](docs/logging.md) · [Examples](examples/README.md) · [Benchmarks](benchmarks/README.md)
 
 Use a large local file in place of `service.log`. Build from the repository root with Go 1.26+ or skip the build if you have a [portable ZIP](docs/portable.md).
 

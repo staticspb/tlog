@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 402" width="1040" height="402" role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">$3,275.25 less in input costs</title><desc id="description">At the example price, original $6,757.44, TLOG $3,482.19. Both bars start at zero.</desc>
+<rect x="0" y="0" width="1040.00" height="402" rx="16" fill="#f3f6fa"/>
+<text x="34" y="38" fill="#50667c" font-size="17" font-weight="700" text-anchor="start">TLOG   /   INPUT COST ESTIMATE</text>
+<text x="1006" y="38" fill="#50667c" font-size="18" font-weight="500" text-anchor="end">$2 per 1M input tokens   ·   o200k_base</text>
+<text x="32" y="91" fill="#122941" font-size="41" font-weight="700" text-anchor="start">$3,275.25 less in input costs</text>
+<text x="1006" y="89" fill="#007c70" font-size="29" font-weight="700" text-anchor="end">48.47% saved</text>
+<rect x="28" y="114" width="984.00" height="137" rx="12" fill="#ffffff"/>
+<text x="50" y="158" fill="#122941" font-size="21" font-weight="600" text-anchor="start">Original</text>
+<rect x="163" y="136" width="650.00" height="28" rx="5" fill="#526f99"/>
+<text x="985" y="158" fill="#526f99" font-size="24" font-weight="700" text-anchor="end">$6,757.44</text>
+<text x="50" y="213" fill="#122941" font-size="21" font-weight="600" text-anchor="start">TLOG</text>
+<rect x="163" y="191" width="334.95" height="28" rx="5" fill="#007c70"/>
+<text x="985" y="213" fill="#007c70" font-size="24" font-weight="700" text-anchor="end">$3,482.19</text>
+<text x="34" y="290" fill="#50667c" font-size="20" font-weight="600" text-anchor="start">Estimated savings at the same log mix</text>
+<text x="34" y="333" fill="#122941" font-size="19" font-weight="500" text-anchor="start">100M tokens</text>
+<text x="34" y="372" fill="#007c70" font-size="30" font-weight="700" text-anchor="start">$96.94</text>
+<text x="364" y="333" fill="#122941" font-size="19" font-weight="500" text-anchor="start">1B tokens</text>
+<text x="364" y="372" fill="#007c70" font-size="30" font-weight="700" text-anchor="start">$969.38</text>
+<text x="694" y="333" fill="#122941" font-size="19" font-weight="500" text-anchor="start">Full benchmark</text>
+<text x="694" y="372" fill="#007c70" font-size="30" font-weight="700" text-anchor="start">$3,275.25</text>
+</svg>
