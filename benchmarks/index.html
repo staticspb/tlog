@@ -15,7 +15,7 @@ header{background:#10243b;color:white}
 .top,.row,footer{justify-content:space-between}
 .top{padding:23px 0 17px}
 .brand{font-size:19px;font-weight:500;gap:12px}
-.brand strong{letter-spacing:.06em;font-weight:800}
+.brand svg{width:105px;height:auto}
 .brand span{border-left:1px solid #496078;padding-left:15px;color:#d1dce9}
 nav{gap:30px}
 button,select{font:inherit;font-size:14px;cursor:pointer}
@@ -89,7 +89,7 @@ main{padding-top:20px}.controls{gap:8px}.row label{flex-wrap:wrap}
 <body>
 <header><div class="wrap">
 <div class="top">
-<div class="brand"><svg width="28" height="29" viewBox="0 0 28 29" aria-hidden="true"><path fill="#5be0bc" d="M0 2h28v5H0zm5 9h18v5H5zm5 9h8v5h-8z"/></svg><strong>TLOG</strong><span>Benchmark explorer</span></div>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="357" height="131" viewBox="0 0 357 131" role="img"><title>TLOG</title><g transform="translate(12 12)"><path fill="#4AE3BB" fill-rule="evenodd" d="M0 27L12 15 45 48 12 81 0 69 21 48Z"/><path fill="#F0F7FF" fill-rule="evenodd" d="M63 4H82V21H102V37H82V57Q82 65 90 65H102V81H86Q63 81 63 59V37H51V21H63Z"/><path fill="#F0F7FF" fill-rule="evenodd" d="M113 0H132V57Q132 65 140 65H147V81H136Q113 81 113 59Z"/><path fill="#F0F7FF" fill-rule="evenodd" d="M183 19C203 19 215 31 215 51S203 83 183 83 151 71 151 51 163 19 183 19Z M183 35C174 35 170 41 170 51S174 67 183 67 196 61 196 51 192 35 183 35Z"/><path fill="#F0F7FF" fill-rule="evenodd" d="M266 21H284V77Q284 107 252 107H230V91H252Q265 91 265 78V73Q259 80 248 80C231 80 221 68 221 50S231 19 248 19Q260 19 266 27Z M253 35C244 35 240 41 240 50S244 64 253 64 266 58 266 50 262 35 253 35Z"/><rect x="296" y="66" width="37" height="15" rx="0" fill="#4AE3BB"/></g></svg><span>Benchmark explorer</span></div>
 <label>Tokenizer <select id="encoding"><option>o200k_base</option><option>cl100k_base</option></select></label>
 </div>
 <nav aria-label="Benchmark suites"><button data-tab="scale">Large logs</button><button data-tab="go">Go logging</button><button data-tab="delta">File sessions</button><button data-tab="cases">CLI cases</button></nav>

@@ -15,7 +15,7 @@ header{background:#10243b;color:white}
 .top,.row,footer{justify-content:space-between}
 .top{padding:23px 0 17px}
 .brand{font-size:19px;font-weight:500;gap:12px}
-.brand strong{letter-spacing:.06em;font-weight:800}
+.brand svg{width:105px;height:auto}
 .brand span{border-left:1px solid #496078;padding-left:15px;color:#d1dce9}
 nav{gap:30px}
 button,select{font:inherit;font-size:14px;cursor:pointer}
@@ -89,7 +89,7 @@ main{padding-top:20px}.controls{gap:8px}.row label{flex-wrap:wrap}
 <body>
 <header><div class="wrap">
 <div class="top">
-<div class="brand"><svg width="28" height="29" viewBox="0 0 28 29" aria-hidden="true"><path fill="#5be0bc" d="M0 2h28v5H0zm5 9h18v5H5zm5 9h8v5h-8z"/></svg><strong>TLOG</strong><span>Benchmark explorer</span></div>
+<div class="brand">__TLOG_LOGO__<span>Benchmark explorer</span></div>
 <label>Tokenizer <select id="encoding"><option>o200k_base</option><option>cl100k_base</option></select></label>
 </div>
 <nav aria-label="Benchmark suites"><button data-tab="scale">Large logs</button><button data-tab="go">Go logging</button><button data-tab="delta">File sessions</button><button data-tab="cases">CLI cases</button></nav>

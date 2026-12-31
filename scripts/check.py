@@ -30,6 +30,8 @@ def docs():
             sections = re.findall(r"^## .+$", text, re.M)
             require(len(sections) == len(set(sections)), "duplicate agent instructions")
         require(text.count("```") % 2 == 0, f"incomplete code block in {doc.name}")
+        for asset in re.findall(r'(?:src|srcset)="(docs/brand/[^"]+)"', text):
+            require((doc.parent / asset).is_file(), f"missing logo {asset}")
         for link in re.findall(r"\]\(([^)]+)\)", text):
             if "://" not in link:
                 target = doc.parent / link.split("#")[0]

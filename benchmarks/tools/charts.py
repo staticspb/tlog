@@ -179,6 +179,8 @@ def dashboard(rows, stream, cli, latency):
                 latency=[dict(mib=v["history_mib"],idle=v["idle"]["p50_ms"],one=v["one"]["p50_ms"],
                               tail=v["one"]["p95_ms"],read=v["one"]["max_read"]) for v in latency["cases"]])
     template=(BASE / "tools/dashboard.html").read_text(encoding="utf8")
+    logo = (BASE.parent / "docs/brand/tlog-on-dark.svg").read_text(encoding="utf8").strip()
+    template = template.replace("__TLOG_LOGO__", logo)
     return template.replace("__TLOG_DATA__",json.dumps(data, separators=(",",":")).replace("<", "\\u003c"))
 
 

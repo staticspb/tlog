@@ -1,4 +1,10 @@
-# TLOG
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/tlog-on-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/brand/tlog-on-light.svg">
+    <img src="docs/brand/tlog-on-light.png" width="240" alt="TLOG">
+  </picture>
+</h1>
 
 Shrink repeated log lines for an AI agent while keeping the original evidence easy to find. Local Go library and CLI, currently a development preview.
 
