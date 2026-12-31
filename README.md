@@ -11,17 +11,19 @@
 TLOG compresses logs into readable text for AI agents. The local CLI and Go library keep events in order, let agents verify original lines and send only new events as logs grow.
 
 <!-- measurements -->
-On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illustrative USD 2 per million input tokens, that would save **$3,275.25** across the full benchmark.
+On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illustrative USD 2 per million input tokens, that takes the estimated bill from **\$6,757.44** to **\$3,482.19** for a saving of **\$3,275.25**.
 
-![Estimated input cost falls from $6,757.44 to $3,482.19](benchmarks/charts/cost.svg)
+## Input cost by log volume
 
-**Estimate your savings** with the [offline calculator](benchmarks/index.html) after downloading it. The benchmark counted 3,378,717,587 original and 1,741,093,957 compressed `o200k_base` tokens. Elasticsearch dominates the mix. Of 5,853 chunks, 23 grew. The estimate assumes all text is billed once at the same uncached rate. It excludes processing, follow-up calls and output tokens.
+![Estimated input savings from 0 to 600 MB for Elasticsearch, Sock Shop and Android](benchmarks/charts/cost.svg)
+
+The chart compares the first 600 MB of each collection. The full benchmark above counts all 5,853 chunks with `o200k_base`. Elasticsearch accounts for most of the savings. 23 chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)
 
 ## Processing speed
 
-**14,001,234 lines in 38.54 seconds** (211.9 MiB/s). The Go library processed one 8.57 GB Elasticsearch file locally. Median of three runs including gzip decompression and hashing, without token counting or model calls.
+![14,001,234 Elasticsearch lines in 38.54 seconds at 211.9 MiB/s median](benchmarks/charts/speed.svg)
 
-[Compare log types](benchmarks/guides/scale.md) · [See the test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · [Measure incremental updates](benchmarks/guides/field.md)
+Timing includes gzip decompression, TLOG processing and hashing. Token counting and model calls are excluded. [Test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · [Incremental updates](benchmarks/guides/field.md)
 <!-- /measurements -->
 
 ## Quickstart

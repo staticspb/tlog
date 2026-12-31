@@ -1,11 +1,13 @@
 """Offline, deterministic figures from the same reviewed inputs as the tables."""
 from html import escape
 import json
+import math
 from pathlib import Path
 import statistics
 from xml.etree import ElementTree
 
 from . import field_report, pipeline_report
+from .volume import STEP, POINTS
 from .scale import LIMIT, SOURCES, FILES
 
 BASE = Path(__file__).resolve().parents[1]
@@ -104,13 +106,15 @@ def rect(x, y, w, h, color, radius=3):
     return f'<rect x="{x}" y="{y}" width="{w:.2f}" height="{h}" rx="{radius}" fill="{color}"/>'
 
 
-def svg(title, desc, height, items):
+def svg(title, desc, height, items, prefix=""):
     xml = "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 {height}" width="1040" height="{height}" '
-        'role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">',
-        f'<title id="title">{escape(title)}</title><desc id="description">{escape(desc)}</desc>',
+        f'role="img" aria-labelledby="{prefix}title {prefix}description" font-family="Segoe UI, Arial, sans-serif">',
+        f'<title id="{prefix}title">{escape(title)}</title><desc id="{prefix}description">{escape(desc)}</desc>',
         rect(0,0,1040,height,"#f3f6fa",16), *items, "</svg>", ""])
-    ElementTree.fromstring(xml)
+    root = ElementTree.fromstring(xml)
+    if set(root.get("aria-labelledby").split()) != {node.get("id") for node in root if node.get("id")}:
+        raise ValueError("invalid chart accessibility labels")
     return xml
 
 
@@ -121,28 +125,110 @@ def input_cost(tokens):
     return f"${tokens * EXAMPLE_USD / 1e6:,.2f}"
 
 
-def cost_chart(rows):
-    raw, view, _ = token_totals(rows)
-    delta = raw - view
-    title = f"{input_cost(delta)} less in input costs"
-    p = [text(34, 38, "TLOG   /   INPUT COST ESTIMATE", 17, MUTED, 700),
-         text(1006, 38, f"${EXAMPLE_USD} per 1M input tokens   ·   o200k_base", 18, MUTED, 500, True),
-         text(32, 91, title, 41, INK, 700),
-         text(1006, 89, savings(raw, view) + " saved", 29, TEAL, 700, True),
-         rect(28, 114, 984, 137, "#ffffff", 12)]
-    for i, (name, value, color) in enumerate([("Original", raw, BLUE), ("TLOG", view, TEAL)]):
-        y = 158 + 55*i
-        p.extend([text(50, y, name, 21, INK, 600),
-                  rect(163, y-22, 650*value/raw, 28, color, 5),
-                  text(985, y, input_cost(value), 24, color, 700, True)])
-    p.append(text(34, 290, "Estimated savings at the same log mix", 20, MUTED, 600))
-    for i, (label, amount) in enumerate([("100M tokens", 100_000_000), ("1B tokens", 1_000_000_000),
-                                        ("Full benchmark", raw)]):
-        x = 34 + 330*i
-        p.extend([text(x, 333, label, 19, INK, 500),
-                  text(x, 372, input_cost(amount*delta/raw), 30, TEAL, 700)])
-    desc = f"At the example price, original {input_cost(raw)}, TLOG {input_cost(view)}. Both bars start at zero."
-    return svg(title, desc, 402, p)
+COLORS = {"Elasticsearch": TEAL, "Sock Shop": "#415ec4", "Android": "#ac5119"}
+
+
+def checkpoints(rows):
+    report = read("volume.json")
+    if (report["version"] != "0.1.0-dev.5" or report["reference"] != "0.14.0"
+            or report["archives"] != FILES or report["step"] != STEP
+            or report["limit"] != LIMIT or set(report["groups"]) != set(COLORS)):
+        raise ValueError("unexpected volume inputs")
+    for r in rows:
+        points = report["groups"][r["name"]]
+        if len(points) != POINTS:
+            raise ValueError("missing checkpoint")
+        prev = 0
+        last = dict.fromkeys(ENC, (0, 0))
+        for j, point in enumerate(points, 1):
+            if not (0 <= point["source_bytes"] - j*STEP < LIMIT
+                    and prev < point["requests"] <= r["requests"]):
+                raise ValueError("checkpoint outside request boundary")
+            prev = point["requests"]
+            for enc in ENC:
+                a, b = point["tokens"][enc]
+                if not (last[enc][0] < a <= r["tokens"][enc]["source"]
+                        and last[enc][1] < b <= r["tokens"][enc]["view"]):
+                    raise ValueError("invalid cumulative token counts")
+            last = point["tokens"]
+    return report["groups"]
+
+
+def cost_chart(groups, enc):
+    def saved(point):
+        a, b = point["tokens"][enc]
+        return (a-b)*EXAMPLE_USD/1e6
+
+    title = "Input savings by log volume"
+    p = [text(32, 39, "TLOG    /    ESTIMATED COST", 17, MUTED, 700),
+         text(1008, 39, f"${EXAMPLE_USD} per 1M input tokens    ·    {enc}", 18, MUTED, 500, True),
+         text(32, 86, title, 37, INK, 700), rect(26, 108, 988, 345, "#ffffff", 12)]
+    peak = max(saved(q) for points in groups.values() for q in points)
+    tick = max(1, math.ceil(peak/5/10)*10)
+    for i in range(6):
+        y = 390 - i*49
+        p.extend([rect(110, y, 622, 1, "#dae4ee"), text(93, y+6, f"${tick*i}", 17, MUTED, 500, True)])
+    for i in range(7):
+        x = 110 + 103*i
+        p.append(text(x+6, 426, f"{i*100} MB" if i else "0", 16, MUTED, 500, True))
+    endpoints = []
+    for name, color in COLORS.items():
+        pts = [(110, 390)] + [(110 + 618*q["source_bytes"]/(STEP*POINTS),
+                               390 - 49*saved(q)/tick) for q in groups[name]]
+        path = " ".join(f"{x:.2f},{y:.2f}" for x,y in pts)
+        p.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="4" stroke-linejoin="round"/>')
+        for x, y in pts[4::4]:
+            p.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="{color}" stroke="#fff" stroke-width="2"/>')
+        endpoints.append((pts[-1][1], name, color, saved(groups[name][-1])))
+    previous = 90
+    for y, name, color, amount in sorted(endpoints):
+        pos = round(max(y, previous+46), 2)
+        previous = pos
+        p.extend([text(753, pos+6, name, 18, color, 650),
+                  text(992, pos+6, f"${amount:,.2f}", 20, color, 700, True)])
+    p.append(text(34, 494, "Estimated savings at each checkpoint", 22, INK, 700))
+    for i, label in enumerate(["100 MB", "300 MB", "600 MB", "Saved at 600 MB"]):
+        p.append(text([405, 580, 755, 994][i], 536, label, 17, MUTED, 600, True))
+    for i, (name, color) in enumerate(COLORS.items()):
+        y = 574+i*44
+        points = groups[name]
+        p.extend([rect(32, y-27, 974, 1, "#d7e2eb"), rect(38, y-13, 13, 13, color),
+                  text(66, y, name, 19, INK, 600)])
+        for x, j in zip([405, 580, 755], [4, 12, 24]):
+            p.append(text(x, y, f"${saved(points[j-1]):,.2f}", 20, INK, 500, True))
+        p.append(text(994, y, savings(*points[-1]["tokens"][enc]), 20, color, 700, True))
+    p.append(text(34, 709, "Cumulative reads at 25 MB intervals, rounded up to the next complete request (up to 2 MiB).", 17, MUTED))
+    desc = "Estimated USD saved on each collection at about 600 MB. " + ", ".join(
+        f"{name} ${amount:,.2f}" for _, name, _, amount in endpoints)
+    return svg(title, desc, 736, p)
+
+
+def speed_chart(stream):
+    size = stream["stats"]["input_bytes"]
+    median = stream["elapsed_ns"]
+    mb = size/MIB
+    rate = mb*1e9/median
+    title = f"{rate:.1f} MiB/s"
+    p = [rect(0, 0, 1040, 116, "#122941", 14), rect(0, 90, 1040, 26, "#122941", 0),
+         text(32, 36, "MEDIAN THROUGHPUT", 16, "#a6c6dc", 650),
+         text(32, 88, title, 41, "#6ce0c7", 700),
+         text(1006, 45, f"Elasticsearch   /   {size/1e9:.2f} GB", 23, "#ffffff", 600, True),
+         text(1006, 84, f"{stream['stats']['lines']:,} lines    ·    {median/1e9:.2f} s median", 21, "#c2d8e9", 500, True),
+         text(34, 155, "Run", 17, MUTED, 600), text(138, 155, "Throughput", 17, MUTED, 600),
+         text(1000, 155, "Elapsed", 17, MUTED, 600, True)]
+    durations = [v["elapsed_ns"] for v in read("continuous.json")]
+    maximum = mb*1e9/min(durations)
+    for i, duration in enumerate(durations):
+        y = 198+49*i
+        value = mb*1e9/duration
+        color = TEAL if duration == median else BLUE
+        p.extend([text(35, y, f"0{i+1}", 20, INK, 600),
+                  rect(138, y-21, 562, 25, "#dfe7ef", 5),
+                  rect(138, y-21, 562*value/maximum, 25, color, 5),
+                  text(857, y, f"{value:.1f} MiB/s", 21, color, 650, True),
+                  text(1000, y, f"{duration/1e9:.2f} s", 21, INK, 600, True)])
+    p.append(text(34, 349, "One continuous Go call per run    /    Windows x64    /    Intel Core i5-13600KF    /    Go 1.27", 18, MUTED, 500))
+    return svg(title, "Throughput from zero to the fastest trial. Teal marks the median run.", 378, p, "speed-")
 
 
 def volume_chart(rows):
@@ -188,7 +274,7 @@ def go_chart():
     return svg(title,"Lower is better on both axes. Direct and staged produce the same output.",328,p)
 
 
-def dashboard(rows, stream, cli, latency):
+def dashboard(rows, stream, cli, latency, costs, speed):
     groups = dict(field_report.groups())
     field = {name:{e:field_report.totals(rs,e) for e in ENC}
              for name,rs in groups.items() if name!="Synthetic lab"}
@@ -205,7 +291,7 @@ def dashboard(rows, stream, cli, latency):
     def cases(items, label, source):
         return [dict(label=r[label], **{e:[r["tokens"][e][source], r["tokens"][e]["selected"]] for e in ENC})
                 for r in items]
-    data = dict(examplePrice=EXAMPLE_USD, scale=rows, stream=stream, field=field, go=go, cli=cases(cli,"dataset","input"),
+    data = dict(costCharts=costs, speedChart=speed, scale=rows, stream=stream, field=field, go=go, cli=cases(cli,"dataset","input"),
                 lab=cases(groups["Synthetic lab"],"family","source"),
                 latency=[dict(mib=v["history_mib"],idle=v["idle"]["p50_ms"],one=v["one"]["p50_ms"],
                               tail=v["one"]["p95_ms"],read=v["one"]["max_read"]) for v in latency["cases"]])
@@ -216,8 +302,11 @@ def dashboard(rows, stream, cli, latency):
 
 
 def render(rows, stream, cli, latency, check):
-    for name,content in (("charts/cost.svg",cost_chart(rows)), ("charts/volume.svg",volume_chart(rows)), ("charts/go.svg",go_chart()),
-                         ("index.html",dashboard(rows,stream,cli,latency))):
+    groups = checkpoints(rows)
+    costs = {enc: cost_chart(groups, enc) for enc in ENC}
+    speed = speed_chart(stream)
+    for name,content in (("charts/cost.svg",costs[O]), ("charts/speed.svg",speed), ("charts/volume.svg",volume_chart(rows)), ("charts/go.svg",go_chart()),
+                         ("index.html",dashboard(rows,stream,cli,latency,costs,speed))):
         path = BASE / name
         if check:
             if not path.is_file() or path.read_text(encoding="utf8") != content:

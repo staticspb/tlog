@@ -39,9 +39,11 @@ Elasticsearch covered 14,001,234 lines in one call. Output fell from 8,565,304,6
 
 ## Estimate input costs
 
-Open the [calculator](../index.html) locally. Select the closest workload and tokenizer. Enter your uncached price in USD per million tokens and the original log tokens you actually send. Leave volume blank for the measured input. If your agent already filters logs, use only the tokens remaining after filtering.
+![Estimated savings by log volume](../charts/cost.svg)
 
-Estimated savings equal original billed log tokens × (1 − view tokens / original tokens) × price per million ÷ 1,000,000. The README scales this ratio to two hypothetical volumes. They assume the same mix and chunking. The benchmark measures token counts offline. The example rate is illustrative. The calculator excludes cache discounts, variable pricing, output, extra calls and local compute. A fresh file may compress differently.
+The [checkpoint series](../data/volume.json) uses the same source order and request boundaries as the full run. At each 25 MB threshold through 600 MB, record the first complete request that reaches the threshold. Each point includes all preceding requests. The horizontal coordinates use actual decimal megabytes, up to 2 MiB beyond the target. Lines connect measured points. Collection order affects these prefixes, so the final point can differ from the full-collection rate.
+
+Estimated USD saved = (original tokens − view tokens) × input price per million ÷ 1,000,000. The examples assume a single uncached read at a flat rate. They exclude local compute, cache discounts, output and follow-up calls. For filtered logs, count only what would reach the model.
 
 ## What changed since dev.4?
 
@@ -60,6 +62,8 @@ The view carries the mapping locally, so an agent needs the [entire block](../..
 
 ## Speed and allocation costs
 
+![Three continuous Elasticsearch runs](../charts/speed.svg)
+
 The continuous Elasticsearch run stayed close to the historical dev.4 median of 212.2 MiB/s at 211.9 MiB/s for dev.5. Output changed from 6,996,936,303 to 2,434,363,480 bytes. Peak sampled Go heap objects rose from 3.46 to 3.64 MiB. The three new times ranged from 37.56 to 41.61 seconds. This comparison does not establish a full-stream speedup.
 
 We also ran five alternating pairs of in-memory tests with the same Go 1.27.0 toolchain on Windows x64 after token scoring finished. These are medians in decimal MB/s and allocations per complete operation. [Raw trials](../data/selector-speed.txt) include time and cumulative allocated bytes. The first three cases process 4,000 synthetic JSON lines. The remaining cases repeat local fixtures to just under 32 KiB. None include token counting.
@@ -76,95 +80,7 @@ We also ran five alternating pairs of in-memory tests with the same Go 1.27.0 to
 To repeat, compile each revision with `go test -c -o bench.exe .` at the repository root. Run the command below in each tree five times, switching which tree goes first after each pair. Start with edac8e8. Compare medians and inspect variation across trials.
 
 ```sh
-./bench.exe '-test.run=^
-
-We verified the SHA-256 of every original archive before reading members. See [the recorded pins and counts](../data/scale.json) and the [catalog](corpora.md) for authors and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) data terms. No individual external log entries are distributed.
-
-- [Elasticsearch server logs](https://zenodo.org/records/10516227) contribute the entire `elasticsearch/elasticsearch.log` member of `elasticsearch.tar.gz`. It dominates total volume.
-- [RCAEval v2](https://zenodo.org/records/14590730) contributes all 30 `/logs.csv` members of `RE3-SS.zip`, including headers. Other RCAEval archives, labels and metrics are excluded.
-- [ABRLog](https://zenodo.org/records/21892365) contributes every `.txt` member of `ABRLog_Dataset.zip`, including small reports.
-
-ZIP members are read in lexical path order. Collection hashes cover concatenated source bytes in that order. No files are merged for scoring. Every input byte is retained, including repeated messages, blank lines and unterminated tails. A line is a physical line, not necessarily a complete logical event. There is no deduplication. The [78-window study](field.md) overlaps this data and must not be added to it.
-
-## How to read the numbers
-
-Each request contains the longest prefix ending in LF within 2 MiB, or the entire remaining tail below that limit. A fresh dev.5 CLI receives those original bytes on stdin with automatic byte selection. Each request starts at line 1. A production agent needs the source and request offset for global citations. The encoder still uses bounded internal blocks. The reference counts the **complete original and delivered text for the same request** with tiktoken 0.14.0 and special tokens disabled. The 1 MiB limit of `stats` does not apply to this external measurement.
-
-Weighted savings divide total tokens saved by total source tokens. Medians give each request equal weight, even a tiny final tail. Negative savings mean growth. Escaping unsafe text and using bytes for candidate selection can increase token cost. The results do not include chat wrappers, tool metadata, follow-up retrieval, model processing or response quality. The 2 MiB cap is a benchmark parameter, not a suggested model context size.
-
-The [continuous test](../stream/main.go) runs `tlog.View` once with default options and hashes the output. It covers the same Elasticsearch bytes, preserves line numbering across blocks and does not tokenize. Its output size may differ from the sum of separately rendered requests. The [local measurement](../data/continuous.json) includes gzip inflation, input and output hashing, parsing and rendering. Archive verification and program startup occur before timing. The destination is a hash writer. The report uses three fresh Windows x64 processes on a Core i5-13600KF after token scoring finished. Each process makes one continuous call. All output digests matched. No speedup or latency guarantee follows from these observations. Go heap object bytes are sampled every 16 MiB of input. Peaks between samples, other memory classes and operating system RSS are outside the measurement.
-
-## Try a large file locally
-
-For an existing append-only file, preserve the original. To inspect a snapshot, send the result to a new path. To follow later additions, choose a fresh session name. Use a separate private location for state. The first session call reads the existing history. Advance the session only when the consumer can accept the full delivery. Run these Bash commands in a private directory with new destination paths and enough storage. Use either the first command for a snapshot or the last two commands for polling.
-
-```sh
-./tlog.exe service.log -o service.view
-./tlog.exe service.log --session orders --new > initial.view
-./tlog.exe service.log --session orders --new --json > updates.view
-```
-
-For a new deployment start with a representative sample and check rare errors using `show`. A single line including its delimiter must fit within 1 MiB for the readable view. The full file can be much larger. The view is not redacted. Keep it private and never send it to a model without reviewing the content and the model's available context.
-
-## Reproduce from source
-
-Keep all three archives in a private directory named by DATA_DIR. Use the filenames above. About 421 MB of compressed input is read locally. No extraction to disk is required. Use a fresh scratch directory. Lower the worker count if memory is constrained. The number of workers affects wall time, not request boundaries. Compare fingerprints and deterministic counts before updating the reports.
-
-```sh
-go build -trimpath -buildvcs=false -ldflags "-s -w" -o tlog.exe ./cmd/tlog
-python -m pip install tiktoken==0.14.0 numpy==2.5.3
-python -c "from pathlib import Path; Path('.cache').mkdir(exist_ok=True)"
-python benchmarks/tools/scale.py ./tlog.exe --local DATA_DIR --workers 8 --output .cache/scale.json
-go build -trimpath -o .cache/stream.exe ./benchmarks/stream
-python benchmarks/tools/scale.py .cache/stream.exe --continuous --local DATA_DIR --output .cache/continuous.json
-python benchmarks/report.py --check
-```
-
-Use Python 3.14 for the recorded package versions. The scoring program records completed families as it runs. Only a report containing all three is accepted. The final check verifies the committed figures offline. Regenerate them with `python benchmarks/report.py` only after reviewing the new results. '-test.bench=BenchmarkEngine/(auto|rows|raw)$|BenchmarkField
-
-We verified the SHA-256 of every original archive before reading members. See [the recorded pins and counts](../data/scale.json) and the [catalog](corpora.md) for authors and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) data terms. No individual external log entries are distributed.
-
-- [Elasticsearch server logs](https://zenodo.org/records/10516227) contribute the entire `elasticsearch/elasticsearch.log` member of `elasticsearch.tar.gz`. It dominates total volume.
-- [RCAEval v2](https://zenodo.org/records/14590730) contributes all 30 `/logs.csv` members of `RE3-SS.zip`, including headers. Other RCAEval archives, labels and metrics are excluded.
-- [ABRLog](https://zenodo.org/records/21892365) contributes every `.txt` member of `ABRLog_Dataset.zip`, including small reports.
-
-ZIP members are read in lexical path order. Collection hashes cover concatenated source bytes in that order. No files are merged for scoring. Every input byte is retained, including repeated messages, blank lines and unterminated tails. A line is a physical line, not necessarily a complete logical event. There is no deduplication. The [78-window study](field.md) overlaps this data and must not be added to it.
-
-## How to read the numbers
-
-Each request contains the longest prefix ending in LF within 2 MiB, or the entire remaining tail below that limit. A fresh dev.5 CLI receives those original bytes on stdin with automatic byte selection. Each request starts at line 1. A production agent needs the source and request offset for global citations. The encoder still uses bounded internal blocks. The reference counts the **complete original and delivered text for the same request** with tiktoken 0.14.0 and special tokens disabled. The 1 MiB limit of `stats` does not apply to this external measurement.
-
-Weighted savings divide total tokens saved by total source tokens. Medians give each request equal weight, even a tiny final tail. Negative savings mean growth. Escaping unsafe text and using bytes for candidate selection can increase token cost. The results do not include chat wrappers, tool metadata, follow-up retrieval, model processing or response quality. The 2 MiB cap is a benchmark parameter, not a suggested model context size.
-
-The [continuous test](../stream/main.go) runs `tlog.View` once with default options and hashes the output. It covers the same Elasticsearch bytes, preserves line numbering across blocks and does not tokenize. Its output size may differ from the sum of separately rendered requests. The [local measurement](../data/continuous.json) includes gzip inflation, input and output hashing, parsing and rendering. Archive verification and program startup occur before timing. The destination is a hash writer. The report uses three fresh Windows x64 processes on a Core i5-13600KF after token scoring finished. Each process makes one continuous call. All output digests matched. No speedup or latency guarantee follows from these observations. Go heap object bytes are sampled every 16 MiB of input. Peaks between samples, other memory classes and operating system RSS are outside the measurement.
-
-## Try a large file locally
-
-For an existing append-only file, preserve the original. To inspect a snapshot, send the result to a new path. To follow later additions, choose a fresh session name. Use a separate private location for state. The first session call reads the existing history. Advance the session only when the consumer can accept the full delivery. Run these Bash commands in a private directory with new destination paths and enough storage. Use either the first command for a snapshot or the last two commands for polling.
-
-```sh
-./tlog.exe service.log -o service.view
-./tlog.exe service.log --session orders --new > initial.view
-./tlog.exe service.log --session orders --new --json > updates.view
-```
-
-For a new deployment start with a representative sample and check rare errors using `show`. A single line including its delimiter must fit within 1 MiB for the readable view. The full file can be much larger. The view is not redacted. Keep it private and never send it to a model without reviewing the content and the model's available context.
-
-## Reproduce from source
-
-Keep all three archives in a private directory named by DATA_DIR. Use the filenames above. About 421 MB of compressed input is read locally. No extraction to disk is required. Use a fresh scratch directory. Lower the worker count if memory is constrained. The number of workers affects wall time, not request boundaries. Compare fingerprints and deterministic counts before updating the reports.
-
-```sh
-go build -trimpath -buildvcs=false -ldflags "-s -w" -o tlog.exe ./cmd/tlog
-python -m pip install tiktoken==0.14.0 numpy==2.5.3
-python -c "from pathlib import Path; Path('.cache').mkdir(exist_ok=True)"
-python benchmarks/tools/scale.py ./tlog.exe --local DATA_DIR --workers 8 --output .cache/scale.json
-go build -trimpath -o .cache/stream.exe ./benchmarks/stream
-python benchmarks/tools/scale.py .cache/stream.exe --continuous --local DATA_DIR --output .cache/continuous.json
-python benchmarks/report.py --check
-```
-
-Use Python 3.14 for the recorded package versions. The scoring program records completed families as it runs. Only a report containing all three is accepted. The final check verifies the committed figures offline. Regenerate them with `python benchmarks/report.py` only after reviewing the new results. '-test.benchmem' '-test.benchtime=300ms' '-test.count=1'
+./bench.exe '-test.run=^$' '-test.bench=BenchmarkEngine/(auto|rows|raw)$|BenchmarkField$' '-test.benchmem' '-test.benchtime=300ms' '-test.count=1'
 ```
 
 The library reuses storage within each call, validates JSON with Go's standard library and retains the original lexemes. ASCII scanning skips eight printable bytes at a time and falls back to the Unicode and control checks. The CLI uses tiktoken-go/tokenizer and regexp2 for exact token selection. The default path does not run a tokenizer. Archive compression is independent of readable views.
@@ -207,6 +123,7 @@ Keep all three archives in a private directory named by DATA_DIR. Use the filena
 go build -trimpath -buildvcs=false -ldflags "-s -w" -o tlog.exe ./cmd/tlog
 python -m pip install tiktoken==0.14.0 numpy==2.5.3
 python -c "from pathlib import Path; Path('.cache').mkdir(exist_ok=True)"
+python benchmarks/tools/volume.py ./tlog.exe --local DATA_DIR --workers 8 --output .cache/volume.json
 python benchmarks/tools/scale.py ./tlog.exe --local DATA_DIR --workers 8 --output .cache/scale.json
 go build -trimpath -o .cache/stream.exe ./benchmarks/stream
 python benchmarks/tools/scale.py .cache/stream.exe --continuous --local DATA_DIR --output .cache/continuous.json

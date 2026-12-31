@@ -126,24 +126,23 @@ if __name__ == "__main__":
     seconds = stream_run["elapsed_ns"] / 1e9
     overview = (
         f"On **{size/1e9:.2f} GB of public logs**, TLOG cut input tokens by **{charts.savings(a,b)}**. "
-        f"At an illustrative USD {charts.EXAMPLE_USD} per million input tokens, that would save "
-        f"**{charts.input_cost(a-b)}** across the full benchmark.\n\n"
-        f"![Estimated input cost falls from {charts.input_cost(a)} to {charts.input_cost(b)}]"
+        f"At an illustrative USD {charts.EXAMPLE_USD} per million input tokens, that takes the estimated bill "
+        f"from **\\{charts.input_cost(a)}** to **\\{charts.input_cost(b)}** "
+        f"for a saving of **\\{charts.input_cost(a-b)}**.\n\n"
+        "## Input cost by log volume\n\n"
+        "![Estimated input savings from 0 to 600 MB for Elasticsearch, Sock Shop and Android]"
         "(benchmarks/charts/cost.svg)\n\n"
-        f"**Estimate your savings** with the [offline calculator](benchmarks/index.html) "
-        f"after downloading it. The benchmark counted {a:,} original and {b:,} compressed "
-        f"`o200k_base` tokens. Elasticsearch dominates the mix. "
-        f"Of {sum(r['requests'] for r in rows):,} chunks, {n} grew. "
-        "The estimate assumes all text is billed once at the same uncached rate. "
-        "It excludes processing, follow-up calls and output tokens.\n\n"
+        f"The chart compares the first 600 MB of each collection. "
+        f"The full benchmark above counts all {sum(r['requests'] for r in rows):,} chunks "
+        f"with `o200k_base`. Elasticsearch accounts for most of the savings. "
+        f"{n} chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)\n\n"
         "## Processing speed\n\n"
-        f"**{es['lines']:,} lines in {seconds:.2f} seconds** "
-        f"({es['source_bytes']/charts.MIB/seconds:.1f} MiB/s). "
-        f"The Go library processed one {es['source_bytes']/1e9:.2f} GB Elasticsearch file locally. "
-        "Median of three runs including gzip decompression and hashing, without token counting or model calls.\n\n"
-        "[Compare log types](benchmarks/guides/scale.md) · "
-        "[See the test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · "
-        "[Measure incremental updates](benchmarks/guides/field.md)")
+        f"![{es['lines']:,} Elasticsearch lines in {seconds:.2f} seconds at "
+        f"{es['source_bytes']/charts.MIB/seconds:.1f} MiB/s median](benchmarks/charts/speed.svg)\n\n"
+        "Timing includes gzip decompression, TLOG processing and hashing. "
+        "Token counting and model calls are excluded. "
+        "[Test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · "
+        "[Incremental updates](benchmarks/guides/field.md)")
     update(ROOT / "README.md", overview, args.check)
     update(BASE / "guides/scale.md", charts.scale_tables(rows, stream_run), args.check)
     summary = ("### Go logging\n\n![Go logging paths](charts/go.svg)\n\n" + pipeline_report.brief()
