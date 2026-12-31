@@ -1,0 +1,2739 @@
+{
+  "schema": 1,
+  "reference": "0.14.0",
+  "files": {
+    "elasticsearch.tar.gz": "0c11428f9046d7839d80eb1fab0a4a6eb8a97f2184ef708900dab5534aae53d6",
+    "RE3-SS.zip": "6c760fe241e7c4ec11c280a55388b2361ddb31e074c1b97893b11c8c334def08",
+    "ABRLog_Dataset.zip": "d07ce32c6b71f46331b6d8c9e5f0ef8769b4dce357d62006acadbc8302a0d1b0"
+  },
+  "rows": [
+    {
+      "family": "build",
+      "sha256": "2a17cf326a4f5ae8938d8d792dc11a1b73c22122223a3a95eece70fba3254a02",
+      "bytes": 352,
+      "lines": 19,
+      "read": 2929,
+      "tokens": {
+        "o200k_base": {
+          "source": 96,
+          "previous": 35,
+          "selected": 35,
+          "default": 35,
+          "dictionaries": 0,
+          "resend": 246,
+          "prior_delta": 115,
+          "delta": 115
+        },
+        "cl100k_base": {
+          "source": 96,
+          "previous": 35,
+          "selected": 35,
+          "default": 35,
+          "dictionaries": 0,
+          "resend": 246,
+          "prior_delta": 115,
+          "delta": 115
+        }
+      }
+    },
+    {
+      "family": "gateway",
+      "sha256": "5b44077f1b77a4771d535c015bbcdacfae946a1d4201ec89dfad540435cdd031",
+      "bytes": 1640,
+      "lines": 20,
+      "read": 13661,
+      "tokens": {
+        "o200k_base": {
+          "source": 880,
+          "previous": 880,
+          "selected": 799,
+          "default": 799,
+          "dictionaries": 1,
+          "resend": 2244,
+          "prior_delta": 934,
+          "delta": 888
+        },
+        "cl100k_base": {
+          "source": 880,
+          "previous": 880,
+          "selected": 799,
+          "default": 799,
+          "dictionaries": 1,
+          "resend": 2244,
+          "prior_delta": 934,
+          "delta": 888
+        }
+      }
+    },
+    {
+      "family": "java",
+      "sha256": "b45b2488bf4e8fb73e3482888dfa8475eb9ac53a0e68ac6e2891cbb44a8833e7",
+      "bytes": 244,
+      "lines": 9,
+      "read": 2029,
+      "tokens": {
+        "o200k_base": {
+          "source": 68,
+          "previous": 68,
+          "selected": 68,
+          "default": 68,
+          "dictionaries": 0,
+          "resend": 155,
+          "prior_delta": 119,
+          "delta": 119
+        },
+        "cl100k_base": {
+          "source": 68,
+          "previous": 68,
+          "selected": 68,
+          "default": 68,
+          "dictionaries": 0,
+          "resend": 155,
+          "prior_delta": 119,
+          "delta": 119
+        }
+      }
+    },
+    {
+      "family": "kube",
+      "sha256": "5b909a16191bfa5d4fe7bcd4afb6b0e1c2ac7459d7c98319e4155604e373b8d6",
+      "bytes": 1549,
+      "lines": 20,
+      "read": 12904,
+      "tokens": {
+        "o200k_base": {
+          "source": 563,
+          "previous": 362,
+          "selected": 362,
+          "default": 362,
+          "dictionaries": 0,
+          "resend": 1434,
+          "prior_delta": 446,
+          "delta": 446
+        },
+        "cl100k_base": {
+          "source": 563,
+          "previous": 362,
+          "selected": 362,
+          "default": 362,
+          "dictionaries": 0,
+          "resend": 1434,
+          "prior_delta": 446,
+          "delta": 446
+        }
+      }
+    },
+    {
+      "family": "markers",
+      "sha256": "e426b1b570e5166c8aa7c4716b6d6003b04c1eb183e5ac500160c8f98c585de7",
+      "bytes": 96,
+      "lines": 5,
+      "read": 797,
+      "tokens": {
+        "o200k_base": {
+          "source": 33,
+          "previous": 39,
+          "selected": 39,
+          "default": 39,
+          "dictionaries": 0,
+          "resend": 69,
+          "prior_delta": 90,
+          "delta": 90
+        },
+        "cl100k_base": {
+          "source": 32,
+          "previous": 38,
+          "selected": 38,
+          "default": 38,
+          "dictionaries": 0,
+          "resend": 67,
+          "prior_delta": 89,
+          "delta": 89
+        }
+      }
+    },
+    {
+      "family": "mobile",
+      "sha256": "a719ea1d773c68af9be3b56c3d40ebeb1138cfa05580d4c35bd15cdc8ef94e2e",
+      "bytes": 1443,
+      "lines": 20,
+      "read": 12022,
+      "tokens": {
+        "o200k_base": {
+          "source": 585,
+          "previous": 585,
+          "selected": 534,
+          "default": 534,
+          "dictionaries": 1,
+          "resend": 1489,
+          "prior_delta": 639,
+          "delta": 616
+        },
+        "cl100k_base": {
+          "source": 585,
+          "previous": 585,
+          "selected": 534,
+          "default": 534,
+          "dictionaries": 1,
+          "resend": 1489,
+          "prior_delta": 639,
+          "delta": 616
+        }
+      }
+    },
+    {
+      "family": "out-of-order",
+      "sha256": "1d65389a177b9311fd7f689c50f984a0835bdbdc976502c37ff88e70ce160575",
+      "bytes": 177,
+      "lines": 5,
+      "read": 1472,
+      "tokens": {
+        "o200k_base": {
+          "source": 61,
+          "previous": 61,
+          "selected": 61,
+          "default": 61,
+          "dictionaries": 0,
+          "resend": 134,
+          "prior_delta": 112,
+          "delta": 112
+        },
+        "cl100k_base": {
+          "source": 61,
+          "previous": 61,
+          "selected": 61,
+          "default": 61,
+          "dictionaries": 0,
+          "resend": 134,
+          "prior_delta": 112,
+          "delta": 112
+        }
+      }
+    },
+    {
+      "family": "postgres",
+      "sha256": "27ebcac4d28c8dd93c8c0bbac7438af5a8b7c24c3018d58839245672e2e6131c",
+      "bytes": 1553,
+      "lines": 20,
+      "read": 12936,
+      "tokens": {
+        "o200k_base": {
+          "source": 598,
+          "previous": 397,
+          "selected": 397,
+          "default": 397,
+          "dictionaries": 0,
+          "resend": 1526,
+          "prior_delta": 481,
+          "delta": 481
+        },
+        "cl100k_base": {
+          "source": 578,
+          "previous": 377,
+          "selected": 377,
+          "default": 377,
+          "dictionaries": 0,
+          "resend": 1475,
+          "prior_delta": 461,
+          "delta": 461
+        }
+      }
+    },
+    {
+      "family": "python",
+      "sha256": "1335a459c67f01a0f264eba0d11cf8abbc4433cb9798451031b230a926c293ae",
+      "bytes": 311,
+      "lines": 11,
+      "read": 2586,
+      "tokens": {
+        "o200k_base": {
+          "source": 77,
+          "previous": 77,
+          "selected": 77,
+          "default": 77,
+          "dictionaries": 0,
+          "resend": 206,
+          "prior_delta": 128,
+          "delta": 128
+        },
+        "cl100k_base": {
+          "source": 77,
+          "previous": 77,
+          "selected": 77,
+          "default": 77,
+          "dictionaries": 0,
+          "resend": 206,
+          "prior_delta": 128,
+          "delta": 128
+        }
+      }
+    },
+    {
+      "family": "redis",
+      "sha256": "3d4e8d4f9fe52694e133b506902a709089dda0d84fdb2305076fe1b8d07f38f2",
+      "bytes": 1484,
+      "lines": 20,
+      "read": 12361,
+      "tokens": {
+        "o200k_base": {
+          "source": 460,
+          "previous": 221,
+          "selected": 221,
+          "default": 221,
+          "dictionaries": 0,
+          "resend": 1173,
+          "prior_delta": 309,
+          "delta": 309
+        },
+        "cl100k_base": {
+          "source": 460,
+          "previous": 221,
+          "selected": 221,
+          "default": 221,
+          "dictionaries": 0,
+          "resend": 1173,
+          "prior_delta": 309,
+          "delta": 309
+        }
+      }
+    },
+    {
+      "family": "search",
+      "sha256": "0ff7e3873e830e69e80591fbdbc31af820b509dd8743439a262fa305552ff55c",
+      "bytes": 2884,
+      "lines": 20,
+      "read": 24029,
+      "tokens": {
+        "o200k_base": {
+          "source": 813,
+          "previous": 813,
+          "selected": 689,
+          "default": 689,
+          "dictionaries": 1,
+          "resend": 2069,
+          "prior_delta": 867,
+          "delta": 828
+        },
+        "cl100k_base": {
+          "source": 813,
+          "previous": 813,
+          "selected": 689,
+          "default": 689,
+          "dictionaries": 1,
+          "resend": 2069,
+          "prior_delta": 867,
+          "delta": 828
+        }
+      }
+    },
+    {
+      "family": "services",
+      "sha256": "5fbd42a71c93aa63c066b82c31cb69c68fc3aa30bbd0de6a012528469ccca55e",
+      "bytes": 1779,
+      "lines": 20,
+      "read": 14822,
+      "tokens": {
+        "o200k_base": {
+          "source": 561,
+          "previous": 561,
+          "selected": 401,
+          "default": 401,
+          "dictionaries": 1,
+          "resend": 1430,
+          "prior_delta": 615,
+          "delta": 526
+        },
+        "cl100k_base": {
+          "source": 571,
+          "previous": 571,
+          "selected": 402,
+          "default": 402,
+          "dictionaries": 1,
+          "resend": 1456,
+          "prior_delta": 625,
+          "delta": 528
+        }
+      }
+    },
+    {
+      "family": "spans",
+      "sha256": "7ce04da00cac46b46f7cd96c552e29b00a5ce40f16fd728b5fc5606a93e85012",
+      "bytes": 1572,
+      "lines": 20,
+      "read": 13097,
+      "tokens": {
+        "o200k_base": {
+          "source": 501,
+          "previous": 250,
+          "selected": 250,
+          "default": 250,
+          "dictionaries": 0,
+          "resend": 1277,
+          "prior_delta": 337,
+          "delta": 337
+        },
+        "cl100k_base": {
+          "source": 501,
+          "previous": 250,
+          "selected": 250,
+          "default": 250,
+          "dictionaries": 0,
+          "resend": 1277,
+          "prior_delta": 337,
+          "delta": 337
+        }
+      }
+    },
+    {
+      "family": "syslog",
+      "sha256": "7fd2a902387b43e1cdd3bd8793fc36c3e9b7d642a1f753a38a0ee99eebe99ee7",
+      "bytes": 1192,
+      "lines": 20,
+      "read": 9929,
+      "tokens": {
+        "o200k_base": {
+          "source": 535,
+          "previous": 535,
+          "selected": 407,
+          "default": 407,
+          "dictionaries": 1,
+          "resend": 1367,
+          "prior_delta": 589,
+          "delta": 517
+        },
+        "cl100k_base": {
+          "source": 535,
+          "previous": 535,
+          "selected": 407,
+          "default": 407,
+          "dictionaries": 1,
+          "resend": 1367,
+          "prior_delta": 589,
+          "delta": 517
+        }
+      }
+    },
+    {
+      "family": "tiny",
+      "sha256": "3b1146719c114bd83d9cd01007a93084afdd4fae3f239dea3729585762cff7c2",
+      "bytes": 18,
+      "lines": 2,
+      "read": 147,
+      "tokens": {
+        "o200k_base": {
+          "source": 6,
+          "previous": 6,
+          "selected": 6,
+          "default": 6,
+          "dictionaries": 0,
+          "resend": 8,
+          "prior_delta": 40,
+          "delta": 40
+        },
+        "cl100k_base": {
+          "source": 6,
+          "previous": 6,
+          "selected": 6,
+          "default": 6,
+          "dictionaries": 0,
+          "resend": 8,
+          "prior_delta": 40,
+          "delta": 40
+        }
+      }
+    },
+    {
+      "family": "unicode",
+      "sha256": "3211e7ef080774990281b783e5d11904f6d74817d75969998bd0cec23089dc90",
+      "bytes": 1475,
+      "lines": 20,
+      "read": 12286,
+      "tokens": {
+        "o200k_base": {
+          "source": 301,
+          "previous": 301,
+          "selected": 158,
+          "default": 158,
+          "dictionaries": 1,
+          "resend": 767,
+          "prior_delta": 355,
+          "delta": 275
+        },
+        "cl100k_base": {
+          "source": 521,
+          "previous": 521,
+          "selected": 179,
+          "default": 179,
+          "dictionaries": 1,
+          "resend": 1328,
+          "prior_delta": 575,
+          "delta": 373
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "8f146dbd5e930f7bade3ede1e0927d4c63452ae0d32688f74d06d5a81059e374",
+      "bytes": 32606,
+      "lines": 52,
+      "read": 114527,
+      "tokens": {
+        "o200k_base": {
+          "source": 9980,
+          "previous": 6628,
+          "selected": 5069,
+          "default": 6628,
+          "dictionaries": 1,
+          "resend": 26102,
+          "prior_delta": 6888,
+          "delta": 6888
+        },
+        "cl100k_base": {
+          "source": 10060,
+          "previous": 6644,
+          "selected": 5087,
+          "default": 6644,
+          "dictionaries": 1,
+          "resend": 26300,
+          "prior_delta": 6907,
+          "delta": 6907
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "28ce48a3cbe1e5a7bf3ebcd000c8ad4d1b06606245ffff833931a1511acf36c4",
+      "bytes": 32621,
+      "lines": 54,
+      "read": 114542,
+      "tokens": {
+        "o200k_base": {
+          "source": 9718,
+          "previous": 4314,
+          "selected": 4090,
+          "default": 4314,
+          "dictionaries": 1,
+          "resend": 25641,
+          "prior_delta": 4457,
+          "delta": 4457
+        },
+        "cl100k_base": {
+          "source": 9801,
+          "previous": 4320,
+          "selected": 4100,
+          "default": 4320,
+          "dictionaries": 1,
+          "resend": 25854,
+          "prior_delta": 4458,
+          "delta": 4458
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "e8b658962f9d6bc3a77a8cff87bf8fd4411f3945c401a598af7c1eda2c2ba27d",
+      "bytes": 32754,
+      "lines": 43,
+      "read": 114675,
+      "tokens": {
+        "o200k_base": {
+          "source": 10043,
+          "previous": 5830,
+          "selected": 5830,
+          "default": 5830,
+          "dictionaries": 0,
+          "resend": 26550,
+          "prior_delta": 5862,
+          "delta": 5862
+        },
+        "cl100k_base": {
+          "source": 10173,
+          "previous": 5919,
+          "selected": 5919,
+          "default": 5919,
+          "dictionaries": 0,
+          "resend": 26867,
+          "prior_delta": 5951,
+          "delta": 5951
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "76fbf803a475e4ed9d6376a74bcafe9e6a20854c305505420e143302b64916d3",
+      "bytes": 32648,
+      "lines": 57,
+      "read": 114569,
+      "tokens": {
+        "o200k_base": {
+          "source": 9956,
+          "previous": 5992,
+          "selected": 4670,
+          "default": 5992,
+          "dictionaries": 1,
+          "resend": 26255,
+          "prior_delta": 6346,
+          "delta": 6346
+        },
+        "cl100k_base": {
+          "source": 10034,
+          "previous": 5986,
+          "selected": 4680,
+          "default": 5986,
+          "dictionaries": 1,
+          "resend": 26458,
+          "prior_delta": 6344,
+          "delta": 6344
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "17ec3fd476a407ee63e8fea071be9487c3bd36b59b89ffb232a898dfa1d039ed",
+      "bytes": 32185,
+      "lines": 57,
+      "read": 114106,
+      "tokens": {
+        "o200k_base": {
+          "source": 9788,
+          "previous": 5037,
+          "selected": 4500,
+          "default": 5037,
+          "dictionaries": 1,
+          "resend": 25580,
+          "prior_delta": 5356,
+          "delta": 5356
+        },
+        "cl100k_base": {
+          "source": 9865,
+          "previous": 5050,
+          "selected": 4517,
+          "default": 5050,
+          "dictionaries": 1,
+          "resend": 25788,
+          "prior_delta": 5371,
+          "delta": 5371
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "6184aa7525640e6dd6868d9c7188fa792578be56c1e584c395f367360559177b",
+      "bytes": 32744,
+      "lines": 57,
+      "read": 114665,
+      "tokens": {
+        "o200k_base": {
+          "source": 9910,
+          "previous": 4223,
+          "selected": 4223,
+          "default": 4223,
+          "dictionaries": 0,
+          "resend": 26059,
+          "prior_delta": 4526,
+          "delta": 4526
+        },
+        "cl100k_base": {
+          "source": 9993,
+          "previous": 4196,
+          "selected": 4196,
+          "default": 4196,
+          "dictionaries": 0,
+          "resend": 26280,
+          "prior_delta": 4501,
+          "delta": 4501
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "043af09d22773dc4616fc63dd9a5d82db27e18330bf23b1355faa9123cde0963",
+      "bytes": 28612,
+      "lines": 47,
+      "read": 110533,
+      "tokens": {
+        "o200k_base": {
+          "source": 8840,
+          "previous": 4207,
+          "selected": 4207,
+          "default": 4207,
+          "dictionaries": 0,
+          "resend": 23129,
+          "prior_delta": 4364,
+          "delta": 4364
+        },
+        "cl100k_base": {
+          "source": 8907,
+          "previous": 4220,
+          "selected": 4220,
+          "default": 4220,
+          "dictionaries": 0,
+          "resend": 23315,
+          "prior_delta": 4378,
+          "delta": 4378
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "2c1e72ca9c028138838ac8decdd8042352866f25938c70c9a26e624cc741a4d5",
+      "bytes": 808,
+      "lines": 1,
+      "read": 6729,
+      "tokens": {
+        "o200k_base": {
+          "source": 267,
+          "previous": 267,
+          "selected": 267,
+          "default": 267,
+          "dictionaries": 0,
+          "resend": 267,
+          "prior_delta": 284,
+          "delta": 284
+        },
+        "cl100k_base": {
+          "source": 269,
+          "previous": 269,
+          "selected": 269,
+          "default": 269,
+          "dictionaries": 0,
+          "resend": 269,
+          "prior_delta": 286,
+          "delta": 286
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "60aeac0a7e1cfb72789ea2e884d7ba70d2e45972e51c85164d6e767bde909087",
+      "bytes": 32372,
+      "lines": 56,
+      "read": 114293,
+      "tokens": {
+        "o200k_base": {
+          "source": 9932,
+          "previous": 5250,
+          "selected": 4577,
+          "default": 5250,
+          "dictionaries": 1,
+          "resend": 25912,
+          "prior_delta": 5586,
+          "delta": 5586
+        },
+        "cl100k_base": {
+          "source": 10012,
+          "previous": 5262,
+          "selected": 4599,
+          "default": 5262,
+          "dictionaries": 1,
+          "resend": 26111,
+          "prior_delta": 5601,
+          "delta": 5601
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "deffc61a70b9d2a05bc1bfab3b5d4fce3f0988879a5aba70941f6d47847b2455",
+      "bytes": 32469,
+      "lines": 55,
+      "read": 114390,
+      "tokens": {
+        "o200k_base": {
+          "source": 10002,
+          "previous": 4922,
+          "selected": 4764,
+          "default": 4922,
+          "dictionaries": 1,
+          "resend": 26501,
+          "prior_delta": 5092,
+          "delta": 5092
+        },
+        "cl100k_base": {
+          "source": 10076,
+          "previous": 4928,
+          "selected": 4783,
+          "default": 4928,
+          "dictionaries": 1,
+          "resend": 26716,
+          "prior_delta": 5102,
+          "delta": 5102
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "bc4f6b4f7fe4fb5db5edb3b3ff6e62188acea2cc68c4e9b61fd090da2eab2854",
+      "bytes": 32467,
+      "lines": 53,
+      "read": 114388,
+      "tokens": {
+        "o200k_base": {
+          "source": 9356,
+          "previous": 3117,
+          "selected": 3117,
+          "default": 3117,
+          "dictionaries": 0,
+          "resend": 24512,
+          "prior_delta": 3397,
+          "delta": 3397
+        },
+        "cl100k_base": {
+          "source": 9418,
+          "previous": 3126,
+          "selected": 3126,
+          "default": 3126,
+          "dictionaries": 0,
+          "resend": 24669,
+          "prior_delta": 3406,
+          "delta": 3406
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "fe620cce952e4c17ee9de5e066f1ade1f11d2299b64850393f34a142d5d8fd85",
+      "bytes": 32629,
+      "lines": 54,
+      "read": 114550,
+      "tokens": {
+        "o200k_base": {
+          "source": 9728,
+          "previous": 4545,
+          "selected": 4169,
+          "default": 4545,
+          "dictionaries": 1,
+          "resend": 25661,
+          "prior_delta": 4688,
+          "delta": 4688
+        },
+        "cl100k_base": {
+          "source": 9816,
+          "previous": 4559,
+          "selected": 4184,
+          "default": 4559,
+          "dictionaries": 1,
+          "resend": 25892,
+          "prior_delta": 4697,
+          "delta": 4697
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "ef7ffb9787f0a626cb71c5ff328845cd5566d3648cddc19a39dc656061690f19",
+      "bytes": 31042,
+      "lines": 54,
+      "read": 112963,
+      "tokens": {
+        "o200k_base": {
+          "source": 9493,
+          "previous": 4291,
+          "selected": 4291,
+          "default": 4291,
+          "dictionaries": 0,
+          "resend": 24768,
+          "prior_delta": 4448,
+          "delta": 4448
+        },
+        "cl100k_base": {
+          "source": 9551,
+          "previous": 4265,
+          "selected": 4265,
+          "default": 4265,
+          "dictionaries": 0,
+          "resend": 24921,
+          "prior_delta": 4423,
+          "delta": 4423
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "98b3f286ef622716295ab2954bbe480e4164abded9584f85f9d243076028c0ff",
+      "bytes": 32495,
+      "lines": 56,
+      "read": 114416,
+      "tokens": {
+        "o200k_base": {
+          "source": 9890,
+          "previous": 4831,
+          "selected": 4220,
+          "default": 4831,
+          "dictionaries": 1,
+          "resend": 25947,
+          "prior_delta": 4922,
+          "delta": 4922
+        },
+        "cl100k_base": {
+          "source": 9963,
+          "previous": 4834,
+          "selected": 4233,
+          "default": 4834,
+          "dictionaries": 1,
+          "resend": 26137,
+          "prior_delta": 4937,
+          "delta": 4937
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "94ec366b6d5cfac683d474d72ce09f3158b60d3435a071c343e59da0f6dbede3",
+      "bytes": 32168,
+      "lines": 53,
+      "read": 114089,
+      "tokens": {
+        "o200k_base": {
+          "source": 9493,
+          "previous": 3341,
+          "selected": 3341,
+          "default": 3341,
+          "dictionaries": 0,
+          "resend": 25185,
+          "prior_delta": 3663,
+          "delta": 3663
+        },
+        "cl100k_base": {
+          "source": 9569,
+          "previous": 3328,
+          "selected": 3328,
+          "default": 3328,
+          "dictionaries": 0,
+          "resend": 25392,
+          "prior_delta": 3651,
+          "delta": 3651
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "cc5170a8c1349637fce586787d4c24980f2fe7c508b1323e7912362695035503",
+      "bytes": 156644,
+      "lines": 1,
+      "read": 387016,
+      "tokens": {
+        "o200k_base": {
+          "source": 40282,
+          "previous": 40282,
+          "selected": 40282,
+          "default": 40282,
+          "dictionaries": 0,
+          "resend": 40282,
+          "prior_delta": 40300,
+          "delta": 40300
+        },
+        "cl100k_base": {
+          "source": 40017,
+          "previous": 40017,
+          "selected": 40017,
+          "default": 40017,
+          "dictionaries": 0,
+          "resend": 40017,
+          "prior_delta": 40035,
+          "delta": 40035
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "81c25a6204ff70b00fc12cc9adbd411882bcb1f3ef25f42719dd0d49d47a4493",
+      "bytes": 32475,
+      "lines": 53,
+      "read": 114396,
+      "tokens": {
+        "o200k_base": {
+          "source": 9326,
+          "previous": 2988,
+          "selected": 2988,
+          "default": 2988,
+          "dictionaries": 0,
+          "resend": 24594,
+          "prior_delta": 3132,
+          "delta": 3132
+        },
+        "cl100k_base": {
+          "source": 9390,
+          "previous": 2998,
+          "selected": 2998,
+          "default": 2998,
+          "dictionaries": 0,
+          "resend": 24765,
+          "prior_delta": 3143,
+          "delta": 3143
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "c50f1eade8d20348634a8a62a4d6f838af05d8fa4fba8430c8d7f966c87e1f8e",
+      "bytes": 32661,
+      "lines": 54,
+      "read": 114582,
+      "tokens": {
+        "o200k_base": {
+          "source": 9671,
+          "previous": 3880,
+          "selected": 3880,
+          "default": 3880,
+          "dictionaries": 0,
+          "resend": 25530,
+          "prior_delta": 4202,
+          "delta": 4202
+        },
+        "cl100k_base": {
+          "source": 9752,
+          "previous": 3875,
+          "selected": 3875,
+          "default": 3875,
+          "dictionaries": 0,
+          "resend": 25747,
+          "prior_delta": 4198,
+          "delta": 4198
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "daefe0df58c3643d4cf42992c23173f1c32cc6fd187e0cba16b226d466c898ed",
+      "bytes": 32522,
+      "lines": 53,
+      "read": 114443,
+      "tokens": {
+        "o200k_base": {
+          "source": 9369,
+          "previous": 3131,
+          "selected": 3131,
+          "default": 3131,
+          "dictionaries": 0,
+          "resend": 24680,
+          "prior_delta": 3441,
+          "delta": 3441
+        },
+        "cl100k_base": {
+          "source": 9432,
+          "previous": 3141,
+          "selected": 3141,
+          "default": 3141,
+          "dictionaries": 0,
+          "resend": 24843,
+          "prior_delta": 3452,
+          "delta": 3452
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "36e9d84c3bb9c91261dad2e1d179efb3c9be2775a06cebfc5e43e9a1c272c0a0",
+      "bytes": 32420,
+      "lines": 51,
+      "read": 114341,
+      "tokens": {
+        "o200k_base": {
+          "source": 9602,
+          "previous": 3610,
+          "selected": 3610,
+          "default": 3610,
+          "dictionaries": 0,
+          "resend": 25187,
+          "prior_delta": 3890,
+          "delta": 3890
+        },
+        "cl100k_base": {
+          "source": 9676,
+          "previous": 3633,
+          "selected": 3633,
+          "default": 3633,
+          "dictionaries": 0,
+          "resend": 25381,
+          "prior_delta": 3913,
+          "delta": 3913
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "d7e79f093b4a75b4a18714723b58d296fd4461374d07aac738535d8348651f08",
+      "bytes": 32672,
+      "lines": 51,
+      "read": 114593,
+      "tokens": {
+        "o200k_base": {
+          "source": 10028,
+          "previous": 7708,
+          "selected": 5006,
+          "default": 7708,
+          "dictionaries": 1,
+          "resend": 26398,
+          "prior_delta": 7764,
+          "delta": 7764
+        },
+        "cl100k_base": {
+          "source": 10105,
+          "previous": 7742,
+          "selected": 5016,
+          "default": 7742,
+          "dictionaries": 1,
+          "resend": 26600,
+          "prior_delta": 7798,
+          "delta": 7798
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "340e375ca57fa9d3fbd2d1fdf9bd6f2b93bbc8b2df3a202642e9db5585202195",
+      "bytes": 32497,
+      "lines": 39,
+      "read": 114418,
+      "tokens": {
+        "o200k_base": {
+          "source": 10406,
+          "previous": 6596,
+          "selected": 6596,
+          "default": 6596,
+          "dictionaries": 0,
+          "resend": 27042,
+          "prior_delta": 6867,
+          "delta": 6867
+        },
+        "cl100k_base": {
+          "source": 10525,
+          "previous": 6675,
+          "selected": 6675,
+          "default": 6675,
+          "dictionaries": 0,
+          "resend": 27340,
+          "prior_delta": 6947,
+          "delta": 6947
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "6a7af9d4f733d3a7dbd1ff4f20a53cb7e90e6525d7f4063a72b233332d89959c",
+      "bytes": 32421,
+      "lines": 53,
+      "read": 114342,
+      "tokens": {
+        "o200k_base": {
+          "source": 9421,
+          "previous": 3459,
+          "selected": 3459,
+          "default": 3459,
+          "dictionaries": 0,
+          "resend": 24942,
+          "prior_delta": 3769,
+          "delta": 3769
+        },
+        "cl100k_base": {
+          "source": 9485,
+          "previous": 3470,
+          "selected": 3470,
+          "default": 3470,
+          "dictionaries": 0,
+          "resend": 25117,
+          "prior_delta": 3781,
+          "delta": 3781
+        }
+      }
+    },
+    {
+      "family": "Elasticsearch",
+      "sha256": "77b70f9c7c3102fe972770f0907e93f75133364907c78c899b2c7c816556c318",
+      "bytes": 32613,
+      "lines": 38,
+      "read": 114534,
+      "tokens": {
+        "o200k_base": {
+          "source": 10557,
+          "previous": 6852,
+          "selected": 6852,
+          "default": 6852,
+          "dictionaries": 0,
+          "resend": 27882,
+          "prior_delta": 6842,
+          "delta": 6842
+        },
+        "cl100k_base": {
+          "source": 10683,
+          "previous": 6939,
+          "selected": 6939,
+          "default": 6939,
+          "dictionaries": 0,
+          "resend": 28203,
+          "prior_delta": 6930,
+          "delta": 6930
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "d6d2e2a2ec7a7688192edc27be08e3bd4efbd0a9805688372cc57b6b82b93fbe",
+      "bytes": 32349,
+      "lines": 71,
+      "read": 114270,
+      "tokens": {
+        "o200k_base": {
+          "source": 9016,
+          "previous": 9016,
+          "selected": 6567,
+          "default": 6567,
+          "dictionaries": 1,
+          "resend": 23845,
+          "prior_delta": 9072,
+          "delta": 6926
+        },
+        "cl100k_base": {
+          "source": 8970,
+          "previous": 8970,
+          "selected": 6530,
+          "default": 6530,
+          "dictionaries": 1,
+          "resend": 23705,
+          "prior_delta": 9026,
+          "delta": 6882
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "6ac97a1f64a85943abe516b00a15b5942483276777c836ff3361a8afc42c38c5",
+      "bytes": 32680,
+      "lines": 132,
+      "read": 114601,
+      "tokens": {
+        "o200k_base": {
+          "source": 12398,
+          "previous": 12398,
+          "selected": 9373,
+          "default": 9373,
+          "dictionaries": 1,
+          "resend": 33220,
+          "prior_delta": 12454,
+          "delta": 9630
+        },
+        "cl100k_base": {
+          "source": 12453,
+          "previous": 12453,
+          "selected": 9346,
+          "default": 9346,
+          "dictionaries": 1,
+          "resend": 33377,
+          "prior_delta": 12509,
+          "delta": 9605
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "6d7eed1c7f990bceb4ec36781f3b0cb07700ded57c0362af446faeda25b2c2bf",
+      "bytes": 32153,
+      "lines": 116,
+      "read": 114074,
+      "tokens": {
+        "o200k_base": {
+          "source": 12063,
+          "previous": 12063,
+          "selected": 9072,
+          "default": 9072,
+          "dictionaries": 1,
+          "resend": 31717,
+          "prior_delta": 12119,
+          "delta": 9758
+        },
+        "cl100k_base": {
+          "source": 12127,
+          "previous": 12127,
+          "selected": 9061,
+          "default": 9061,
+          "dictionaries": 1,
+          "resend": 31860,
+          "prior_delta": 12183,
+          "delta": 9748
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "cefe5d0125e821830566f7b52560edfd50286be2618015b8e5e90ad4dd9b3a43",
+      "bytes": 31967,
+      "lines": 104,
+      "read": 113888,
+      "tokens": {
+        "o200k_base": {
+          "source": 12013,
+          "previous": 12013,
+          "selected": 9401,
+          "default": 9401,
+          "dictionaries": 1,
+          "resend": 31929,
+          "prior_delta": 12069,
+          "delta": 9801
+        },
+        "cl100k_base": {
+          "source": 11980,
+          "previous": 11980,
+          "selected": 9374,
+          "default": 9374,
+          "dictionaries": 1,
+          "resend": 31859,
+          "prior_delta": 12036,
+          "delta": 9775
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "ceb8db9db70a81c09090fe628118e7dc1c346294b6aec853b8ef7d1d6d23e832",
+      "bytes": 32766,
+      "lines": 132,
+      "read": 114687,
+      "tokens": {
+        "o200k_base": {
+          "source": 12455,
+          "previous": 12455,
+          "selected": 9331,
+          "default": 9331,
+          "dictionaries": 1,
+          "resend": 33580,
+          "prior_delta": 12511,
+          "delta": 9579
+        },
+        "cl100k_base": {
+          "source": 12535,
+          "previous": 12535,
+          "selected": 9327,
+          "default": 9327,
+          "dictionaries": 1,
+          "resend": 33790,
+          "prior_delta": 12591,
+          "delta": 9576
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "02d1d1ca6dcec43befbd22962c9f739b156119e528e4d6e92b15b596e35307a3",
+      "bytes": 32759,
+      "lines": 164,
+      "read": 114680,
+      "tokens": {
+        "o200k_base": {
+          "source": 11788,
+          "previous": 11788,
+          "selected": 8982,
+          "default": 8982,
+          "dictionaries": 1,
+          "resend": 30678,
+          "prior_delta": 11844,
+          "delta": 9479
+        },
+        "cl100k_base": {
+          "source": 11798,
+          "previous": 11798,
+          "selected": 8983,
+          "default": 8983,
+          "dictionaries": 1,
+          "resend": 30712,
+          "prior_delta": 11854,
+          "delta": 9490
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "f8b8a6d4cf982aeab1d5ee72ae99a0797fc90fabe8df01a232d6506ae121bb2f",
+      "bytes": 32575,
+      "lines": 131,
+      "read": 114496,
+      "tokens": {
+        "o200k_base": {
+          "source": 12740,
+          "previous": 12740,
+          "selected": 9487,
+          "default": 9487,
+          "dictionaries": 1,
+          "resend": 33551,
+          "prior_delta": 12796,
+          "delta": 9738
+        },
+        "cl100k_base": {
+          "source": 12676,
+          "previous": 12676,
+          "selected": 9436,
+          "default": 9436,
+          "dictionaries": 1,
+          "resend": 33391,
+          "prior_delta": 12732,
+          "delta": 9687
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "d413eecde9567d9915e52b33867959c0b19a0d8ab2754470b2ba6711e704b71c",
+      "bytes": 32449,
+      "lines": 163,
+      "read": 114370,
+      "tokens": {
+        "o200k_base": {
+          "source": 11151,
+          "previous": 11151,
+          "selected": 8405,
+          "default": 8405,
+          "dictionaries": 1,
+          "resend": 29559,
+          "prior_delta": 11207,
+          "delta": 9100
+        },
+        "cl100k_base": {
+          "source": 11214,
+          "previous": 11214,
+          "selected": 8407,
+          "default": 8407,
+          "dictionaries": 1,
+          "resend": 29711,
+          "prior_delta": 11270,
+          "delta": 9109
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "914955bf8dd72faa51064ef0b53433d5d78483bbc2dc3e1cb5e2b1cc671df863",
+      "bytes": 32741,
+      "lines": 136,
+      "read": 114662,
+      "tokens": {
+        "o200k_base": {
+          "source": 13043,
+          "previous": 13043,
+          "selected": 9887,
+          "default": 9887,
+          "dictionaries": 1,
+          "resend": 34007,
+          "prior_delta": 13099,
+          "delta": 10131
+        },
+        "cl100k_base": {
+          "source": 13028,
+          "previous": 13028,
+          "selected": 9862,
+          "default": 9862,
+          "dictionaries": 1,
+          "resend": 33969,
+          "prior_delta": 13084,
+          "delta": 10107
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "6b2042c27b5a7d23f963b06636c3220e7568494692631a0bacba8565a04aea36",
+      "bytes": 31249,
+      "lines": 103,
+      "read": 113170,
+      "tokens": {
+        "o200k_base": {
+          "source": 11699,
+          "previous": 11699,
+          "selected": 8894,
+          "default": 8894,
+          "dictionaries": 1,
+          "resend": 31055,
+          "prior_delta": 11755,
+          "delta": 9356
+        },
+        "cl100k_base": {
+          "source": 11712,
+          "previous": 11712,
+          "selected": 8872,
+          "default": 8872,
+          "dictionaries": 1,
+          "resend": 31097,
+          "prior_delta": 11768,
+          "delta": 9335
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "26d6ec00832e9c5dd64a43289d0754d023fa781884a275cfb74e1c48d9b19cae",
+      "bytes": 32744,
+      "lines": 167,
+      "read": 114665,
+      "tokens": {
+        "o200k_base": {
+          "source": 12273,
+          "previous": 12273,
+          "selected": 9360,
+          "default": 9360,
+          "dictionaries": 1,
+          "resend": 32745,
+          "prior_delta": 12329,
+          "delta": 9693
+        },
+        "cl100k_base": {
+          "source": 12297,
+          "previous": 12297,
+          "selected": 9360,
+          "default": 9360,
+          "dictionaries": 1,
+          "resend": 32801,
+          "prior_delta": 12353,
+          "delta": 9695
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "482196f66662e659fbcec9628aa213bd62ffabaaac1f29a2a5982aad7fb47576",
+      "bytes": 32699,
+      "lines": 160,
+      "read": 114620,
+      "tokens": {
+        "o200k_base": {
+          "source": 11251,
+          "previous": 11251,
+          "selected": 8461,
+          "default": 8461,
+          "dictionaries": 1,
+          "resend": 30804,
+          "prior_delta": 11307,
+          "delta": 8673
+        },
+        "cl100k_base": {
+          "source": 11257,
+          "previous": 11257,
+          "selected": 8454,
+          "default": 8454,
+          "dictionaries": 1,
+          "resend": 30804,
+          "prior_delta": 11313,
+          "delta": 8666
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "13c45c592da02830559c40399e8b5445c0e24147a13cdc30faf536cb1e75ec81",
+      "bytes": 32695,
+      "lines": 160,
+      "read": 114616,
+      "tokens": {
+        "o200k_base": {
+          "source": 12073,
+          "previous": 12073,
+          "selected": 9276,
+          "default": 9276,
+          "dictionaries": 1,
+          "resend": 31708,
+          "prior_delta": 12129,
+          "delta": 9776
+        },
+        "cl100k_base": {
+          "source": 12097,
+          "previous": 12097,
+          "selected": 9269,
+          "default": 9269,
+          "dictionaries": 1,
+          "resend": 31784,
+          "prior_delta": 12153,
+          "delta": 9781
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "fcadb8d62275fbe7917fe750b10cd73091606dedcddf44d67acaeae0d40967fd",
+      "bytes": 32540,
+      "lines": 116,
+      "read": 114461,
+      "tokens": {
+        "o200k_base": {
+          "source": 12396,
+          "previous": 12396,
+          "selected": 9299,
+          "default": 9299,
+          "dictionaries": 1,
+          "resend": 32949,
+          "prior_delta": 12452,
+          "delta": 9567
+        },
+        "cl100k_base": {
+          "source": 12456,
+          "previous": 12456,
+          "selected": 9312,
+          "default": 9312,
+          "dictionaries": 1,
+          "resend": 33161,
+          "prior_delta": 12512,
+          "delta": 9581
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "19971f42eb42b825fbd2dff7fd307495d99bdf9cfb10b774f311ef511112ed66",
+      "bytes": 32721,
+      "lines": 114,
+      "read": 114642,
+      "tokens": {
+        "o200k_base": {
+          "source": 12445,
+          "previous": 12445,
+          "selected": 9242,
+          "default": 9242,
+          "dictionaries": 1,
+          "resend": 32097,
+          "prior_delta": 12501,
+          "delta": 9479
+        },
+        "cl100k_base": {
+          "source": 12423,
+          "previous": 12423,
+          "selected": 9228,
+          "default": 9228,
+          "dictionaries": 1,
+          "resend": 32059,
+          "prior_delta": 12479,
+          "delta": 9466
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "8e2b740501f781889ccbfbcaa34ff2c317e3ebb0a0977243f93710c65ddcf4e2",
+      "bytes": 32608,
+      "lines": 134,
+      "read": 114529,
+      "tokens": {
+        "o200k_base": {
+          "source": 12516,
+          "previous": 12516,
+          "selected": 9380,
+          "default": 9380,
+          "dictionaries": 1,
+          "resend": 32698,
+          "prior_delta": 12572,
+          "delta": 9860
+        },
+        "cl100k_base": {
+          "source": 12600,
+          "previous": 12600,
+          "selected": 9380,
+          "default": 9380,
+          "dictionaries": 1,
+          "resend": 32908,
+          "prior_delta": 12656,
+          "delta": 9861
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "2d800891979dfd04405656cff899152e686a07e474d496fa3c155328818ea70a",
+      "bytes": 32726,
+      "lines": 170,
+      "read": 114647,
+      "tokens": {
+        "o200k_base": {
+          "source": 11848,
+          "previous": 11848,
+          "selected": 8854,
+          "default": 8854,
+          "dictionaries": 1,
+          "resend": 30898,
+          "prior_delta": 11904,
+          "delta": 9416
+        },
+        "cl100k_base": {
+          "source": 11839,
+          "previous": 11839,
+          "selected": 8837,
+          "default": 8837,
+          "dictionaries": 1,
+          "resend": 30880,
+          "prior_delta": 11895,
+          "delta": 9410
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "4f14598662cee4140e76458b8c69e9a6c3498c6d4cc708bec3b088290ec65404",
+      "bytes": 32760,
+      "lines": 165,
+      "read": 114681,
+      "tokens": {
+        "o200k_base": {
+          "source": 12332,
+          "previous": 12332,
+          "selected": 9074,
+          "default": 9074,
+          "dictionaries": 1,
+          "resend": 32982,
+          "prior_delta": 12388,
+          "delta": 9522
+        },
+        "cl100k_base": {
+          "source": 12305,
+          "previous": 12305,
+          "selected": 9051,
+          "default": 9051,
+          "dictionaries": 1,
+          "resend": 32888,
+          "prior_delta": 12361,
+          "delta": 9499
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "a530149eeb43a41a4ec6a107ac21c455cd878ab3926801ec8f66734cbff28ab9",
+      "bytes": 32559,
+      "lines": 160,
+      "read": 114480,
+      "tokens": {
+        "o200k_base": {
+          "source": 12134,
+          "previous": 12134,
+          "selected": 9116,
+          "default": 9116,
+          "dictionaries": 1,
+          "resend": 32350,
+          "prior_delta": 12190,
+          "delta": 9479
+        },
+        "cl100k_base": {
+          "source": 12221,
+          "previous": 12221,
+          "selected": 9121,
+          "default": 9121,
+          "dictionaries": 1,
+          "resend": 32563,
+          "prior_delta": 12277,
+          "delta": 9486
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "d4a166278b0b2fe03d20a15a92db626dbae6b89d518cbd179478fc274c867933",
+      "bytes": 32428,
+      "lines": 148,
+      "read": 114349,
+      "tokens": {
+        "o200k_base": {
+          "source": 11271,
+          "previous": 11271,
+          "selected": 8734,
+          "default": 8734,
+          "dictionaries": 1,
+          "resend": 29711,
+          "prior_delta": 11327,
+          "delta": 9255
+        },
+        "cl100k_base": {
+          "source": 11270,
+          "previous": 11270,
+          "selected": 8723,
+          "default": 8723,
+          "dictionaries": 1,
+          "resend": 29719,
+          "prior_delta": 11326,
+          "delta": 9255
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "3b5c65b108523d31db6f9bc6bc31a44c55b6ad0d3fcc72a1329d3f988c36162a",
+      "bytes": 32639,
+      "lines": 136,
+      "read": 114560,
+      "tokens": {
+        "o200k_base": {
+          "source": 12378,
+          "previous": 12378,
+          "selected": 9339,
+          "default": 9339,
+          "dictionaries": 1,
+          "resend": 32647,
+          "prior_delta": 12434,
+          "delta": 9651
+        },
+        "cl100k_base": {
+          "source": 12409,
+          "previous": 12409,
+          "selected": 9294,
+          "default": 9294,
+          "dictionaries": 1,
+          "resend": 32742,
+          "prior_delta": 12465,
+          "delta": 9607
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "267feb46cbd69d33833013df20cff2be9deda1142ee01cc407093d31725c1f99",
+      "bytes": 32588,
+      "lines": 163,
+      "read": 114509,
+      "tokens": {
+        "o200k_base": {
+          "source": 11647,
+          "previous": 11647,
+          "selected": 8925,
+          "default": 8925,
+          "dictionaries": 1,
+          "resend": 30220,
+          "prior_delta": 11703,
+          "delta": 9431
+        },
+        "cl100k_base": {
+          "source": 11669,
+          "previous": 11669,
+          "selected": 8940,
+          "default": 8940,
+          "dictionaries": 1,
+          "resend": 30302,
+          "prior_delta": 11725,
+          "delta": 9455
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "ffbddfac3c4922f84749a6e0465b48a834346f396147df6d9fae9b159cacc6c4",
+      "bytes": 32657,
+      "lines": 161,
+      "read": 114578,
+      "tokens": {
+        "o200k_base": {
+          "source": 11932,
+          "previous": 11932,
+          "selected": 9158,
+          "default": 9158,
+          "dictionaries": 1,
+          "resend": 31786,
+          "prior_delta": 11988,
+          "delta": 9522
+        },
+        "cl100k_base": {
+          "source": 11951,
+          "previous": 11951,
+          "selected": 9147,
+          "default": 9147,
+          "dictionaries": 1,
+          "resend": 31852,
+          "prior_delta": 12007,
+          "delta": 9519
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "ccb840e15ffaeae0634446a784179482a316a9504748f792d3052290ba583e46",
+      "bytes": 32677,
+      "lines": 112,
+      "read": 114598,
+      "tokens": {
+        "o200k_base": {
+          "source": 12381,
+          "previous": 12381,
+          "selected": 9187,
+          "default": 9187,
+          "dictionaries": 1,
+          "resend": 32663,
+          "prior_delta": 12437,
+          "delta": 9573
+        },
+        "cl100k_base": {
+          "source": 12370,
+          "previous": 12370,
+          "selected": 9140,
+          "default": 9140,
+          "dictionaries": 1,
+          "resend": 32625,
+          "prior_delta": 12426,
+          "delta": 9532
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "714ddea58062ca4dfc627538807b69b498c3db218b919b6a9479ee765937d102",
+      "bytes": 32636,
+      "lines": 145,
+      "read": 114557,
+      "tokens": {
+        "o200k_base": {
+          "source": 12483,
+          "previous": 12483,
+          "selected": 9300,
+          "default": 9300,
+          "dictionaries": 1,
+          "resend": 33142,
+          "prior_delta": 12539,
+          "delta": 9624
+        },
+        "cl100k_base": {
+          "source": 12486,
+          "previous": 12486,
+          "selected": 9304,
+          "default": 9304,
+          "dictionaries": 1,
+          "resend": 33136,
+          "prior_delta": 12542,
+          "delta": 9629
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "5941eb7b72d4342c9a2b1630398fa5066126596ce7b615cdf64b01850bf914c4",
+      "bytes": 32583,
+      "lines": 126,
+      "read": 114504,
+      "tokens": {
+        "o200k_base": {
+          "source": 12549,
+          "previous": 12549,
+          "selected": 10168,
+          "default": 10168,
+          "dictionaries": 1,
+          "resend": 32695,
+          "prior_delta": 12605,
+          "delta": 10398
+        },
+        "cl100k_base": {
+          "source": 12566,
+          "previous": 12566,
+          "selected": 10147,
+          "default": 10147,
+          "dictionaries": 1,
+          "resend": 32775,
+          "prior_delta": 12622,
+          "delta": 10377
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "330763fa8937163c64ba1d14ea63fb2d657d5535b0da3bf7eef95f3b41801ea9",
+      "bytes": 32321,
+      "lines": 131,
+      "read": 114242,
+      "tokens": {
+        "o200k_base": {
+          "source": 12519,
+          "previous": 12519,
+          "selected": 9325,
+          "default": 9325,
+          "dictionaries": 1,
+          "resend": 33038,
+          "prior_delta": 12575,
+          "delta": 9618
+        },
+        "cl100k_base": {
+          "source": 12453,
+          "previous": 12453,
+          "selected": 9272,
+          "default": 9272,
+          "dictionaries": 1,
+          "resend": 32862,
+          "prior_delta": 12509,
+          "delta": 9567
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "208b2106c8acf52974b19dde4efb22c488b879bacd3d2da0bf1d789d535b9145",
+      "bytes": 32633,
+      "lines": 132,
+      "read": 114554,
+      "tokens": {
+        "o200k_base": {
+          "source": 12209,
+          "previous": 12209,
+          "selected": 9253,
+          "default": 9253,
+          "dictionaries": 1,
+          "resend": 32399,
+          "prior_delta": 12265,
+          "delta": 9653
+        },
+        "cl100k_base": {
+          "source": 12254,
+          "previous": 12254,
+          "selected": 9216,
+          "default": 9216,
+          "dictionaries": 1,
+          "resend": 32511,
+          "prior_delta": 12310,
+          "delta": 9618
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "46cba05db64e8809514b5f8a1459a1cae56dd40ab609ca373a236341f18c7d40",
+      "bytes": 32682,
+      "lines": 158,
+      "read": 114603,
+      "tokens": {
+        "o200k_base": {
+          "source": 11965,
+          "previous": 11965,
+          "selected": 9271,
+          "default": 9271,
+          "dictionaries": 1,
+          "resend": 32339,
+          "prior_delta": 12021,
+          "delta": 9556
+        },
+        "cl100k_base": {
+          "source": 12028,
+          "previous": 12028,
+          "selected": 9261,
+          "default": 9261,
+          "dictionaries": 1,
+          "resend": 32514,
+          "prior_delta": 12084,
+          "delta": 9546
+        }
+      }
+    },
+    {
+      "family": "Sock Shop",
+      "sha256": "6581c9bf3d7a42679739b6363f2ccdd41ef9266924fcb63c27c8cc1b1e86f5f5",
+      "bytes": 32669,
+      "lines": 158,
+      "read": 114590,
+      "tokens": {
+        "o200k_base": {
+          "source": 11957,
+          "previous": 11957,
+          "selected": 9237,
+          "default": 9237,
+          "dictionaries": 1,
+          "resend": 31829,
+          "prior_delta": 12013,
+          "delta": 9671
+        },
+        "cl100k_base": {
+          "source": 12000,
+          "previous": 12000,
+          "selected": 9251,
+          "default": 9251,
+          "dictionaries": 1,
+          "resend": 31942,
+          "prior_delta": 12056,
+          "delta": 9690
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "b4beedc31f597b2cb9ee399cbaff56e90ced9b1d81c49a8384a8b7d36bd42cf7",
+      "bytes": 32699,
+      "lines": 203,
+      "read": 114620,
+      "tokens": {
+        "o200k_base": {
+          "source": 11339,
+          "previous": 9771,
+          "selected": 9443,
+          "default": 9771,
+          "dictionaries": 1,
+          "resend": 29313,
+          "prior_delta": 9782,
+          "delta": 9782
+        },
+        "cl100k_base": {
+          "source": 11396,
+          "previous": 9824,
+          "selected": 9480,
+          "default": 9824,
+          "dictionaries": 1,
+          "resend": 29448,
+          "prior_delta": 9835,
+          "delta": 9835
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "a8fa89bc1e3c11657fabe1192215f3ce3bbb993f42379e7b9b3e6939376a2689",
+      "bytes": 32671,
+      "lines": 377,
+      "read": 114592,
+      "tokens": {
+        "o200k_base": {
+          "source": 16217,
+          "previous": 16217,
+          "selected": 16192,
+          "default": 16192,
+          "dictionaries": 1,
+          "resend": 43495,
+          "prior_delta": 16273,
+          "delta": 16248
+        },
+        "cl100k_base": {
+          "source": 16215,
+          "previous": 16215,
+          "selected": 16190,
+          "default": 16190,
+          "dictionaries": 1,
+          "resend": 43487,
+          "prior_delta": 16271,
+          "delta": 16246
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "570bfaf9668a1fa5a9818b722c53b2aae26e1ed0c8c85045f4c2592f8fbf9242",
+      "bytes": 32726,
+      "lines": 399,
+      "read": 114647,
+      "tokens": {
+        "o200k_base": {
+          "source": 15630,
+          "previous": 15630,
+          "selected": 15571,
+          "default": 15571,
+          "dictionaries": 1,
+          "resend": 41831,
+          "prior_delta": 15686,
+          "delta": 15627
+        },
+        "cl100k_base": {
+          "source": 15628,
+          "previous": 15628,
+          "selected": 15569,
+          "default": 15569,
+          "dictionaries": 1,
+          "resend": 41827,
+          "prior_delta": 15684,
+          "delta": 15625
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "c0e1d8d4606ba2a5608115af99d62765a7785fce255998f300182d1622cc0886",
+      "bytes": 32656,
+      "lines": 258,
+      "read": 114577,
+      "tokens": {
+        "o200k_base": {
+          "source": 10095,
+          "previous": 10095,
+          "selected": 8519,
+          "default": 8519,
+          "dictionaries": 1,
+          "resend": 26836,
+          "prior_delta": 10151,
+          "delta": 8832
+        },
+        "cl100k_base": {
+          "source": 10137,
+          "previous": 10137,
+          "selected": 8538,
+          "default": 8538,
+          "dictionaries": 1,
+          "resend": 26960,
+          "prior_delta": 10193,
+          "delta": 8849
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "4981a76dba12088fe5711d0c9630524f14eb6dfb9786b1f1f0a7464ca563e3ad",
+      "bytes": 32755,
+      "lines": 338,
+      "read": 114676,
+      "tokens": {
+        "o200k_base": {
+          "source": 13637,
+          "previous": 13637,
+          "selected": 11715,
+          "default": 11715,
+          "dictionaries": 1,
+          "resend": 36405,
+          "prior_delta": 13693,
+          "delta": 12224
+        },
+        "cl100k_base": {
+          "source": 13558,
+          "previous": 13558,
+          "selected": 11687,
+          "default": 11687,
+          "dictionaries": 1,
+          "resend": 36229,
+          "prior_delta": 13614,
+          "delta": 12189
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "8213715722c5f3223159f0eff9cc5c16ec9a9f8918d919d9f14f66733231afb2",
+      "bytes": 32695,
+      "lines": 200,
+      "read": 114616,
+      "tokens": {
+        "o200k_base": {
+          "source": 12053,
+          "previous": 10836,
+          "selected": 9209,
+          "default": 10836,
+          "dictionaries": 1,
+          "resend": 31129,
+          "prior_delta": 10892,
+          "delta": 10892
+        },
+        "cl100k_base": {
+          "source": 12091,
+          "previous": 10870,
+          "selected": 9221,
+          "default": 10870,
+          "dictionaries": 1,
+          "resend": 31255,
+          "prior_delta": 10926,
+          "delta": 10926
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "47d22245007c023bb3e52406f83b52e3836af4c280c7fee8d0debe74aa8712f9",
+      "bytes": 32765,
+      "lines": 788,
+      "read": 114686,
+      "tokens": {
+        "o200k_base": {
+          "source": 10847,
+          "previous": 10831,
+          "selected": 10772,
+          "default": 10831,
+          "dictionaries": 1,
+          "resend": 28816,
+          "prior_delta": 10887,
+          "delta": 10881
+        },
+        "cl100k_base": {
+          "source": 10746,
+          "previous": 10730,
+          "selected": 10687,
+          "default": 10730,
+          "dictionaries": 1,
+          "resend": 28560,
+          "prior_delta": 10786,
+          "delta": 10780
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "38f2a9c3342a8a155b497db6d97d2d8531f02cd43caac57c4d321366d8850d0e",
+      "bytes": 32760,
+      "lines": 221,
+      "read": 114681,
+      "tokens": {
+        "o200k_base": {
+          "source": 12129,
+          "previous": 10028,
+          "selected": 10028,
+          "default": 10028,
+          "dictionaries": 0,
+          "resend": 32138,
+          "prior_delta": 10112,
+          "delta": 10112
+        },
+        "cl100k_base": {
+          "source": 12123,
+          "previous": 10022,
+          "selected": 10022,
+          "default": 10022,
+          "dictionaries": 0,
+          "resend": 32112,
+          "prior_delta": 10106,
+          "delta": 10106
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "73856267e666f48d9b572d27420e43038b66000d80bdb77207662a5f279fa8d6",
+      "bytes": 32721,
+      "lines": 491,
+      "read": 114642,
+      "tokens": {
+        "o200k_base": {
+          "source": 9107,
+          "previous": 7468,
+          "selected": 5436,
+          "default": 7468,
+          "dictionaries": 1,
+          "resend": 24114,
+          "prior_delta": 7533,
+          "delta": 7533
+        },
+        "cl100k_base": {
+          "source": 8937,
+          "previous": 7376,
+          "selected": 5436,
+          "default": 7376,
+          "dictionaries": 1,
+          "resend": 23693,
+          "prior_delta": 7440,
+          "delta": 7440
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "43d7a11faa113b4b796e453444a20da6e478c32a1aa3edc03364c3478227c544",
+      "bytes": 32752,
+      "lines": 461,
+      "read": 114673,
+      "tokens": {
+        "o200k_base": {
+          "source": 9596,
+          "previous": 8126,
+          "selected": 6482,
+          "default": 8126,
+          "dictionaries": 1,
+          "resend": 26137,
+          "prior_delta": 8182,
+          "delta": 8182
+        },
+        "cl100k_base": {
+          "source": 9514,
+          "previous": 8099,
+          "selected": 6490,
+          "default": 8099,
+          "dictionaries": 1,
+          "resend": 25950,
+          "prior_delta": 8155,
+          "delta": 8155
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "cdee4448260b75c4e475e987253d084f2c8985c1e65bc88deb215bcbc0cde8f8",
+      "bytes": 32726,
+      "lines": 276,
+      "read": 114647,
+      "tokens": {
+        "o200k_base": {
+          "source": 13733,
+          "previous": 13733,
+          "selected": 11819,
+          "default": 11819,
+          "dictionaries": 1,
+          "resend": 36980,
+          "prior_delta": 13789,
+          "delta": 12001
+        },
+        "cl100k_base": {
+          "source": 13734,
+          "previous": 13734,
+          "selected": 11805,
+          "default": 11805,
+          "dictionaries": 1,
+          "resend": 37003,
+          "prior_delta": 13790,
+          "delta": 11985
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "28772ba0b1cd8cb5f02cbfdd591ba1dce338691733cd42bb8b17c68960fe8d43",
+      "bytes": 32722,
+      "lines": 309,
+      "read": 114643,
+      "tokens": {
+        "o200k_base": {
+          "source": 11143,
+          "previous": 11143,
+          "selected": 9466,
+          "default": 9466,
+          "dictionaries": 1,
+          "resend": 29483,
+          "prior_delta": 11199,
+          "delta": 9662
+        },
+        "cl100k_base": {
+          "source": 11108,
+          "previous": 11108,
+          "selected": 9428,
+          "default": 9428,
+          "dictionaries": 1,
+          "resend": 29406,
+          "prior_delta": 11164,
+          "delta": 9622
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "c67599e7b3b8176b4b01607c86f0ddafde037a0f68aa9924185d349c12fdbbdb",
+      "bytes": 32725,
+      "lines": 550,
+      "read": 114646,
+      "tokens": {
+        "o200k_base": {
+          "source": 14309,
+          "previous": 14228,
+          "selected": 11464,
+          "default": 14228,
+          "dictionaries": 1,
+          "resend": 38440,
+          "prior_delta": 14284,
+          "delta": 14284
+        },
+        "cl100k_base": {
+          "source": 14302,
+          "previous": 14221,
+          "selected": 11461,
+          "default": 14221,
+          "dictionaries": 1,
+          "resend": 38422,
+          "prior_delta": 14277,
+          "delta": 14277
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "5bf39ad7f07a611b883733a55dfee978995caf5cbcfe057fa784dbde2f26c7cf",
+      "bytes": 31404,
+      "lines": 83,
+      "read": 113325,
+      "tokens": {
+        "o200k_base": {
+          "source": 9576,
+          "previous": 8953,
+          "selected": 7262,
+          "default": 8953,
+          "dictionaries": 1,
+          "resend": 24629,
+          "prior_delta": 9009,
+          "delta": 9009
+        },
+        "cl100k_base": {
+          "source": 9650,
+          "previous": 9032,
+          "selected": 7307,
+          "default": 9032,
+          "dictionaries": 1,
+          "resend": 24793,
+          "prior_delta": 9088,
+          "delta": 9088
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "a9400164b610e471528556ece39373b80d1ba893d10a7bdaf1a3f78f3c1302b7",
+      "bytes": 32712,
+      "lines": 535,
+      "read": 114633,
+      "tokens": {
+        "o200k_base": {
+          "source": 14675,
+          "previous": 14675,
+          "selected": 12187,
+          "default": 12187,
+          "dictionaries": 1,
+          "resend": 38916,
+          "prior_delta": 14731,
+          "delta": 12498
+        },
+        "cl100k_base": {
+          "source": 14553,
+          "previous": 14553,
+          "selected": 12183,
+          "default": 12183,
+          "dictionaries": 1,
+          "resend": 38660,
+          "prior_delta": 14609,
+          "delta": 12491
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "a4ffa6d0328f0d3ba3d5e935555cc91f4320c2d874928ac90c3b0f36a445f73e",
+      "bytes": 32733,
+      "lines": 784,
+      "read": 114654,
+      "tokens": {
+        "o200k_base": {
+          "source": 10787,
+          "previous": 10787,
+          "selected": 10762,
+          "default": 10762,
+          "dictionaries": 1,
+          "resend": 29100,
+          "prior_delta": 10843,
+          "delta": 10830
+        },
+        "cl100k_base": {
+          "source": 10737,
+          "previous": 10737,
+          "selected": 10719,
+          "default": 10719,
+          "dictionaries": 1,
+          "resend": 28980,
+          "prior_delta": 10793,
+          "delta": 10787
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "350f5eaf3d411d38e58420e5a3434d3ddd06038eff7803256e4f89296aace71b",
+      "bytes": 32736,
+      "lines": 218,
+      "read": 114657,
+      "tokens": {
+        "o200k_base": {
+          "source": 11856,
+          "previous": 9820,
+          "selected": 9820,
+          "default": 9820,
+          "dictionaries": 0,
+          "resend": 31449,
+          "prior_delta": 9894,
+          "delta": 9894
+        },
+        "cl100k_base": {
+          "source": 11832,
+          "previous": 9796,
+          "selected": 9796,
+          "default": 9796,
+          "dictionaries": 0,
+          "resend": 31389,
+          "prior_delta": 9870,
+          "delta": 9870
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "9e2b9e44adf28918b6c1aa1635db2e95fc051bbd5a3191e590fc52b60ae6ec20",
+      "bytes": 32721,
+      "lines": 422,
+      "read": 114642,
+      "tokens": {
+        "o200k_base": {
+          "source": 13978,
+          "previous": 13978,
+          "selected": 12055,
+          "default": 12055,
+          "dictionaries": 1,
+          "resend": 37310,
+          "prior_delta": 14034,
+          "delta": 12482
+        },
+        "cl100k_base": {
+          "source": 13915,
+          "previous": 13915,
+          "selected": 12036,
+          "default": 12036,
+          "dictionaries": 1,
+          "resend": 37132,
+          "prior_delta": 13971,
+          "delta": 12454
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "3607dfa29486ee93ceb5769fed85855a33de4b6b4f8ac9378e444725fadf8ec1",
+      "bytes": 31353,
+      "lines": 106,
+      "read": 113274,
+      "tokens": {
+        "o200k_base": {
+          "source": 10339,
+          "previous": 9255,
+          "selected": 8396,
+          "default": 9255,
+          "dictionaries": 1,
+          "resend": 27823,
+          "prior_delta": 9311,
+          "delta": 9311
+        },
+        "cl100k_base": {
+          "source": 10171,
+          "previous": 9133,
+          "selected": 8250,
+          "default": 9133,
+          "dictionaries": 1,
+          "resend": 27312,
+          "prior_delta": 9189,
+          "delta": 9189
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "13102dd9494a1bed8299abf09bc6b542b51c7b12ea48dab0aef7541743563443",
+      "bytes": 32754,
+      "lines": 321,
+      "read": 114675,
+      "tokens": {
+        "o200k_base": {
+          "source": 10860,
+          "previous": 10860,
+          "selected": 8943,
+          "default": 8943,
+          "dictionaries": 1,
+          "resend": 29539,
+          "prior_delta": 10916,
+          "delta": 9096
+        },
+        "cl100k_base": {
+          "source": 10885,
+          "previous": 10885,
+          "selected": 8947,
+          "default": 8947,
+          "dictionaries": 1,
+          "resend": 29588,
+          "prior_delta": 10941,
+          "delta": 9100
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "57b3a01d68a82a1d3b67aaa671243d6d432665c9dd0c798814664d04df112f42",
+      "bytes": 32759,
+      "lines": 1542,
+      "read": 114680,
+      "tokens": {
+        "o200k_base": {
+          "source": 12448,
+          "previous": 12448,
+          "selected": 8431,
+          "default": 8431,
+          "dictionaries": 2,
+          "resend": 33218,
+          "prior_delta": 12505,
+          "delta": 8480
+        },
+        "cl100k_base": {
+          "source": 12306,
+          "previous": 12306,
+          "selected": 8417,
+          "default": 8417,
+          "dictionaries": 2,
+          "resend": 32834,
+          "prior_delta": 12363,
+          "delta": 8466
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "da6c2cc7802c45989764afd4ee3403a56562b5306230dbf6ec2837447b5c86e5",
+      "bytes": 32679,
+      "lines": 221,
+      "read": 114600,
+      "tokens": {
+        "o200k_base": {
+          "source": 12495,
+          "previous": 9631,
+          "selected": 9631,
+          "default": 9631,
+          "dictionaries": 0,
+          "resend": 33460,
+          "prior_delta": 9738,
+          "delta": 9738
+        },
+        "cl100k_base": {
+          "source": 12501,
+          "previous": 9582,
+          "selected": 9582,
+          "default": 9582,
+          "dictionaries": 0,
+          "resend": 33486,
+          "prior_delta": 9690,
+          "delta": 9690
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "b466a4ede233be9efea34e26a2ac23fa152bc566da6e3b0860fcdcc7081b68d3",
+      "bytes": 32727,
+      "lines": 460,
+      "read": 114648,
+      "tokens": {
+        "o200k_base": {
+          "source": 13130,
+          "previous": 13130,
+          "selected": 12110,
+          "default": 12110,
+          "dictionaries": 1,
+          "resend": 34330,
+          "prior_delta": 13186,
+          "delta": 12381
+        },
+        "cl100k_base": {
+          "source": 13147,
+          "previous": 13147,
+          "selected": 12107,
+          "default": 12107,
+          "dictionaries": 1,
+          "resend": 34352,
+          "prior_delta": 13203,
+          "delta": 12378
+        }
+      }
+    },
+    {
+      "family": "Android",
+      "sha256": "2fd7878b7b145ed1d15ebf6e94a07ae3e1c8c85e4fba5c24a999928daaf64f36",
+      "bytes": 32757,
+      "lines": 260,
+      "read": 114678,
+      "tokens": {
+        "o200k_base": {
+          "source": 12168,
+          "previous": 11086,
+          "selected": 9845,
+          "default": 11086,
+          "dictionaries": 1,
+          "resend": 32364,
+          "prior_delta": 11177,
+          "delta": 11177
+        },
+        "cl100k_base": {
+          "source": 12177,
+          "previous": 11099,
+          "selected": 9834,
+          "default": 11099,
+          "dictionaries": 1,
+          "resend": 32302,
+          "prior_delta": 11190,
+          "delta": 11190
+        }
+      }
+    }
+  ],
+  "previous": "0.1.0-dev.2",
+  "current": "0.1.0-dev.3"
+}

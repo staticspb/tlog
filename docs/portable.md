@@ -26,4 +26,6 @@ Add-Content -Path demo.log -Value "gateway req=C status=503" -Encoding ASCII
 
 The middle poll emits zero new records. The next poll shows one event at line 6. Use a new session after rotating a file. For binary inputs use `pack` and `unpack` with new destination paths. The view is for inspection. It does not anonymize logs. Treat log text and raw show output as untrusted.
 
-Read docs/spec.md for guarantees and docs/benchmarks.md for trade-offs. The main README also covers the source distribution. Source-only links, benchmark scripts and contributor tools require the full repository.
+Compare `.\tlog.exe examples\lab\services.log --strategy basic` with `.\tlog.exe examples\lab\services.log --strategy dict`. The dictionary defines aliases such as `~a` at the top of each block. A doubled tilde represents one literal tilde. Use `--tokenizer o200k_base` with automatic selection for a token comparison including the dictionary.
+
+Read docs/spec.md for guarantees, docs/field.md for mixed logs and docs/benchmarks.md for trade-offs. The main README also covers the source distribution. Source-only links, benchmark scripts and contributor tools require the full repository.

@@ -2,38 +2,47 @@ goos: windows
 goarch: amd64
 pkg: github.com/staticspb/tlog
 cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
-BenchmarkEngine/read-20 	  103299	      3479 ns/op	68981.74 MB/s	      48 B/op	       1 allocs/op
-BenchmarkEngine/read-20 	  104565	      3436 ns/op	69857.30 MB/s	      48 B/op	       1 allocs/op
-BenchmarkEngine/read-20 	  104626	      3440 ns/op	69773.19 MB/s	      48 B/op	       1 allocs/op
-BenchmarkEngine/raw-20  	     984	    386613 ns/op	 620.78 MB/s	 1325573 B/op	      69 allocs/op
-BenchmarkEngine/raw-20  	     914	    390108 ns/op	 615.21 MB/s	 1325554 B/op	      69 allocs/op
-BenchmarkEngine/raw-20  	     974	    368888 ns/op	 650.60 MB/s	 1325553 B/op	      69 allocs/op
-BenchmarkEngine/rows-20 	     220	   1660682 ns/op	 144.52 MB/s	 1686155 B/op	    8089 allocs/op
-BenchmarkEngine/rows-20 	     214	   1782798 ns/op	 134.62 MB/s	 1686117 B/op	    8089 allocs/op
-BenchmarkEngine/rows-20 	     224	   1557789 ns/op	 154.06 MB/s	 1685987 B/op	    8089 allocs/op
-BenchmarkEngine/auto-20 	     216	   1703138 ns/op	 140.92 MB/s	 1319251 B/op	    8060 allocs/op
-BenchmarkEngine/auto-20 	     188	   1843266 ns/op	 130.20 MB/s	 1319380 B/op	    8060 allocs/op
-BenchmarkEngine/auto-20 	     231	   1591520 ns/op	 150.80 MB/s	 1319219 B/op	    8060 allocs/op
-BenchmarkEngine/pack-20 	    2941	    120012 ns/op	1999.79 MB/s	  880122 B/op	      20 allocs/op
-BenchmarkEngine/pack-20 	    2936	    120709 ns/op	1988.25 MB/s	  880123 B/op	      20 allocs/op
-BenchmarkEngine/pack-20 	    2442	    133725 ns/op	1794.72 MB/s	  880123 B/op	      20 allocs/op
-BenchmarkEngine/unpack-20         	    5834	    377220 ns/op	 636.23 MB/s	  301489 B/op	      25 allocs/op
-BenchmarkEngine/unpack-20         	    1365	    375817 ns/op	 638.61 MB/s	  301489 B/op	      25 allocs/op
-BenchmarkEngine/unpack-20         	    1212	    476257 ns/op	 503.93 MB/s	  301488 B/op	      25 allocs/op
-BenchmarkWriter/json-20           	  917948	       374.3 ns/op	       0 B/op	       0 allocs/op
-BenchmarkWriter/json-20           	 1000000	       356.5 ns/op	       0 B/op	       0 allocs/op
-BenchmarkWriter/json-20           	 1000000	       360.6 ns/op	       0 B/op	       0 allocs/op
-BenchmarkWriter/direct-20         	  697011	       862.5 ns/op	     513 B/op	       1 allocs/op
-BenchmarkWriter/direct-20         	  870974	       898.2 ns/op	     513 B/op	       1 allocs/op
-BenchmarkWriter/direct-20         	  696189	       914.7 ns/op	     513 B/op	       1 allocs/op
-BenchmarkTerminal/raw-20          	     374	    983906 ns/op	  44.56 MB/s	  712304 B/op	    2080 allocs/op
-BenchmarkTerminal/raw-20          	     404	    919295 ns/op	  47.70 MB/s	  712304 B/op	    2080 allocs/op
-BenchmarkTerminal/raw-20          	     476	    683672 ns/op	  64.13 MB/s	  712304 B/op	    2080 allocs/op
-BenchmarkTerminal/ansi-20         	     324	    976992 ns/op	  44.88 MB/s	  762351 B/op	    2089 allocs/op
-BenchmarkTerminal/ansi-20         	     517	    840418 ns/op	  52.17 MB/s	  762387 B/op	    2089 allocs/op
-BenchmarkTerminal/ansi-20         	     534	    826434 ns/op	  53.05 MB/s	  762350 B/op	    2089 allocs/op
-BenchmarkTerminal/auto-20         	     478	    898496 ns/op	  48.80 MB/s	  621122 B/op	      50 allocs/op
-BenchmarkTerminal/auto-20         	     433	    900450 ns/op	  48.69 MB/s	  621100 B/op	      50 allocs/op
-BenchmarkTerminal/auto-20         	     572	    775531 ns/op	  56.54 MB/s	  621087 B/op	      50 allocs/op
+BenchmarkEngine/read-20 	  104902	      3466 ns/op	69242.64 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/read-20 	  104893	      3444 ns/op	69678.77 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/read-20 	  104931	      3439 ns/op	69781.85 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/raw-20  	     934	    432542 ns/op	 554.86 MB/s	 1333757 B/op	      70 allocs/op
+BenchmarkEngine/raw-20  	     981	    412697 ns/op	 581.54 MB/s	 1333745 B/op	      70 allocs/op
+BenchmarkEngine/raw-20  	     972	    492612 ns/op	 487.20 MB/s	 1333745 B/op	      70 allocs/op
+BenchmarkEngine/rows-20 	     214	   1594759 ns/op	 150.49 MB/s	 1694287 B/op	    8090 allocs/op
+BenchmarkEngine/rows-20 	     234	   1535571 ns/op	 156.29 MB/s	 1694350 B/op	    8090 allocs/op
+BenchmarkEngine/rows-20 	     235	   1527941 ns/op	 157.07 MB/s	 1694229 B/op	    8090 allocs/op
+BenchmarkEngine/auto-20 	     220	   1715700 ns/op	 139.88 MB/s	 1327421 B/op	    8061 allocs/op
+BenchmarkEngine/auto-20 	     244	   1617585 ns/op	 148.37 MB/s	 1327513 B/op	    8061 allocs/op
+BenchmarkEngine/auto-20 	     216	   1724089 ns/op	 139.20 MB/s	 1327481 B/op	    8061 allocs/op
+BenchmarkEngine/pack-20 	    2948	    118369 ns/op	2027.57 MB/s	  880123 B/op	      20 allocs/op
+BenchmarkEngine/pack-20 	    3010	    126032 ns/op	1904.28 MB/s	  880122 B/op	      20 allocs/op
+BenchmarkEngine/pack-20 	    2934	    123512 ns/op	1943.13 MB/s	  880122 B/op	      20 allocs/op
+BenchmarkEngine/unpack-20         	    1188	    347781 ns/op	 690.09 MB/s	  301489 B/op	      25 allocs/op
+BenchmarkEngine/unpack-20         	    3244	    339206 ns/op	 707.53 MB/s	  301488 B/op	      25 allocs/op
+BenchmarkEngine/unpack-20         	    4411	    315642 ns/op	 760.35 MB/s	  301489 B/op	      25 allocs/op
+BenchmarkWriter/json-20           	  925850	       372.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/json-20           	 1000000	       358.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/json-20           	 1000000	       358.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/direct-20         	  728538	       849.4 ns/op	     513 B/op	       1 allocs/op
+BenchmarkWriter/direct-20         	  860400	       799.2 ns/op	     513 B/op	       1 allocs/op
+BenchmarkWriter/direct-20         	  852009	       960.5 ns/op	     513 B/op	       1 allocs/op
+BenchmarkTerminal/raw-20          	     370	   1021729 ns/op	  42.91 MB/s	  720499 B/op	    2081 allocs/op
+BenchmarkTerminal/raw-20          	     451	    795405 ns/op	  55.12 MB/s	  720496 B/op	    2081 allocs/op
+BenchmarkTerminal/raw-20          	     291	   1234460 ns/op	  35.52 MB/s	  720496 B/op	    2081 allocs/op
+BenchmarkTerminal/ansi-20         	     381	   1228646 ns/op	  35.69 MB/s	  770653 B/op	    2090 allocs/op
+BenchmarkTerminal/ansi-20         	     430	   1021539 ns/op	  42.92 MB/s	  770574 B/op	    2090 allocs/op
+BenchmarkTerminal/ansi-20         	     463	   1075936 ns/op	  40.75 MB/s	  770565 B/op	    2090 allocs/op
+BenchmarkTerminal/auto-20         	     436	    956269 ns/op	  45.85 MB/s	  629372 B/op	      51 allocs/op
+BenchmarkTerminal/auto-20         	     406	    883433 ns/op	  49.63 MB/s	  629283 B/op	      51 allocs/op
+BenchmarkTerminal/auto-20         	     394	    893163 ns/op	  49.09 MB/s	  629368 B/op	      51 allocs/op
+BenchmarkField/services-20        	    1167	    431315 ns/op	  74.24 MB/s	  399608 B/op	      47 allocs/op
+BenchmarkField/services-20        	    1098	    400293 ns/op	  80.00 MB/s	  399617 B/op	      47 allocs/op
+BenchmarkField/services-20        	     615	    509824 ns/op	  62.81 MB/s	  399625 B/op	      47 allocs/op
+BenchmarkField/search-20          	     606	    544849 ns/op	  58.23 MB/s	  432252 B/op	     542 allocs/op
+BenchmarkField/search-20          	     933	    475998 ns/op	  66.65 MB/s	  432266 B/op	     542 allocs/op
+BenchmarkField/search-20          	     919	    374756 ns/op	  84.65 MB/s	  432260 B/op	     542 allocs/op
+BenchmarkField/syslog-20          	    1276	    302573 ns/op	 106.37 MB/s	  392444 B/op	      39 allocs/op
+BenchmarkField/syslog-20          	    1012	    347800 ns/op	  92.54 MB/s	  392435 B/op	      39 allocs/op
+BenchmarkField/syslog-20          	     980	    333507 ns/op	  96.50 MB/s	  392429 B/op	      39 allocs/op
 PASS
-ok  	github.com/staticspb/tlog	15.942s
+ok  	github.com/staticspb/tlog	19.501s

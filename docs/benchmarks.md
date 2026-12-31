@@ -4,9 +4,9 @@
 
 ## Findings
 
-On the same 38 inputs used by preview a4f04af, token savings improved with both encodings. The paired comparison counts each version's actual output with the same independent reference. No log or benchmark identifier enters strategy selection. Two inputs still grew on o200k_base, and eleven grew on cl100k_base.
+On the 50-input regression suite, dev.3 improves both AWS representations over 26bb0c6. The o200k_base change is concentrated in those two overlapping inputs. Two inputs still grew relative to raw text on o200k_base, and eleven grew on cl100k_base. The [mixed-format replay](field.md) covers three additional public families, four-poll sessions and 16 offline examples.
 
-For repetitive HTTP records, factoring constant fields on top of ordered columns saved more than the keys-only strategy. Repetition worked well on the heartbeat and repeated three-line example. The same strategy was ineffective for high-entropy identifiers and alternating AWS action/document lines. CI performance is mixed. Escaping untrusted terminal data can increase cost. A smaller view does not establish accurate diagnosis.
+For repetitive HTTP records, factoring constant fields on top of ordered columns saved more than the keys-only strategy. Repetition worked well on the heartbeat and repeated three-line example. High-entropy identifiers still resist compression. Local dictionaries can now reuse fields across alternating AWS action and document lines. CI performance is mixed. Escaping untrusted terminal data can increase cost. A smaller view does not establish accurate diagnosis.
 
 <!-- measurements -->
 | Dataset | Split | o200k in | o200k out | Savings | cl100k in | cl100k out | Savings |
@@ -17,8 +17,8 @@ For repetitive HTTP records, factoring constant fields on top of ordered columns
 | heartbeat | development | 3,005 | 20 | 99.33% | 3,005 | 20 | 99.33% |
 | entropy | development | 18,798 | 18,798 | 0.00% | 18,742 | 18,742 | 0.00% |
 | mixed | development | 975 | 41 | 95.79% | 976 | 42 | 95.70% |
-| aws-documents | development | 135,387 | 104,805 | 22.59% | 133,112 | 102,897 | 22.70% |
-| aws-bulk | development | 149,387 | 149,387 | 0.00% | 146,112 | 146,112 | 0.00% |
+| aws-documents | development | 135,387 | 80,563 | 40.49% | 133,112 | 80,398 | 39.60% |
+| aws-bulk | development | 149,387 | 83,861 | 43.86% | 146,112 | 83,678 | 42.73% |
 | ci-01 | development | 16,590 | 15,537 | 6.35% | 16,108 | 15,786 | 2.00% |
 | ci-02 | development | 20,953 | 20,168 | 3.75% | 20,431 | 20,453 | -0.11% |
 | ci-03 | development | 24,086 | 20,754 | 13.83% | 22,454 | 20,397 | 9.16% |
@@ -64,23 +64,23 @@ For repetitive HTTP records, factoring constant fields on top of ordered columns
 
 | Encoding | Samples | Weighted savings | Mean | Median | Worst | Best | Grew |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| o200k_base | 50 | 14.44% | 12.29% | 5.76% | -1.16% | 99.33% | 2 |
-| cl100k_base | 50 | 12.07% | 9.41% | 1.95% | -4.06% | 99.33% | 11 |
+| o200k_base | 50 | 20.27% | 13.53% | 6.07% | -1.16% | 99.33% | 2 |
+| cl100k_base | 50 | 17.71% | 10.60% | 1.98% | -4.06% | 99.33% | 11 |
 
-### Paired comparison against a4f04af
+### Paired comparison against 26bb0c6
 
 | Inputs | Encoding | Original | Previous | Current | Current vs original | Grew vs original |
 |---|---|---:|---:|---:|---:|---:|
-| Original suite (38) | o200k_base | 1,186,913 | 1,046,279 | 1,008,078 | 15.07% savings | 2 |
-| Original suite (38) | cl100k_base | 1,160,282 | 1,049,012 | 1,011,534 | 12.82% savings | 9 |
-| Previous CI holdout (6) | o200k_base | 109,082 | 113,591 | 93,597 | 14.20% savings | 0 |
-| Previous CI holdout (6) | cl100k_base | 103,701 | 114,246 | 94,270 | 9.09% savings | 1 |
-| Fresh CI holdout (12) | o200k_base | 353,263 | 330,085 | 309,735 | 12.32% savings | 0 |
-| Fresh CI holdout (12) | cl100k_base | 345,405 | 332,723 | 312,416 | 9.55% savings | 2 |
-| All CI (42) | o200k_base | 978,526 | 940,785 | 882,234 | 9.84% savings | 2 |
-| All CI (42) | cl100k_base | 953,818 | 951,592 | 893,807 | 6.29% savings | 11 |
-| Full suite (50) | o200k_base | 1,540,176 | 1,376,364 | 1,317,813 | 14.44% savings | 2 |
-| Full suite (50) | cl100k_base | 1,505,687 | 1,381,735 | 1,323,950 | 12.07% savings | 11 |
+| Original suite (38) | o200k_base | 1,186,913 | 1,008,078 | 918,310 | 22.63% savings | 2 |
+| Original suite (38) | cl100k_base | 1,160,282 | 1,011,534 | 926,601 | 20.14% savings | 9 |
+| Previous CI holdout (6) | o200k_base | 109,082 | 93,597 | 93,597 | 14.20% savings | 0 |
+| Previous CI holdout (6) | cl100k_base | 103,701 | 94,270 | 94,270 | 9.09% savings | 1 |
+| Historical CI holdout (12) | o200k_base | 353,263 | 309,735 | 309,735 | 12.32% savings | 0 |
+| Historical CI holdout (12) | cl100k_base | 345,405 | 312,416 | 312,416 | 9.55% savings | 2 |
+| All CI (42) | o200k_base | 978,526 | 882,234 | 882,234 | 9.84% savings | 2 |
+| All CI (42) | cl100k_base | 953,818 | 893,807 | 893,807 | 6.29% savings | 11 |
+| Full suite (50) | o200k_base | 1,540,176 | 1,317,813 | 1,228,045 | 20.27% savings | 2 |
+| Full suite (50) | cl100k_base | 1,505,687 | 1,323,950 | 1,239,017 | 17.71% savings | 11 |
 
 ### Synthetic HTTP views by information contract
 
@@ -101,25 +101,28 @@ For repetitive HTTP records, factoring constant fields on top of ordered columns
 
 | History MiB | Initial ms | Idle p50 ms | One p50 ms | One p95 ms | Burst p50 ms | Max bytes read for one |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 19.483 | 6.835 | 16.483 | 17.284 | 16.615 | 24,628 |
-| 16 | 35.826 | 7.214 | 16.423 | 18.582 | 16.655 | 24,628 |
-| 256 | 240.015 | 6.867 | 16.365 | 19.611 | 16.512 | 24,628 |
-| 1024 | 920.456 | 7.177 | 16.197 | 17.462 | 16.259 | 24,628 |
+| 1 | 20.018 | 7.035 | 16.876 | 18.015 | 16.901 | 24,628 |
+| 16 | 32.924 | 7.025 | 16.155 | 17.219 | 15.596 | 24,628 |
+| 256 | 242.526 | 6.584 | 16.307 | 17.152 | 16.016 | 24,628 |
+| 1024 | 894.686 | 6.638 | 15.98 | 17.288 | 16.415 | 24,628 |
 
 ### Median in-memory microbenchmarks
 
 | Workload | Runs | MB/s | ns/op | Bytes allocated/op | Allocations/op |
 |---|---:|---:|---:|---:|---:|
-| BenchmarkEngine/auto | 3 | 140.92 | 1,703,138.0 | 1,319,251.0 | 8,060.0 |
-| BenchmarkTerminal/auto | 3 | 48.8 | 898,496.0 | 621,100.0 | 50.0 |
-| BenchmarkWriter/direct | 3 | – | 898.2 | 513.0 | 1.0 |
-| BenchmarkWriter/json | 3 | – | 360.6 | 0.0 | 0.0 |
+| BenchmarkEngine/auto | 3 | 139.88 | 1,715,700.0 | 1,327,481.0 | 8,061.0 |
+| BenchmarkTerminal/auto | 3 | 49.09 | 893,163.0 | 629,368.0 | 51.0 |
+| BenchmarkWriter/direct | 3 | – | 849.4 | 513.0 | 1.0 |
+| BenchmarkWriter/json | 3 | – | 358.8 | 0.0 | 0.0 |
+| BenchmarkField/services | 3 | 74.24 | 431,315.0 | 399,617.0 | 47.0 |
+| BenchmarkField/search | 3 | 66.65 | 475,998.0 | 432,260.0 | 542.0 |
+| BenchmarkField/syslog | 3 | 96.5 | 333,507.0 | 392,435.0 | 39.0 |
 <!-- /measurements -->
 
 ## What was measured
 
 - [Full machine results](../benchmarks/results.json) include SHA-256 input fingerprints, archive sizes, independent strategies and exact full-text counts. Every input passed byte restoration. The Go counters matched the reference on the recorded inputs and selected views. Counts cover the view and all its inline syntax, excluding additional conversations, retrieval and tool wrappers. This measures text cost only.
-- Use the [public data attributions and exact pins](corpora.md). AWS synthetic data uses the first 1,000 documents both alone and paired with their indexing actions. LogChunks 1.0.0 (Brandt, Panichella and Beller, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) contributes UTF-8 files of 1,024–131,072 bytes. Sort archive paths by SHA-256, then take the first qualifying file per project. Projects 1–12 informed the terminal design. Projects 13–30 are validation data including the old holdout. Projects 31–42 were reserved until the new candidate was implemented. Reference checking on project 33 revealed a mismatch on indented blank lines. The CLI token splitter was corrected for both encodings. Treat this as a held-out compression comparison, not independent validation of the tokenizer fix. Reserve a fresh split for further tuning. No raw external logs are included.
+- Use the [public data attributions and exact pins](corpora.md). AWS synthetic data uses the first 1,000 documents both alone and paired with their indexing actions. LogChunks 1.0.0 (Brandt, Panichella and Beller, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) contributes UTF-8 files of 1,024–131,072 bytes. Sort archive paths by SHA-256, then take the first qualifying file per project. Projects 1–12 informed the terminal design. Projects 13–30 are validation data including the old holdout. Projects 31–42 were reserved until the new candidate was implemented. Reference checking on project 33 revealed a mismatch on indented blank lines. The CLI token splitter was corrected for both encodings. Split labels record the original dev.2 experiment. All projects are now regression data. Reserve a fresh split for further tuning. No raw external logs are included.
 - Synthetic HTTP cases reuse [the deterministic generator](../experiments/http_ids/probe.py). The fixed-template oracle there has extra knowledge of the exact schema. The CLI receives no such hint. The independent checker reconstructs every ordered JSON value from the selected HTTP views and records all 504 line positions. Several fixtures overlap or repeat by design. Weighted savings divide summed outputs by summed inputs, while mean and median weight each file equally.
 - The HTTP comparison uses o200k_base on default library outputs, one run each. Raw JSONL is already minified. CSV and TOON 4.4.0 use parsed values. ctxfold 0.3.0 and Tokenfold 0.7.0 use the unchanged JSONL string. LogPare 0.1.0 returns a lossy summary. Its output for the 1,000-record fixture contained no literal 504. The check is specific to this fixture and configuration. Other tools' decoders, follow-up costs and model comprehension were not scored. Tokenfold produced a smaller representation on the 3,000-event fixture. Full options are in [the adapter](../benchmarks/compare.mjs).
 - [Streaming data](../benchmarks/stream.json) uses a new local process for each call, one initial scan and 30 trials per condition with warm filesystem caches. History consists of 1 KiB identical LF lines. Each one-event poll appends 26 bytes. Bursts contain 64 events. Timing starts after the file closes. Bytes read are application reads of the source including continuity verification. The deterministic budgets are at most 8,192 bytes on idle and 24,576 plus twice the appended length for complete short updates.
@@ -127,7 +130,7 @@ For repetitive HTTP records, factoring constant fields on top of ordered columns
 
 ## Reproduce
 
-Use a disposable environment. Build revision `a4f04af` separately with the same Go flags as below. Replace `PREVIOUS_BINARY` with the resulting executable path. The paired outputs in the report were measured using the unmodified Windows portable executable for that revision. Install the pinned Python tokenizer and the optional Node baselines once. Provide the two source files described in the corpus guide under `DATA_DIR`. Replace `DATA_DIR` with the directory path. The large stream run temporarily uses just over 1 GiB of disk. Test outputs below go to a new scratch directory.
+Use a disposable environment. Build revision `26bb0c6` separately with the same Go flags as below. Replace `PREVIOUS_BINARY` with the resulting executable path. The paired outputs in the report were measured using the unmodified Windows portable executable for that revision. Install the pinned Python tokenizer and the optional Node baselines once. Provide the two source files described in the corpus guide under `DATA_DIR`. Replace `DATA_DIR` with the directory path. The large stream run temporarily uses just over 1 GiB of disk. Test outputs below go to a new scratch directory.
 
 ```sh
 go build -trimpath -buildvcs=false -ldflags "-s -w" -o tlog.exe ./cmd/tlog
@@ -140,4 +143,4 @@ go test -run "^$" -bench . -benchmem -benchtime=300ms -count=3 .
 python benchmarks/report.py --check
 ```
 
-On Windows create `.cache` with `New-Item -ItemType Directory -Force .cache`. For synthetic-only runs omit `--local`, `--previous` and `--node`. Only the full suite can refresh the report. After reviewing full results, replace both JSON inputs and speed.txt under benchmarks and run `python benchmarks/report.py`. Keep old evidence reproducible and document host or methodology changes.
+On Windows create `.cache` with `New-Item -ItemType Directory -Force .cache`. For synthetic-only runs omit `--local`, `--previous` and `--node`. Only the full suite can refresh the report. After reviewing full results, replace results.json, stream.json and speed.txt under benchmarks and run `python benchmarks/report.py`. Refresh the [field report](field.md) separately. Keep old evidence reproducible and document host or methodology changes.

@@ -39,6 +39,7 @@ type Stats struct {
 	Tables   int64 `json:"tables"`
 	Factored int64 `json:"fixed_tables"`
 	Controls int64 `json:"control_tables"`
+	Dict     int64 `json:"dict_blocks"`
 	ANSI     int64 `json:"ansi_blocks"`
 	Prefixes int64 `json:"prefixes"`
 	Cycles   int64 `json:"cycles"`
@@ -54,12 +55,13 @@ func (s *Stats) Add(t Stats) {
 	s.Tables += t.Tables
 	s.Factored += t.Factored
 	s.Controls += t.Controls
+	s.Dict += t.Dict
 	s.ANSI += t.ANSI
 	s.Prefixes += t.Prefixes
 	s.Cycles += t.Cycles
 }
 
-var ErrStrategy = errors.New("strategy must be auto, raw, runs, rows or ansi")
+var ErrStrategy = errors.New("strategy must be auto, basic, raw, runs, rows, dict or ansi")
 
 var ErrBatch = errors.New("batch size must be between 1 and 1024 lines")
 
@@ -68,7 +70,7 @@ var ErrBatch = errors.New("batch size must be between 1 and 1024 lines")
 func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, error) {
 	var s Stats
 	switch o.Strategy {
-	case "", "auto", "raw", "runs", "rows", "ansi":
+	case "", "auto", "basic", "raw", "runs", "rows", "dict", "ansi":
 	default:
 		return s, ErrStrategy
 	}
@@ -206,7 +208,7 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 			if o.Count != nil {
 				r.ensureLiteral(o.FirstLine + int64(i))
 			}
-		} else if o.Strategy == "raw" || o.Strategy == "runs" || o.Strategy == "ansi" {
+		} else if o.Strategy == "raw" || o.Strategy == "runs" || o.Strategy == "ansi" || o.Strategy == "dict" {
 			r.keys = nil
 		} else if r.keys == nil {
 			r.keys, r.values = splitObject(body(p))
@@ -215,10 +217,10 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 			base.Write(r.literal)
 		}
 	}
-	auto := o.Strategy == "" || o.Strategy == "auto"
-	var ansi []byte
+	auto := o.Strategy == "" || o.Strategy == "auto" || o.Strategy == "basic"
+	var alternative []byte
 	if (auto || o.Strategy == "ansi") && st.Escaped > 0 {
-		ansi = ansiBlock(rows, o.FirstLine)
+		alternative = ansiBlock(rows, o.FirstLine)
 	}
 	if auto && st.Escaped > 0 {
 		if legend := controlTable(rows, o.FirstLine); legend != nil {
@@ -306,36 +308,50 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		st.Raw++
 		i++
 	}
+	// Keep the fast default path for structured or already grouped logs.
+	mixed := st.Raw > 0 || st.Tables > 1
+	tryDict := auto && o.Strategy != "basic" && st.In >= 512 && (st.Raw == st.Lines || (o.Count != nil && mixed))
+	if st.Escaped == 0 && (o.Strategy == "dict" || tryDict) {
+		alternative = dictBlock(rows, o.FirstLine)
+	}
+
 	result := compressed.Bytes()
 	literal := Stats{Lines: st.Lines, In: st.In, Raw: st.Lines, Escaped: st.Escaped}
-	if o.Count != nil && (ansi != nil || st.Tables+st.Runs+st.Controls+st.Prefixes+st.Cycles > 0) {
-		a, err := o.Count(base.String())
+	grouped := st.Tables+st.Runs+st.Controls+st.Prefixes+st.Cycles > 0
+	useAlternative := alternative != nil && len(alternative) < len(result)
+	if o.Count != nil && (alternative != nil || grouped) {
+		best, err := o.Count(base.String())
 		if err != nil {
 			return Stats{}, err
 		}
-		b, err := o.Count(compressed.String())
-		if err != nil {
-			return Stats{}, err
-		}
-		if b >= a {
-			result = base.Bytes()
-			st = literal
-		}
-		if ansi != nil {
-			n, e := o.Count(string(ansi))
-			if e != nil {
-				return Stats{}, e
+		if grouped {
+			n, err := o.Count(compressed.String())
+			if err != nil {
+				return Stats{}, err
 			}
-			if n < min(a, b) {
-				result = ansi
+			if n < best {
+				best = n
+			} else {
+				result = base.Bytes()
 				st = literal
-				st.ANSI = 1
 			}
 		}
-	} else if ansi != nil && len(ansi) < len(result) {
-		result = ansi
+		if alternative != nil {
+			n, err := o.Count(string(alternative))
+			if err != nil {
+				return Stats{}, err
+			}
+			useAlternative = n < best
+		}
+	}
+	if useAlternative {
+		result = alternative
 		st = literal
-		st.ANSI = 1
+		if st.Escaped > 0 {
+			st.ANSI = 1
+		} else {
+			st.Dict = 1
+		}
 	}
 	st.Out = int64(len(result))
 	return st, write(w, result)

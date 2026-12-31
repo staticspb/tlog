@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased · 0.1.0-dev.2
+## Unreleased · 0.1.0-dev.3
+
+- Added block-local dictionaries for repeated text across mixed formats. Use `basic` to keep dev.2 grouping or `dict` to try only this candidate.
+- Added 16 offline examples with evidence checks across restarts and partial appends.
+- Measured 78 public windows, including direct comparisons of incremental delivery. Refreshed the 50-input regression suite.
+
+## 0.1.0-dev.2
 
 - Added configurable batches for open pipes and fixed raw retrieval of unterminated lines exactly filling the read buffer.
 

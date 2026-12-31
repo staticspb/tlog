@@ -53,6 +53,14 @@ An optional `@t controls Lstart-end ~=ESC ^=CR` legend assigns two single-byte a
 
 Automatic selection considers short periods (up to eight), prefixes, repeated runs and JSON columns. The byte heuristic is local. Explicit token scoring compares a complete block candidate with safe literal output and keeps the literal on ties. Safety escaping and multi-source or session metadata can increase total tokens relative to untrusted raw input.
 
+## Local text dictionaries
+
+`@t dict Lstart-end N` introduces N definition lines followed by exactly end minus start plus one source lines. A definition has a unique alias such as `~a`, one space, a Go double-quoted string and LF. Alias letters are ASCII a–z then A–Z. Decode the body in one left-to-right pass. A doubled tilde means one literal tilde. Replace an alias with its unquoted definition without expanding that definition further. Keep all other bytes including LF, CRLF and an unterminated tail. Reject duplicate definitions, undefined aliases and truncated blocks. Discard the mapping after the span. The body has no nested directives and may require expansion before parsing JSON or CSV.
+
+The encoder considers safe blocks of at least three lines. On a line with three or more commas the spans between commas are candidates, even inside quoted strings. Otherwise use spans between ASCII digits. This is a byte partition and assumes no schema. Keep spans of 12–512 bytes and the first 512 distinct candidates. Rank repeats by estimated byte savings with lexical ties, assign at most 52 aliases, and reject a result that fails to shrink the block in bytes. Quoting, doubled tildes and definitions all count. The exact scorer additionally requires a strict token improvement against both safe text and the existing grouped candidate.
+
+`--strategy dict` isolates this candidate. `basic` keeps the previous automatic grouping, including ANSI handling, with no dictionary search. Automatic dictionary search starts at 512 bytes for ungrouped safe blocks. With a token counter it also considers blocks retaining literal lines or multiple JSON tables. Stats include `dict_blocks`. Like ANSI bodies, dictionary body lines count as one literal line each in `literal_lines`.
+
 ## Terminal blocks
 
 `@t ansi Lstart-end ~E=ESC ~R=CR ~B=BS ~~=~ ~xHH=byte` introduces exactly the indicated number of literal physical lines. Additional space-separated mappings such as `~a=ESC[32m` define two-character aliases for repeated control sequences. Keys are ASCII lowercase letters except x. The dictionary resets after the block. No other directives appear in the body.

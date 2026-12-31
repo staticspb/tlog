@@ -1,0 +1,24 @@
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkField/services-20         	    3982	    145331 ns/op	 220.34 MB/s	  399599 B/op	      47 allocs/op
+BenchmarkField/services-20         	    4251	    141694 ns/op	 225.99 MB/s	  399602 B/op	      47 allocs/op
+BenchmarkField/services-20         	    4140	    139102 ns/op	 230.21 MB/s	  399597 B/op	      47 allocs/op
+BenchmarkField/search-20           	    2485	    248190 ns/op	 127.82 MB/s	  432220 B/op	     542 allocs/op
+BenchmarkField/search-20           	    2428	    332101 ns/op	  95.53 MB/s	  432211 B/op	     542 allocs/op
+BenchmarkField/search-20           	    2414	    265542 ns/op	 119.47 MB/s	  432243 B/op	     542 allocs/op
+BenchmarkField/syslog-20           	    3379	    297286 ns/op	 108.26 MB/s	  392425 B/op	      39 allocs/op
+BenchmarkField/syslog-20           	    2366	    310934 ns/op	 103.51 MB/s	  392434 B/op	      39 allocs/op
+BenchmarkField/syslog-20           	    2314	    371873 ns/op	  86.55 MB/s	  392436 B/op	      39 allocs/op
+BenchmarkBasic/services-20         	    3471	    251773 ns/op	 127.19 MB/s	  365872 B/op	      30 allocs/op
+BenchmarkBasic/services-20         	    2766	    219857 ns/op	 145.65 MB/s	  365874 B/op	      30 allocs/op
+BenchmarkBasic/services-20         	    1797	    308424 ns/op	 103.82 MB/s	  365872 B/op	      30 allocs/op
+BenchmarkBasic/search-20           	    1996	    317667 ns/op	  99.87 MB/s	  393112 B/op	     469 allocs/op
+BenchmarkBasic/search-20           	    3453	    269901 ns/op	 117.54 MB/s	  393119 B/op	     469 allocs/op
+BenchmarkBasic/search-20           	    1788	    321336 ns/op	  98.73 MB/s	  393108 B/op	     469 allocs/op
+BenchmarkBasic/syslog-20           	    3258	    189969 ns/op	 169.42 MB/s	  359088 B/op	      31 allocs/op
+BenchmarkBasic/syslog-20           	    7185	    264390 ns/op	 121.73 MB/s	  359088 B/op	      31 allocs/op
+BenchmarkBasic/syslog-20           	    3122	    191561 ns/op	 168.01 MB/s	  359088 B/op	      31 allocs/op
+PASS
+ok  	github.com/staticspb/tlog	14.345s

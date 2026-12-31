@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31. Use pinned sources and publish attributed aggregate results. The data keeps its own terms. The project license covers no third-party log corpus. An open download alone does not authorize republishing every line.
 
-## Two verified inputs
+## AWS and LogChunks replay
 
 | Input and credit | Data terms | Preparation and scope |
 |---|---|---|
@@ -30,9 +30,9 @@ python experiments/corpus/check.py --local DATA_DIR
 
 The [reference replay](../experiments/corpus/check.py) advances by 4,093 bytes per append, emits through the last complete LF, and releases the pending tail once on explicit finalization. It compares the digest of the resulting bytes with each source. Online and offline runs agreed on **798 reconstructed streams, 41,271 nonempty batches ending at LF and 3 sources with an unterminated tail**. Physical lines can split logical events. This is a reference for future tests. It does not exercise production cursors, durability, compression, throughput or model accuracy.
 
-## Additional sources reviewed at the metadata level
+## Mixed-format replay and additional sources
 
-The linked records specify the listed terms. Their payloads have not been validated locally. Pin each selected file and checksum before use. Treat overlapping projects as one family across development and holdout splits.
+The [mixed-format replay](field.md) checks the complete Elasticsearch, RCAEval RE3-SS and ABRLog archive digests and reads 78 bounded windows. See the [SHA-256 pins](../benchmarks/field.py) and [results](../benchmarks/field.json). These three records list [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Derived results contain counts and fingerprints only. The other entries below are metadata candidates. Pin each file and checksum before use. Treat overlapping projects as one family across development and holdout splits.
 
 | Source and credit | Candidate data | Diagnostic use | Listed data terms |
 |---|---|---|---|

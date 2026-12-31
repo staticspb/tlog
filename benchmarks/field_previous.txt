@@ -1,0 +1,15 @@
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkField/services-20         	    4058	     79419 ns/op	 403.21 MB/s	  365875 B/op	      30 allocs/op
+BenchmarkField/services-20         	    4912	     77113 ns/op	 415.26 MB/s	  365872 B/op	      30 allocs/op
+BenchmarkField/services-20         	    4632	     77191 ns/op	 414.84 MB/s	  365872 B/op	      30 allocs/op
+BenchmarkField/search-20           	    1958	    247174 ns/op	 128.35 MB/s	  393121 B/op	     469 allocs/op
+BenchmarkField/search-20           	    1422	    256058 ns/op	 123.89 MB/s	  393105 B/op	     469 allocs/op
+BenchmarkField/search-20           	    1989	    231758 ns/op	 136.88 MB/s	  393111 B/op	     469 allocs/op
+BenchmarkField/syslog-20           	    3978	    145276 ns/op	 221.54 MB/s	  359088 B/op	      31 allocs/op
+BenchmarkField/syslog-20           	    3978	    141489 ns/op	 227.47 MB/s	  359088 B/op	      31 allocs/op
+BenchmarkField/syslog-20           	    3998	    133932 ns/op	 240.30 MB/s	  359088 B/op	      31 allocs/op
+PASS
+ok  	github.com/staticspb/tlog	4.699s

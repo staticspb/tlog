@@ -1,5 +1,6 @@
 """Regenerate release-facing evidence from local machine-readable results."""
 import argparse
+import field_report
 import json
 import statistics
 from pathlib import Path
@@ -22,7 +23,7 @@ def brief():
     groups = [
         ("HTTP, 1,000 synthetic", cases[:1]),
         ("AWS, 1,000 documents", cases[6:7]),
-        ("CI, 12 held-out projects", [r for r in cases if r.get("split") == "holdout"]),
+        ("CI, 12 prior holdout projects", [r for r in cases if r.get("split") == "holdout"]),
         (f"All {len(cases)} inputs", cases),
     ]
     rows = ["| Input | Original | View | Savings |", "|---|---:|---:|---:|"]
@@ -46,12 +47,12 @@ def tables():
     for enc, a in report["aggregate"].items():
         metrics = " | ".join(f"{a[k]:.2f}%" for k in ("weighted", "mean", "median", "worst", "best"))
         p.append(f"| {enc} | {a['samples']} | {metrics} | {a['expanded']} |")
-    p += ["", "### Paired comparison against a4f04af", "",
+    p += ["", "### Paired comparison against 26bb0c6", "",
           "| Inputs | Encoding | Original | Previous | Current | Current vs original | Grew vs original |",
           "|---|---|---:|---:|---:|---:|---:|"]
     for label, group in [("Original suite (38)", cases[:38]),
                          ("Previous CI holdout (6)", cases[32:38]),
-                         ("Fresh CI holdout (12)", cases[38:]),
+                         ("Historical CI holdout (12)", cases[38:]),
                          ("All CI (42)", cases[8:]), ("Full suite (50)", cases)]:
         for enc in report["aggregate"]:
             rows = [r["tokens"][enc] for r in group]
@@ -82,7 +83,8 @@ def tables():
         label, count, *fields = line.split()
         samples.setdefault(label.rsplit("-", 1)[0], []).append(
             {unit: float(value) for value, unit in zip(fields[::2], fields[1::2])})
-    for name in ("BenchmarkEngine/auto", "BenchmarkTerminal/auto", "BenchmarkWriter/direct", "BenchmarkWriter/json"):
+    for name in ("BenchmarkEngine/auto", "BenchmarkTerminal/auto", "BenchmarkWriter/direct", "BenchmarkWriter/json",
+                 "BenchmarkField/services", "BenchmarkField/search", "BenchmarkField/syslog"):
         group = samples[name]
         def metric(key):
             if key not in group[0]:
@@ -114,5 +116,6 @@ if __name__ == "__main__":
         raise SystemExit("Unexpected CI sample order")
     if [r.get("split")=="holdout" for r in cases] != [False]*38+[True]*12:
         raise SystemExit("Unexpected holdout split")
-    update(ROOT / "README.md", brief(), args.check)
+    update(ROOT / "README.md", brief() + "\n\n" + field_report.summary(), args.check)
+    update(ROOT / "docs/field.md", field_report.tables(), args.check)
     update(ROOT / "docs/benchmarks.md", tables(), args.check)
