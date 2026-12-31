@@ -1,0 +1,9 @@
+INFO start req=A
+ERROR req=A java.io.IOException
+    at lab.Worker.run(Worker.java:73)
+Caused by: NameLookupFailure
+INFO start req=B
+ERROR req=B java.io.IOException
+    at lab.Worker.run(Worker.java:73)
+Caused by: ReadTimeout
+INFO closed req=A

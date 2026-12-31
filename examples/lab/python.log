@@ -1,0 +1,11 @@
+INFO loading
+Traceback (most recent call last):
+  File "lab.py", line 8, in lookup
+    return row[key]
+KeyError: 'cart_id'
+
+During handling of the above exception, another exception occurred:
+Traceback (most recent call last):
+  File "lab.py", line 16, in main
+    fallback()
+RuntimeError: fallback unavailable

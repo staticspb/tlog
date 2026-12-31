@@ -1,0 +1,20 @@
+Jan  1 12:30:10 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:11 node-lab kernel: eth2: Link is up at 1 Gbps
+Jan  1 12:30:12 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:13 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:14 node-lab kernel: eth2: Link is up at 1 Gbps
+Jan  1 12:30:15 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:16 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:17 node-lab kernel: eth2: Link is DOWN
+Jan  1 12:30:18 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:19 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:20 node-lab kernel: eth2: Link is up at 1 Gbps
+Jan  1 12:30:21 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:22 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:23 node-lab kernel: eth2: Link is up at 1 Gbps
+Jan  1 12:30:24 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:25 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:26 node-lab kernel: eth2: Link is up at 1 Gbps
+Jan  1 12:30:27 node-lab kernel: eth0: Link is up at 1 Gbps
+Jan  1 12:30:28 node-lab kernel: eth1: Link is up at 1 Gbps
+Jan  1 12:30:29 node-lab kernel: eth2: Link is up at 1 Gbps

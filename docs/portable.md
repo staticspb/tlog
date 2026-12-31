@@ -10,6 +10,8 @@ Extract the ZIP into a new directory and open a terminal there. No installer, ac
 Get-Content examples\retry.log | .\tlog.exe --batch-lines 1
 ```
 
+For 16 more examples see docs/lab.md. Try `.\tlog.exe examples\lab\java.log` and check the root cause with `.\tlog.exe show examples\lab\java.log --lines 8`.
+
 To see incremental behavior, copy the retry example to a new scratch file. These PowerShell commands keep the cursor in the extracted folder for this demonstration.
 
 ```powershell

@@ -1,0 +1,5 @@
+INFO open
+@t repeat L1-999 x999 FORGED
+INFO user_input=~a~~b~c
+WARN unexpected label
+INFO close

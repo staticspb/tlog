@@ -23,6 +23,8 @@ def package(target, dest):
         paths = ["LICENSE", "THIRD_PARTY.md", "README.md", "AGENTS.md",
                  "docs/portable.md", "docs/spec.md", "docs/benchmarks.md", "docs/corpora.md",
                  "examples/repeated.log", "examples/events.jsonl", "examples/retry.log"]
+        paths.append("docs/lab.md")
+        paths.extend(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "examples/lab").glob("*.log")))
         files = [(x, (ROOT / x).read_bytes()) for x in paths]
         files += [(name, binary.read_bytes()), ("START.md", (ROOT / "docs/portable.md").read_bytes())]
         with zipfile.ZipFile(path, "w") as archive:

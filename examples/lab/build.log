@@ -1,0 +1,19 @@
+compile lab
+  step: run checks
+  step: collect reports
+compile lab
+  step: run checks
+  step: collect reports
+compile lab
+  step: run checks
+  step: collect reports
+compile lab
+  step: run checks
+  step: collect reports
+compile lab
+  step: run checks
+  step: collect reports
+compile lab
+  step: run checks
+  step: collect reports
+LINK_FAIL target=demo

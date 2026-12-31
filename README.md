@@ -47,6 +47,10 @@ For colorized CI output, automatic mode can replace repeated terminal commands w
 
 The counter treats log text as ordinary input. The CLI includes a compatibility fix for whitespace spanning multiple line breaks, including indented blank lines in CRLF files. Counts exclude model-specific chat wrappers and subsequent requests.
 
+## Try different formats
+
+The [inspection lab](docs/lab.md) has 16 offline examples with questions, expected signals and source line numbers. Start with `./tlog.exe examples/lab/services.log` and check the failed worker with `./tlog.exe show examples/lab/services.log --lines 8`. Try the mixed JSON, mobile, Unicode and traceback cases next.
+
 ## Watch an open pipe
 
 Use `--batch-lines 1` when the producer may wait for a response after each line. This delivers each complete LF or CRLF line to stdout immediately. Cross-line grouping requires larger batches. Use e.g. `--batch-lines 32` for a busier feed. Default 1,024. An unfinished line waits for its delimiter or EOF. Output redirected with `-o` is published only on success.

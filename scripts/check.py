@@ -70,6 +70,7 @@ def smoke(exe, folder):
     require(evidence.count(rare) == 1 and cli("show", "--lines", "500000", data=stress) == rare,
             "rare event missing or out of position")
     run(sys.executable, "evaluation/tasks.py", exe)
+    run(sys.executable, "benchmarks/replay.py", exe)
     run(sys.executable, "benchmarks/stream.py", exe, "--count", "2", "--output",
         Path(folder) / "smoke.json")
 

@@ -20,6 +20,10 @@ Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See doc
 
 Run `python scripts/check.py` as the local and CI entry point with Python 3.10+ and Go 1.26+. It runs formatting, dependency verification, vet, tests, build, help, synthetic CLI checks and documentation checks. `python scripts/package.py windows/amd64` prepares an unsigned ZIP and checksum under dist. The other targets are linux and darwin with amd64 or arm64, plus windows/arm64. Do not mark a target as tested based on cross-compilation. See ROADMAP.md for open validation. Model adapters in evaluation are optional and never enabled in normal checks.
 
+## Offline inspection lab
+
+Run `python benchmarks/replay.py ./tlog.exe` after building. Keep examples/lab, the answer table in docs/lab.md and CASES in benchmarks/replay.py aligned. Add only original LF fixtures with a unique visible signal. Check default and exact views, idle and partial polls, archive bytes and generation-bound source lines. Treat evidence visibility as a structural test. Keep labels out of the input and third-party samples outside the repository.
+
 ## Rendering and tokenizer compatibility
 
 For stream and retrieval changes, run `go test -run 'TestLiveBatch|TestBatchRange|TestShowFinalBuffer' .`. Keep the writer open during the first read and verify unterminated final lines of exact buffer multiples. CLI batch limits are 1–1,024. The Go zero value selects the default.
