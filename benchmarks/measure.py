@@ -54,8 +54,10 @@ def inputs(folder):
                     continue
                 used.add(project)
                 yield f"ci-{len(used):02}", data
-                if len(used) == 30:
+                if len(used) == 42:
                     break
+            if len(used) != 42:
+                raise ValueError("missing projects in the pinned corpus")
 
 
 def compare(data, node_dir):
@@ -113,7 +115,7 @@ def run(args):
         if call(packed, "unpack") != data:
             raise ValueError("archive mismatch")
         forms = {"input": data}
-        for method in ("raw", "runs", "rows", "auto"):
+        for method in ("raw", "runs", "rows", "ansi", "auto"):
             forms[method] = call(data, "--strategy", method)
         if args.node and name.startswith("http-"):
             forms.update(compare(data, args.node))
@@ -127,8 +129,11 @@ def run(args):
                     row["summary_has_literal_504"] = b"504" in forms["logpare_summary"]
             if name.startswith("ci-"):
                 i = int(name[3:])
-                row["split"] = "development" if i <= 12 else "validation" if i <= 24 else "holdout"
+                row["split"] = "development" if i <= 12 else "validation" if i <= 30 else "holdout"
             candidates = dict(forms, selected=selected)
+            if args.previous:
+                candidates["previous"] = subprocess.check_output(
+                    [args.previous.resolve(), "--tokenizer", enc], input=data, timeout=120)
             counts = {k: len(codec.encode_ordinary(v.decode("utf8")))
                       for k, v in candidates.items()}
             stats = json.loads(call(data, "stats", "--json", "--tokenizer", enc))
@@ -146,7 +151,8 @@ def run(args):
                               best=max(savings), expanded=sum(x < 0 for x in savings),
                               weighted=100 * (1 - sum(v["selected"] for v in values)
                                               / sum(v["input"] for v in values)))
-    return {"schema": 1, "reference": tiktoken.__version__, "python": platform.python_version(),
+    return {"schema": 2, "reference": tiktoken.__version__, "python": platform.python_version(),
+            "previous_sha256": digest(args.previous.read_bytes()) if args.previous else None,
             "comparisons": bool(args.node), "results": results, "aggregate": aggregate}
 
 
@@ -154,6 +160,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("binary", type=Path)
     parser.add_argument("--local", type=Path, help="directory of verified corpus files")
+    parser.add_argument("--previous", type=Path, help="previous CLI for paired token measurements")
     parser.add_argument("--node", type=Path, help="directory with the optional npm baselines")
     parser.add_argument("--output", type=Path, required=True)
     options = parser.parse_args()

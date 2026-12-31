@@ -42,6 +42,10 @@ def smoke(exe, folder):
     sample = cli("examples/repeated.log").decode()
     require(sample in Path("README.md").read_text(encoding="utf8"), "README view drift")
     require(json.loads(cli("stats", "examples/events.jsonl"))["version"] == 1, "stats schema")
+    ansi = (b"\x1b[31mFAIL\x1b[0m progress=0\rprogress=1 ~a\n" * 64) + b"ERROR req=A status=504\n"
+    coded = cli("--strategy", "ansi", data=ansi)
+    require(coded.startswith(b"@t ansi L1-65 ") and b"\x1b" not in coded
+            and b"status=504" in coded and b"~~a" in coded, "terminal evidence drift")
     b = bytes(range(256)) * 513 + b"\x00\r\n\xff"
     arc = cli("pack", data=b)
     cli("verify", data=arc)

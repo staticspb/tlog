@@ -22,6 +22,8 @@ Run `python scripts/check.py` as the local and CI entry point with Python 3.10+ 
 
 ## Tokenizer compatibility
 
+For terminal rendering run `go test -run 'TestANSI|TestFactoring' .` and `go test -run '^$' -fuzz=FuzzANSI -fuzztime=15s .`. Test reversibility, reserved markers, no live escape bytes and both counter profiles. For the paired report, use a4f04af as the previous executable. The original 38 inputs and the new 12 projects have now been scored. Use fresh sources for any further blind evaluation.
+
 Run `go test ./cmd/tlog -run 'TestTokenCounts|TestWhitespaceParity'` after changing tokenizer dependencies. The CLI adapter in cmd/tlog/count.go registers interpreter matchers for two exact patterns in tokenizer v0.10.0 to preserve greedy whitespace runs. Keep this process-wide registration confined to the CLI. Remove the adapter once upstream matches the regression cases and both reference counters on the full corpus.
 
 ## Reproduce the current check

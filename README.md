@@ -15,10 +15,10 @@ INFO req=A status=200
 |---|---:|---:|---:|
 | HTTP, 1,000 synthetic | 63,524 | 40,639 | 36.03% |
 | AWS, 1,000 documents | 135,387 | 104,805 | 22.59% |
-| CI, 6 held-out projects | 109,082 | 113,591 | -4.13% |
-| All 38 inputs | 1,186,913 | 1,046,279 | 11.85% |
+| CI, 12 held-out projects | 353,263 | 309,735 | 12.32% |
+| All 50 inputs | 1,540,176 | 1,317,813 | 14.44% |
 
-Whole-text `o200k_base` counts with token selection. 6 of 38 inputs grew. Median savings were 3.03%. The suite includes overlapping representations. See [results and limitations](docs/benchmarks.md). No model accuracy measurements yet.
+Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 5.76%. The suite includes overlapping representations. See [results and limitations](docs/benchmarks.md). No model accuracy measurements yet.
 <!-- /measurements -->
 
 ## Build and try
@@ -39,9 +39,11 @@ go build -o tlog.exe ./cmd/tlog
 
 Use `.\tlog.exe` in CMD. Bash and PowerShell accept `./tlog.exe`. On Unix choose any executable name. Omit the input for a pipe. Use `go test ./... 2>&1 | ./tlog.exe` for text. Preserve the upstream status separately, for example with Bash `set -o pipefail`. Shells may transform bytes before delivery. Use file paths to verify exact restoration.
 
-The view preserves occurrence order. It groups adjacent repeats and homogeneous JSON objects. Unknown formats stay literal with escaping for unsafe text. `--strategy raw|runs|rows|auto` controls grouping. Default selection compares byte lengths. Add `--tokenizer o200k_base` or `--tokenizer cl100k_base` to reject block candidates that do not save tokens. Stats uses the token selector, defaulting to o200k_base, and counts the whole input and view up to 1 MiB each. See [the format](docs/spec.md) for limits. The view is not an archive. No redaction or lossy summaries are applied.
+The view preserves occurrence order. It groups adjacent repeats and homogeneous JSON objects. Unknown formats stay literal with escaping for unsafe text. `--strategy raw|runs|rows|ansi|auto` controls grouping. Default selection compares byte lengths. Add `--tokenizer o200k_base` or `--tokenizer cl100k_base` to reject block candidates that do not save tokens. Stats uses the token selector, defaulting to o200k_base, and counts the whole input and view up to 1 MiB each. See [the format](docs/spec.md) for limits. The view is not an archive. No redaction or lossy summaries are applied.
 
 Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
+
+For colorized CI output, automatic mode can replace repeated terminal commands with printable aliases. Each `@t ansi` block defines its own mapping. Literal tildes are doubled. Use `--strategy ansi` to compare this candidate with safe text alone. The archive still stores every original byte.
 
 The counter treats log text as ordinary input. The CLI includes a compatibility fix for whitespace spanning multiple line breaks, including indented blank lines in CRLF files. Counts exclude model-specific chat wrappers and subsequent requests.
 

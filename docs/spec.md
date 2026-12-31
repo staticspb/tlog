@@ -52,3 +52,11 @@ For `@t rows Lstart-end keys (objects fixed) [...]`, a singleton object supplies
 An optional `@t controls Lstart-end ~=ESC ^=CR` legend assigns two single-byte aliases absent from the original block. The actual characters may vary. After resolving structure, translate these characters in literal log bodies, including decoded prefixes and suffixes, to ESC and embedded CR. Exclude control syntax and individually escaped records. Never execute reconstructed terminal controls. The legend is scoped by source line span.
 
 Automatic selection considers short periods (up to eight), prefixes, repeated runs and JSON columns. The byte heuristic is local. Explicit token scoring compares a complete block candidate with safe literal output and keeps the literal on ties. Safety escaping and multi-source or session metadata can increase total tokens relative to untrusted raw input.
+
+## Terminal blocks
+
+`@t ansi Lstart-end ~E=ESC ~R=CR ~B=BS ~~=~ ~xHH=byte` introduces exactly the indicated number of literal physical lines. Additional space-separated mappings such as `~a=ESC[32m` define two-character aliases for repeated control sequences. Keys are ASCII lowercase letters except x. The dictionary resets after the block. No other directives appear in the body.
+
+Read the body once from left to right. Translate a doubled tilde to one tilde, ~E to byte 27, ~R to 13, ~B to 8 and ~xHH to one byte specified by two hex digits. For a dynamic alias substitute byte 27 followed by the characters after ESC in the definition. Treat other bytes and original LF or CRLF delimiters literally. Do not expand the resulting text again. Reject unknown, incomplete or duplicate codes. Never replay reconstructed control bytes directly to a terminal.
+
+The encoder counts at most 128 distinct CSI sequences per block, each up to 32 bytes. It ranks by estimated byte savings with a lexical tie-break and defines up to 25 aliases. Unrecognized escapes use literal byte codes. The candidate is compared as a whole with its complete legend. In automatic mode the simpler control legend and other grouping strategies remain eligible. JSON stats report selected `ansi_blocks` separately from simple `control_tables`. Neither type removes error text or changes line order.

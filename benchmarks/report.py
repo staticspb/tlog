@@ -1,6 +1,7 @@
 """Regenerate release-facing evidence from local machine-readable results."""
 import argparse
 import json
+import statistics
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -21,8 +22,8 @@ def brief():
     groups = [
         ("HTTP, 1,000 synthetic", cases[:1]),
         ("AWS, 1,000 documents", cases[6:7]),
-        ("CI, 6 held-out projects", [r for r in cases if r.get("split") == "holdout"]),
-        ("All 38 inputs", cases),
+        ("CI, 12 held-out projects", [r for r in cases if r.get("split") == "holdout"]),
+        (f"All {len(cases)} inputs", cases),
     ]
     rows = ["| Input | Original | View | Savings |", "|---|---:|---:|---:|"]
     rows += [f"| {name} | {totals(group, 'o200k_base')} |" for name, group in groups]
@@ -45,6 +46,19 @@ def tables():
     for enc, a in report["aggregate"].items():
         metrics = " | ".join(f"{a[k]:.2f}%" for k in ("weighted", "mean", "median", "worst", "best"))
         p.append(f"| {enc} | {a['samples']} | {metrics} | {a['expanded']} |")
+    p += ["", "### Paired comparison against a4f04af", "",
+          "| Inputs | Encoding | Original | Previous | Current | Current vs original | Grew vs original |",
+          "|---|---|---:|---:|---:|---:|---:|"]
+    for label, group in [("Original suite (38)", cases[:38]),
+                         ("Previous CI holdout (6)", cases[32:38]),
+                         ("Fresh CI holdout (12)", cases[38:]),
+                         ("All CI (42)", cases[8:]), ("Full suite (50)", cases)]:
+        for enc in report["aggregate"]:
+            rows = [r["tokens"][enc] for r in group]
+            src, old, new = (sum(v[k] for v in rows) for k in ("input", "previous", "selected"))
+            expanded = sum(v["selected"] > v["input"] for v in rows)
+            p.append(f"| {label} | {enc} | {src:,} | {old:,} | {new:,} | "
+                     f"{100 * (1-new/src):.2f}% savings | {expanded} |")
     p += ["", "### Synthetic HTTP views by information contract", "",
           "| Representation | 1,000 events | 3,000 events |", "|---|---:|---:|"]
     for key in ("input", "runs", "rows", "auto", "selected", "csv", "toon", "ctxfold",
@@ -58,6 +72,24 @@ def tables():
         p.append(f"| {c['history_mib']} | {c['initial_ms']} | {c['idle']['p50_ms']} | "
                  f"{c['one']['p50_ms']} | {c['one']['p95_ms']} | {c['burst']['p50_ms']} | "
                  f"{c['one']['max_read']:,} |")
+    p += ["", "### Median in-memory microbenchmarks", "",
+          "| Workload | Runs | MB/s | ns/op | Bytes allocated/op | Allocations/op |",
+          "|---|---:|---:|---:|---:|---:|"]
+    samples = {}
+    for line in (BASE / "speed.txt").read_text(encoding="utf8").splitlines():
+        if not line.startswith("Benchmark"):
+            continue
+        label, count, *fields = line.split()
+        samples.setdefault(label.rsplit("-", 1)[0], []).append(
+            {unit: float(value) for value, unit in zip(fields[::2], fields[1::2])})
+    for name in ("BenchmarkEngine/auto", "BenchmarkTerminal/auto", "BenchmarkWriter/direct", "BenchmarkWriter/json"):
+        group = samples[name]
+        def metric(key):
+            if key not in group[0]:
+                return "–"
+            return f"{statistics.median(r[key] for r in group):,}"
+        p.append(f"| {name} | {len(group)} | {metric('MB/s')} | {metric('ns/op')} | "
+                 f"{metric('B/op')} | {metric('allocs/op')} |")
     return "\n".join(p)
 
 
@@ -76,5 +108,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if len(cases)!=50 or not report.get("previous_sha256") or not report["comparisons"]:
+        raise SystemExit("Expected full paired suite with Node baselines")
+    if [r["dataset"] for r in cases[8:]] != [f"ci-{n:02}" for n in range(1,43)]:
+        raise SystemExit("Unexpected CI sample order")
+    if [r.get("split")=="holdout" for r in cases] != [False]*38+[True]*12:
+        raise SystemExit("Unexpected holdout split")
     update(ROOT / "README.md", brief(), args.check)
     update(ROOT / "docs/benchmarks.md", tables(), args.check)

@@ -2,6 +2,7 @@ package tlog
 
 import (
 	"bytes"
+	"fmt"
 	"io"
 	"log/slog"
 	"testing"
@@ -53,6 +54,24 @@ func BenchmarkWriter(b *testing.B) {
 			}
 			if e := h.Close(); e != nil {
 				b.Fatal(e)
+			}
+		})
+	}
+}
+
+func BenchmarkTerminal(b *testing.B) {
+	var input bytes.Buffer
+	for i := range 1024 {
+		fmt.Fprintf(&input, "\x1b[32mjob=%d\x1b[0m progress=%d%%\rphase=build\r\n", i, i%101)
+	}
+	for _, strategy := range []string{"raw", "ansi", "auto"} {
+		b.Run(strategy, func(b *testing.B) {
+			b.SetBytes(int64(input.Len()))
+			b.ReportAllocs()
+			for b.Loop() {
+				if _, err := View(b.Context(), io.Discard, bytes.NewReader(input.Bytes()), Options{Strategy: strategy}); err != nil {
+					b.Fatal(err)
+				}
 			}
 		})
 	}

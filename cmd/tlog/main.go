@@ -18,9 +18,9 @@ import (
 	"github.com/staticspb/tlog"
 )
 
-const version = "0.1.0-dev"
-const usage = `tlog 0.1.0-dev  Local log evidence for agents
-  tlog [view] [FILE ...] [--strategy auto|runs|rows|raw] [--tokenizer NAME]
+const version = "0.1.0-dev.2"
+const usage = "tlog " + version + `  Local log evidence for agents
+  tlog [view] [FILE ...] [--strategy auto|runs|rows|ansi|raw] [--tokenizer NAME]
   tlog FILE --session NAME --new [--final] [--strict] [--json]
   tlog --session NAME --status | --reset
   tlog stats [FILE] [--json] [--tokenizer o200k_base|cl100k_base]

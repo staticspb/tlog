@@ -3,7 +3,7 @@
 ## Next verification
 
 1. Run the test matrix on native Linux and macOS, Linux race detection and extended fuzzing. Check live pipelines, locked checkpoints, concurrent writers, power loss and network filesystem behavior before widening support.
-2. Improve CI log performance without hiding terminal data or status codes. Keep current measurements as development evidence and reserve new project families for future evaluation.
+2. Investigate residual expansion in terminal logs on both tokenizers. Reserve new project families beyond the 42 already measured. Verify generation-independent readability with real diagnostic tasks.
 3. Measure paired diagnosis accuracy and total session cost with an approved local model. Extend the first three tasks to request chains, cross-service latency and ambiguous failures.
 4. Investigate memory peaks, allocation profiles, strict validation costs and calibrated performance gates on stable hardware. Review tokenizer vocabulary terms, third-party notices and the provisional name before public distribution.
 

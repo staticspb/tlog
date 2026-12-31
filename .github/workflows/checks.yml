@@ -26,6 +26,7 @@ jobs:
         run: |
           go test -run '^$' -fuzz=FuzzArchive -fuzztime=60s .
           go test -run '^$' -fuzz=FuzzView -fuzztime=60s .
+          go test -run '^$' -fuzz=FuzzANSI -fuzztime=60s .
   package:
     if: github.event_name == 'workflow_dispatch'
     needs: test

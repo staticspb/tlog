@@ -10,7 +10,11 @@ import (
 // control bytes in line bodies. Leave every original delimiter untouched.
 func controlTable(rows []record, first int64) []byte {
 	var freq [256]int
+	total := 0
 	for _, r := range rows {
+		if r.escaped {
+			total += len(r.raw)
+		}
 		for _, v := range body(r.raw) {
 			freq[v]++
 		}
@@ -33,15 +37,21 @@ func controlTable(rows []record, first int64) []byte {
 		return nil
 	}
 	saved := 0
-	for _, r := range rows {
+	for i := range rows {
+		r := &rows[i]
 		if r.escaped && bytes.IndexAny(body(r.raw), "\x1b\r") >= 0 {
+			r.ensureLiteral(first + int64(i))
 			saved += len(r.literal) - len(r.raw)
+			if saved >= 60 {
+				break
+			}
 		}
 	}
 	if saved < 60 {
 		return nil
 	}
 	changed := false
+	scratch := make([]byte, 0, total)
 	for i := range rows {
 		r := &rows[i]
 		if !r.escaped {
@@ -51,7 +61,9 @@ func controlTable(rows []record, first int64) []byte {
 		if bytes.IndexAny(b, "\x1b\r") < 0 {
 			continue
 		}
-		p := bytes.Clone(r.raw)
+		start := len(scratch)
+		scratch = append(scratch, r.raw...)
+		p := scratch[start:len(scratch):len(scratch)]
 		for j, c := range b {
 			switch c {
 			case 27:

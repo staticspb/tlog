@@ -36,6 +36,7 @@ type Stats struct {
 	Tables   int64 `json:"tables"`
 	Factored int64 `json:"fixed_tables"`
 	Controls int64 `json:"control_tables"`
+	ANSI     int64 `json:"ansi_blocks"`
 	Prefixes int64 `json:"prefixes"`
 	Cycles   int64 `json:"cycles"`
 }
@@ -50,18 +51,19 @@ func (s *Stats) Add(t Stats) {
 	s.Tables += t.Tables
 	s.Factored += t.Factored
 	s.Controls += t.Controls
+	s.ANSI += t.ANSI
 	s.Prefixes += t.Prefixes
 	s.Cycles += t.Cycles
 }
 
-var ErrStrategy = errors.New("strategy must be auto, raw, runs or rows")
+var ErrStrategy = errors.New("strategy must be auto, raw, runs, rows or ansi")
 
 // View groups only adjacent physical lines. It buffers up to 1024 lines or
 // 64 KiB plus one lookahead line. No global state or external map is required.
 func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, error) {
 	var s Stats
 	switch o.Strategy {
-	case "", "auto", "raw", "runs", "rows":
+	case "", "auto", "raw", "runs", "rows", "ansi":
 	default:
 		return s, ErrStrategy
 	}
@@ -189,8 +191,11 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 			r.keys = nil
 			r.escaped = true
 			st.Escaped++
-			r.literal = []byte(fmt.Sprintf("@t escaped L%d %s\n", o.FirstLine+int64(i), strconv.QuoteToASCII(string(p))))
-		} else if o.Strategy == "raw" || o.Strategy == "runs" {
+			r.literal = nil
+			if o.Count != nil {
+				r.ensureLiteral(o.FirstLine + int64(i))
+			}
+		} else if o.Strategy == "raw" || o.Strategy == "runs" || o.Strategy == "ansi" {
 			r.keys = nil
 		} else if r.keys == nil {
 			r.keys, r.values = splitObject(body(p))
@@ -200,17 +205,26 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		}
 	}
 	auto := o.Strategy == "" || o.Strategy == "auto"
+	var ansi []byte
+	if (auto || o.Strategy == "ansi") && st.Escaped > 0 {
+		ansi = ansiBlock(rows, o.FirstLine)
+	}
 	if auto && st.Escaped > 0 {
 		if legend := controlTable(rows, o.FirstLine); legend != nil {
 			compressed.Write(legend)
 			st.Controls++
 		}
 	}
+	if st.Escaped > 0 {
+		for i := range rows {
+			rows[i].ensureLiteral(o.FirstLine + int64(i))
+		}
+	}
 	for i := 0; i < len(rows); {
 		first := o.FirstLine + int64(i)
 		r := rows[i]
 		j := i + 1
-		if !r.escaped && o.Strategy != "raw" && o.Strategy != "rows" {
+		if !r.escaped && (auto || o.Strategy == "runs") {
 			for j < len(rows) && bytes.Equal(r.raw, rows[j].raw) {
 				j++
 			}
@@ -282,7 +296,8 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		i++
 	}
 	result := compressed.Bytes()
-	if o.Count != nil && (st.Tables+st.Runs+st.Controls+st.Prefixes+st.Cycles) > 0 {
+	literal := Stats{Lines: st.Lines, In: st.In, Raw: st.Lines, Escaped: st.Escaped}
+	if o.Count != nil && (ansi != nil || st.Tables+st.Runs+st.Controls+st.Prefixes+st.Cycles > 0) {
 		a, err := o.Count(base.String())
 		if err != nil {
 			return Stats{}, err
@@ -293,11 +308,39 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		}
 		if b >= a {
 			result = base.Bytes()
-			st = Stats{Lines: st.Lines, In: st.In, Raw: st.Lines, Escaped: st.Escaped}
+			st = literal
 		}
+		if ansi != nil {
+			n, e := o.Count(string(ansi))
+			if e != nil {
+				return Stats{}, e
+			}
+			if n < min(a, b) {
+				result = ansi
+				st = literal
+				st.ANSI = 1
+			}
+		}
+	} else if ansi != nil && len(ansi) < len(result) {
+		result = ansi
+		st = literal
+		st.ANSI = 1
 	}
 	st.Out = int64(len(result))
 	return st, write(w, result)
+}
+
+// Defer full quoting when a control table can safely represent the line.
+func (r *record) ensureLiteral(line int64) {
+	if r.literal != nil {
+		return
+	}
+	b := make([]byte, 0, len(r.raw)+32)
+	b = append(b, "@t escaped L"...)
+	b = strconv.AppendInt(b, line, 10)
+	b = append(b, ' ')
+	b = strconv.AppendQuoteToASCII(b, string(r.raw))
+	r.literal = append(b, '\n')
 }
 
 // splitObject copies raw JSON lexemes in order, including duplicate keys.
