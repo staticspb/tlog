@@ -160,22 +160,35 @@ type record struct {
 func render(w io.Writer, data []byte, ends []int, o Options) (Stats, error) {
 	rows := make([]record, len(ends))
 	start := 0
-	var base, compressed bytes.Buffer
-	st := Stats{Lines: int64(len(rows)), In: int64(len(data))}
 	for i, end := range ends {
 		p := data[start:end]
 		start = end
+		rows[i].raw = p
+	}
+	return renderRecords(w, rows, o)
+}
+
+func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
+	var base, compressed bytes.Buffer
+	st := Stats{Lines: int64(len(rows))}
+	for i := range rows {
 		r := &rows[i]
-		r.raw = p
+		p := r.raw
+		st.In += int64(len(p))
 		r.literal = p
 		if !safe(body(p)) {
+			r.keys = nil
 			r.escaped = true
 			st.Escaped++
 			r.literal = []byte(fmt.Sprintf("@t escaped L%d %s\n", o.FirstLine+int64(i), strconv.QuoteToASCII(string(p))))
-		} else if o.Strategy != "raw" && o.Strategy != "runs" {
+		} else if o.Strategy == "raw" || o.Strategy == "runs" {
+			r.keys = nil
+		} else if r.keys == nil {
 			r.keys, r.values = splitObject(body(p))
 		}
-		base.Write(r.literal)
+		if o.Count != nil {
+			base.Write(r.literal)
+		}
 	}
 	for i := 0; i < len(rows); {
 		first := o.FirstLine + int64(i)

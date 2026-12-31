@@ -41,6 +41,19 @@ Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure
 
 With a new session the first call returns five events and a generation ID. The second emits no payload unless the file grew. `--json` puts poll metadata on stderr. Use `show FILE --lines 1-3 --session demo --generation ID` to verify previously delivered evidence. The cursor waits for LF. Use `--final` once a source is closed. Exit 5 reports incompatible state or a gap, exit 6 a lock problem. On rotation, inspect the old file and start a new session for the new file. See [recovery guarantees](docs/spec.md#incremental-cursors).
 
+## Log directly from Go
+
+```go
+h := tlog.NewHandler(os.Stdout)
+logger := slog.New(h).With("service", "orders")
+logger.Info("response", "request_id", 7, "status", 504)
+if err := h.Close(); err != nil {
+    return err
+}
+```
+
+Try `go run ./examples/direct`. The [example](examples/direct/main.go) writes structured events directly into the view encoder. Call `Flush` at a visibility boundary and check `Close` before shutdown. The writer remains yours. Read the [logging contract](docs/spec.md#structured-logging) before using it for persistent logs.
+
 ## Try the research experiment
 
 In an isolated Python 3.10+ environment, run these commands from the project root. The first run may download the tokenizer vocabularies. The experiment generates all log records locally.

@@ -34,3 +34,11 @@ A per-session OS lock rejects a concurrent reader. The process writes, flushes w
 The default check samples up to 4 KiB at each end of the observed prefix. It can miss interior edits, identity reuse, or truncate-and-regrow with matching samples. Use `--strict` from the first poll to hash the full prefix every time at linear cost. Neither mode is a transaction against concurrent rewrites. On a gap the checkpoint remains unchanged. Recover the old input separately and start a new session or explicitly reset after inspecting it. No rotated file is followed automatically.
 
 State is kept under the user configuration directory in `tlog/cursors`, or `TLOG_STATE_DIR`, which must be private. It holds hashed path and identity, positions, flags and verification digests. No log content is stored there. Each state file is limited to 4 KiB. Reset deletes the checkpoint. Empty lock files may remain. State has no automatic expiration.
+
+## Structured logging
+
+`NewHandler` accepts ordered `slog.Record` values, retains duplicate names and nested groups, and creates columns before rendering. Equivalent native events are defined by ordered JSON values. The handler formats time as JSON time, level as text, durations as nanoseconds, and errors as strings unless they implement custom JSON encoding. Time is omitted if zero. Preserve request and trace IDs as explicit attributes. Native records have no original byte spelling. Supply valid UTF-8 and JSON-compatible bounded values. Custom marshalers are trusted application code.
+
+All levels are enabled. Context cancellation does not discard log events. Derived handlers share a mutex and a synchronous writer, in lock acquisition order. Slow output blocks producers. A record over 1 MiB, an unsupported value or a write failure makes the first error sticky. Check `Flush` and `Close` because slog.Logger ignores Handle errors. Use the direct Handle API when the caller needs per-record errors. The destination must not re-enter this handler.
+
+Up to 1,024 events or 64 KiB of JSON-equivalent text may be buffered before a flush. Larger individual records are flushed alone. Process failure can lose pending events. Close before shutdown. Output is a readable view and provides no audit durability. The underlying writer is never closed by the handler.

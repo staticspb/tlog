@@ -12,7 +12,9 @@ These rules apply across the project. Read this file, README.md and any more spe
 
 The root Go library implements views, archives and file cursors. cmd/tlog contains the CLI and token stats. Read docs/spec.md for byte, display and cursor contracts. Go 1.26+ is required. Run `go build ./cmd/tlog`, `go test ./...` and `go vet ./...` from the root. Use `go test -fuzz=FuzzArchive -fuzztime=10s .` for a local fuzz run. Keep examples LF-stable.
 
-Use `go test -run 'TestResume|TestContinuity|TestSuffixCost' .` for focused cursor checks. Set TLOG_STATE_DIR to a private temporary directory for CLI experiments. Never reset a user's cursor as part of tests. Next, exercise structured logging with a failing writer and concurrent producers.
+Use `go test -run 'TestResume|TestContinuity|TestSuffixCost' .` for focused cursor checks. Set TLOG_STATE_DIR to a private temporary directory for CLI experiments. Never reset a user's cursor as part of tests.
+
+handler.go feeds ordered slog attributes into renderRecords in view.go. Verify with `go run ./examples/direct` and `go test -run 'TestHandler|TestDirect|TestWriteErrors' .`. Keep Flush and Close errors observable. Next, compare measured speed, allocations and actual tokens with simpler baselines.
 
 ## Reproduce the current check
 
