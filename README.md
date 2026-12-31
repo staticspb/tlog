@@ -6,140 +6,67 @@
   </picture>
 </h1>
 
-Shrink repeated log lines for an AI agent while keeping the original evidence easy to find. Local Go library and CLI, currently a development preview.
+**Give AI agents more log history for the same token budget.**
 
-[Examples](examples/README.md) · [Benchmark guide](benchmarks/README.md) · [Go integration](docs/logging.md) · [Format and guarantees](docs/spec.md) · [Portable setup](docs/portable.md)
+TLOG is a local CLI and Go library that turns logs into compact, readable text. It groups repeated messages and shared JSON fields, keeps events in order, and lets an agent go back to the original lines. When a file grows, the agent can pick up where it left off.
 
-| What you have | Where to start |
-|---|---|
-| Multi-gigabyte files | [Check the large-log measurements](benchmarks/guides/scale.md) or start with `./tlog.exe service.log -o service.view` on a private file. |
-| Existing logs | Run `./tlog.exe stats FILE --json` on a sample up to 1 MiB. Check a rare event with `show`. |
-| A Go application | Compare [direct logging and staged conversion](docs/logging.md) before choosing a handler. |
-| A growing file | [Read only new events](#read-only-new-events) and keep the session generation. |
-| A per-event JSON consumer | Keep JSON at the destination. Give an agent a separate view of retained logs. |
-
-Eight identical heartbeats followed by a timeout and a successful retry become three lines. Try [the input](examples/quickstart/repeated.log).
-
-```text
-@t repeat L1-8 x8 INFO worker heartbeat queue=orders
-ERROR req=A status=504
-INFO req=A status=200
-```
+[Quickstart](#quickstart) · [CLI guide](docs/cli.md) · [Go integration](docs/logging.md) · [Examples](examples/README.md) · [Benchmarks](benchmarks/README.md)
 
 <!-- measurements -->
-## Large logs
+## One Elasticsearch log, 14,001,234 lines
 
-![Full log collections by token count](benchmarks/charts/volume.svg)
+Reading every line of this 8.57 GB public log through TLOG saved **322,950,185 tokens (12.21%)**. We split the file at line boundaries into 4,088 independent chunks of up to 2 MiB and counted `o200k_base` tokens across all chunks.
 
-Across 1,043 files, TLOG used **2,920,249,240 of 3,378,717,587 tokens** with o200k_base. The benchmark includes 34 requests that grew. These are independent requests of up to 2 MiB, using the default byte selector. See [coverage and limitations](benchmarks/guides/scale.md).
+| Public logs | Original tokens | TLOG tokens | Saved |
+|---|---:|---:|---:|
+| Elasticsearch | 2,645,640,764 | 2,322,690,579 | 12.21% |
+| All three collections including Elasticsearch | 3,378,717,587 | 2,920,249,240 | 13.57% |
 
-On a separate replay of 78 short windows from the same collections, compression saved **23.70%** against literal updates using the same cursor. See the [four-poll comparison](benchmarks/guides/field.md).
+Across 1,043 files (10.47 GB), 34 of 5,853 chunks grew with the default byte-based selection. These are offline token counts. No model was called.
 
-[Open the offline explorer](benchmarks/index.html) from an extracted copy, or browse the [benchmark guide](benchmarks/README.md). Token savings do not measure model accuracy.
+<details>
+<summary>Compare Elasticsearch, Android and Sock Shop</summary>
+
+![Token savings by log collection](benchmarks/charts/volume.svg)
+
+A [separate four-poll test](benchmarks/guides/field.md) saved **23.70%** over plain text with the same cursor on 78 short samples.
+
+See [datasets and methodology](benchmarks/guides/scale.md) or open the [interactive report](benchmarks/index.html) locally after extraction.
+
+</details>
 <!-- /measurements -->
 
-## Build and try
+## Quickstart
 
-Already have a portable ZIP? Extract it and open START.md. [Portable instructions](docs/portable.md) include a Windows example that appends a record between polls.
-
-Install Go 1.26 or newer. The first build downloads modules. Runtime works offline with no account or configuration.
+Use a large local file in place of `service.log`. Build from the repository root with Go 1.26+ or skip the build if you have a [portable ZIP](docs/portable.md).
 
 ```sh
 go build -o tlog.exe ./cmd/tlog
-./tlog.exe examples/quickstart/repeated.log
-./tlog.exe stats examples/quickstart/events.jsonl --json
-./tlog.exe show examples/quickstart/retry.log --lines 3-5
-./tlog.exe pack examples/quickstart/retry.log -o sample.tlog
-./tlog.exe verify sample.tlog
-./tlog.exe unpack sample.tlog -o restored.log
+./tlog.exe service.log -o service.view
+./tlog.exe show service.log --lines 1000000-1000010
 ```
 
-Use `.\tlog.exe` in CMD. Bash and PowerShell accept `./tlog.exe`. On Unix choose any executable name. Omit the input for a pipe. Use `go test ./... 2>&1 | ./tlog.exe` for text. Preserve the upstream status separately, for example with Bash `set -o pipefail`. Shells may transform bytes before delivery. Use file paths to verify exact restoration.
+The first TLOG command writes a compact view to a new file. Read it in sections that fit your agent’s context. The second retrieves eleven original lines around the millionth record. Replace that range with the one you need.
 
-The view preserves occurrence order. It groups adjacent repeats and homogeneous JSON objects. Mixed formats can share a local dictionary. Other lines stay literal with escaping for unsafe text. `--strategy raw|runs|rows|ansi|dict|basic|auto` controls grouping. Default selection compares byte lengths. Add `--tokenizer o200k_base` or `--tokenizer cl100k_base` to reject block candidates that do not save tokens. Stats uses the token selector, defaulting to o200k_base, and counts the whole input and view up to 1 MiB each. See [the format](docs/spec.md) for limits. The view is not an archive. No redaction or lossy summaries are applied.
+The first build may download dependencies. TLOG runs offline. Keep the original log for verification. The view can change formatting and does not redact secrets.
 
-Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
+[Try a bundled example](docs/cli.md#quick-example) · [Reproduce the large-log benchmark](benchmarks/guides/scale.md#reproduce-from-source)
 
-A `@t dict` block defines aliases such as `~a` once and keeps one body line per source line. Use `--strategy dict` to isolate the dictionary, or `--strategy basic` to skip its CPU and memory overhead while keeping the previous automatic strategies. Default mode tries a dictionary on ungrouped safe text. Exact mode also tries it on mixed groups. See [the paired comparison](benchmarks/guides/field.md) for results and costs.
+## Where TLOG fits
 
-For colorized CI output, automatic mode can replace repeated terminal commands with printable aliases. Each `@t ansi` block defines its own mapping. Literal tildes are doubled. Use `--strategy ansi` to compare this candidate with safe text alone. The archive still stores every original byte.
+| If you want to… | Start here |
+|---|---|
+| Estimate savings on your own log | Use `stats` on a sample up to 1 MiB. [Compare strategies](docs/cli.md#measure-token-cost). |
+| Follow a growing file | Repeat `./tlog.exe service.log --session incident --new`. After the first read, only newly completed lines appear. [Handle rotation and restarts](docs/cli.md#read-only-new-events). |
+| Log directly from Go | Create `h := tlog.NewHandler(w)`, use `slog.New(h)` and check `h.Close()` at shutdown. [See the example and logging costs](docs/logging.md). |
+| Keep an exact copy | [Pack and verify an archive](docs/cli.md#archive-the-original-bytes) for byte-for-byte recovery. |
 
-The counter treats log text as ordinary input. The CLI includes a compatibility fix for whitespace spanning multiple line breaks, including indented blank lines in CRLF files. Counts exclude model-specific chat wrappers and subsequent requests.
+## Explore further
 
-## Try different formats
+- [16 debugging examples](examples/README.md) cover CI failures, mixed JSON, mobile logs and stack traces.
+- [Format and guarantees](docs/spec.md) explains how to interpret a view and verify source lines.
+- [Research notes](docs/research.md) and [diagnostic tasks](benchmarks/evaluation/README.md) describe what remains to be tested.
 
-The [inspection lab](examples/README.md) has 16 offline examples with questions, expected signals and source line numbers. Start with `./tlog.exe examples/lab/services.log` and check the failed worker with `./tlog.exe show examples/lab/services.log --lines 8`. Try the mixed JSON, mobile, Unicode and traceback cases next.
+**Development preview.** Local testing covers Windows x64. See the [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
 
-## Watch an open pipe
-
-Use `--batch-lines 1` when the producer may wait for a response after each line. This delivers each complete LF or CRLF line to stdout immediately. Cross-line grouping requires larger batches. Use e.g. `--batch-lines 32` for a busier feed. Default 1,024. An unfinished line waits for its delimiter or EOF. Output redirected with `-o` is published only on success.
-
-```sh
-some-command 2>&1 | ./tlog.exe --batch-lines 1
-```
-
-The same option works with `stats` and as `Options.BatchLines` in Go. Use a file session instead for repeated polling across processes.
-
-## Read only new events
-
-```sh
-./tlog.exe examples/quickstart/retry.log --session demo --new
-./tlog.exe examples/quickstart/retry.log --session demo --new --json
-./tlog.exe --session demo --status
-./tlog.exe --session demo --reset
-```
-
-With a new session the first call returns five events and a generation ID. The second emits no payload unless the file grew. `--json` puts poll metadata on stderr. Use `show FILE --lines 1-3 --session demo --generation ID` to verify previously delivered evidence. The cursor waits for LF. Use `--final` once a source is closed. Exit 5 reports incompatible state or a gap, exit 6 a lock problem. On rotation, inspect the old file and start a new session for the new file. See [recovery guarantees](docs/spec.md#incremental-cursors).
-
-## Log directly from Go
-
-```go
-h := tlog.NewHandler(os.Stdout)
-logger := slog.New(h).With("service", "orders")
-logger.Info("response", "request_id", 7, "status", 504)
-if err := h.Close(); err != nil {
-    return err
-}
-```
-
-Try `go run ./examples/direct`. The [example](examples/direct/main.go) writes structured events directly into the view encoder. Call `Flush` at a visibility boundary and check `Close` before shutdown. The writer remains yours. Read the [logging contract](docs/spec.md#structured-logging) before using it for persistent logs.
-
-For the same ten deterministic requests through both handlers, run the following commands. Look for request 7, which returns 504. The next request has a different ID. [Reproduce all five comparisons](docs/logging.md), including nested attributes and immediate delivery.
-
-```sh
-go run ./examples/compare -case short -path json
-go run ./examples/compare -case short -path direct
-```
-
-## Try the research experiment
-
-In an isolated Python 3.10+ environment, run these commands from the project root. The first run may download the tokenizer vocabularies. The experiment generates all log records locally.
-
-```sh
-python -m pip install tiktoken==0.14.0
-python benchmarks/experiments/http_ids/probe.py
-```
-
-Compare the output with the [recorded counts](benchmarks/experiments/http_ids/results.json). The probe compares raw JSON Lines with a shared template, an inline identifier table and an external mapping. It checks reconstruction on a fixed synthetic schema. It does not measure real-world compression, speed or model accuracy.
-
-## Replay public logs
-
-The [corpus guide](benchmarks/guides/corpora.md) lists ten sources, their stated data terms and the exact artifacts checked so far. The optional command below reads about 28 MB of pinned AWS and LogChunks data into memory. No installation beyond Python 3.10+ is required for this check.
-
-```sh
-python benchmarks/experiments/corpus/check.py --fetch
-```
-
-The reference replay reconstructed all 798 byte streams, including three that ended without a newline. This checks fixture preparation and append boundaries. The Go cursor has separate tests for appends, replay, partial records and gaps.
-
-## Continue the work
-
-Run `python scripts/check.py` from the source root for the local build, formatting, tests, documentation and incremental CLI checks. Build a private ZIP with `python scripts/package.py windows/amd64`. Development builds are unsigned. Only Windows x64 has been exercised locally. Release validation remains open.
-
-- [Implementation brief](docs/build-prompt.md) covers scope, design decisions, delivery stages and acceptance tests.
-- [Research notes](docs/research.md) explain the evidence, trade-offs and limitations.
-- [Contributor and agent instructions](AGENTS.md) describe the current checks and documentation rules.
-- [Contributing](CONTRIBUTING.md), [security](SECURITY.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
-- [Optional diagnostic tasks](benchmarks/evaluation/README.md) distinguish structural checks from model evaluation.
-
-[MIT license](LICENSE) and [third-party notices](THIRD_PARTY.md). External datasets retain their own terms.
+[Contributing](CONTRIBUTING.md) · [Agent instructions](AGENTS.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)

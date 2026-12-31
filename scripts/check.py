@@ -61,7 +61,7 @@ def smoke(exe, folder):
     for s in ("--session", "--strategy", "--tokenizer", "--new", "--batch-lines", "verify"):
         require(s.encode() in cli("--help"), f"help missing {s}")
     sample = cli("examples/quickstart/repeated.log").decode()
-    require(sample in Path("README.md").read_text(encoding="utf8"), "README view drift")
+    require(sample in Path("docs/cli.md").read_text(encoding="utf8"), "CLI guide view drift")
     tail = b"X" * 8192
     require(cli("show", "--lines", "2", data=b"start\n" + tail) == tail, "final full buffer")
     require(json.loads(cli("stats", "examples/quickstart/events.jsonl"))["version"] == 1, "stats schema")

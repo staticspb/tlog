@@ -39,7 +39,7 @@ def package(target, dest):
         subprocess.run(["go", "build", "-trimpath", "-buildvcs=false", "-ldflags", "-s -w",
                         "-o", binary, "./cmd/tlog"], cwd=ROOT, env=env, check=True)
         paths = ["LICENSE", "THIRD_PARTY.md", "README.md", "AGENTS.md",
-                 "docs/spec.md", "benchmarks/guides/cli.md", "benchmarks/guides/corpora.md",
+                 "docs/cli.md", "docs/spec.md", "benchmarks/guides/cli.md", "benchmarks/guides/corpora.md",
                  "examples/quickstart/repeated.log", "examples/quickstart/events.jsonl", "examples/quickstart/retry.log"]
         paths.extend(["examples/README.md", "benchmarks/README.md", "benchmarks/guides/field.md", "docs/logging.md"])
         paths.extend(["benchmarks/index.html", "benchmarks/charts/volume.svg", "benchmarks/charts/go.svg",

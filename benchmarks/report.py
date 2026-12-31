@@ -124,17 +124,26 @@ if __name__ == "__main__":
     public = dict(field_report.groups())["Public windows"]
     delta = field_report.totals(public, "o200k_base")
     savings = charts.savings(delta["literal_delta"], delta["delta"])
-    overview = ("## Large logs\n\n"
-                "![Full log collections by token count](benchmarks/charts/volume.svg)\n\n"
-                f"Across {sum(r['files'] for r in rows):,} files, TLOG used **{b:,} of {a:,} tokens** "
-                f"with o200k_base. The benchmark includes {n} requests that grew. "
-                "These are independent requests of up to 2 MiB, using the default byte selector. "
-                "See [coverage and limitations](benchmarks/guides/scale.md).\n\n"
-                f"On a separate replay of {len(public)} short windows from the same collections, "
-                f"compression saved **{savings}** against literal updates using the same cursor. "
-                "See the [four-poll comparison](benchmarks/guides/field.md).\n\n"
-                "[Open the offline explorer](benchmarks/index.html) from an extracted copy, or "
-                "browse the [benchmark guide](benchmarks/README.md). Token savings do not measure model accuracy.")
+    es = next(r for r in rows if r["name"] == "Elasticsearch")
+    raw, view, _ = charts.token_totals([es])
+    overview = (f"## One Elasticsearch log, {es['lines']:,} lines\n\n"
+                f"Reading every line of this {es['source_bytes']/1e9:.2f} GB public log through TLOG "
+                f"saved **{raw-view:,} tokens ({charts.savings(raw, view)})**. "
+                f"We split the file at line boundaries into {es['requests']:,} independent chunks "
+                "of up to 2 MiB and counted `o200k_base` tokens across all chunks.\n\n"
+                "| Public logs | Original tokens | TLOG tokens | Saved |\n"
+                "|---|---:|---:|---:|\n"
+                f"| Elasticsearch | {raw:,} | {view:,} | {charts.savings(raw, view)} |\n"
+                f"| All three collections including Elasticsearch | {a:,} | {b:,} | {charts.savings(a, b)} |\n\n"
+                f"Across {sum(r['files'] for r in rows):,} files ({sum(r['source_bytes'] for r in rows)/1e9:.2f} GB), "
+                f"{n} of {sum(r['requests'] for r in rows):,} chunks grew with the default byte-based selection. "
+                "These are offline token counts. No model was called.\n\n"
+                "<details>\n<summary>Compare Elasticsearch, Android and Sock Shop</summary>\n\n"
+                "![Token savings by log collection](benchmarks/charts/volume.svg)\n\n"
+                f"A [separate four-poll test](benchmarks/guides/field.md) saved **{savings}** "
+                f"over plain text with the same cursor on {len(public)} short samples.\n\n"
+                "See [datasets and methodology](benchmarks/guides/scale.md) or open the "
+                "[interactive report](benchmarks/index.html) locally after extraction.\n\n</details>")
     update(ROOT / "README.md", overview, args.check)
     update(BASE / "guides/scale.md", charts.scale_tables(rows, stream_run), args.check)
     summary = ("### Go logging\n\n![Go logging paths](charts/go.svg)\n\n" + pipeline_report.brief()

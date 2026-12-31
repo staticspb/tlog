@@ -4,7 +4,8 @@ These rules apply across the project. Read this file, README.md and any more spe
 
 ## Start here
 
-- README.md describes current capabilities and the verified entry point.
+- Keep README.md focused on the agent workflow. Lead with measured large-log results generated from reviewed data. Verify the small docs/cli.md example against examples/quickstart/repeated.log with the default view, stats --json (o200k_base) and show --lines 9-10.
+- Put CLI procedures in docs/cli.md and Go usage in docs/logging.md. Check both guides in the portable ZIP after changing navigation or packaging. Maintain the README measurement block through benchmarks/report.py.
 - examples/README.md indexes the quickstart, diagnostic lab and Go examples. Keep the public Go package at the module root and the CLI in cmd/tlog.
 - benchmarks/README.md maps each question to its workload and baseline. Run tools from the repository root. Put reviewed measurements in benchmarks/data, dependencies for external comparisons in benchmarks/baselines and scratch outputs under .cache. Keep benchmark code, model evaluation and corpus acquisition separate from the product.
 - docs/build-prompt.md is the implementation brief. Use its stages when asked to build the product. Reading the brief during a smaller task does not expand that task.
