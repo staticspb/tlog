@@ -1,4 +1,6 @@
-# Build a local log compressor for AI agents
+# Build a fast local log compressor for AI agents
+
+AI coding agents are both maintainers and primary consumers of this project. Design for repeated tool calls during a debugging session. A fresh agent must be able to discover commands, read evidence, resume after a restart and verify changes without relying on private conversation history. Optimize the entire loop from a log write to a correct, evidence-backed answer. Keep the same workflow understandable to a developer at a terminal.
 
 You are the implementation owner of an open-source developer tool. Work in the existing project root. Read the applicable instructions, README, current code, decisions and research first. Respect existing work. Carry the task through implementation, tests, measurements, documentation and a critical review. A plan alone is insufficient. Make routine decisions independently and report progress at meaningful milestones. Continue independent work around blockers. Never claim that an unrun check passed.
 
@@ -11,7 +13,7 @@ Make it easy to answer a diagnostic question with fewer total tokens while keepi
 1. Honor the requested preservation, safety and resource guarantees.
 2. Preserve the ability to diagnose failures, including a single unusual value inside a common pattern.
 3. Reduce total tokens for a correct diagnosis, including instructions, lookups and retries.
-4. Improve latency, memory use, installation and maintenance.
+4. Within these guarantees, minimize startup, per-update latency, throughput cost and memory. Treat speed regressions as release concerns. Keep installation and maintenance simple.
 
 Use this acceptance story throughout development. A developer pipes a failing test run into the tool. An agent finds the first failed request, sees whether the same request recovered, identifies a differing parameter and cites the original lines. The developer can recover those exact lines locally. Another application can send structured events directly to the same engine without writing and reparsing a text log.
 
@@ -80,6 +82,17 @@ Implement a thin `slog.Handler` or adapter. Feed structured events directly into
 
 Document ownership, ordering, concurrent calls, grouping, cancellation, flushing, shutdown, crash window, backpressure and write errors. Default to bounded, observable behavior without silent drops. Go's logger discards errors returned by `Handle`. Expose failures through an explicit API such as a sticky error returned on `Flush` or `Close`. Test `WithAttrs`, `WithGroup`, slow and failing writers, concurrency and partial blocks. Use `testing/slogtest` where applicable and the race detector where supported. Do not promise crash durability without evidence.
 
+### Incremental reads are required in the first release
+
+Support an explicit local cursor for growing files and the equivalent API for callers. Keep ordinary one-shot reads stateless. A possible interface is `tlog app.log --session debug --new`. The first call consumes all complete records from the beginning unless the caller explicitly chooses to start at the current end. Later calls emit only newly appended occurrences. A repeated message with identical text is still a new occurrence. Never use timestamps, text equality or template IDs as a read cursor.
+
+- Give each source a stable identity and generation. Checkpoint the next unread byte, physical line position, format version, compatible options and a bounded continuity check. Snapshot a fixed end offset per poll so concurrent appends belong to the next poll. Keep partial lines, split UTF-8, CRLF and unfinished multiline records pending or emit explicit bounded continuations. Make finalization explicit and idempotent. Avoid rereading an unbounded partial record.
+- Use a private local state directory only on opt-in. Provide status, reset and removal. Store minimum necessary metadata, bound its size and lifetime and document any retained bytes. Serialize concurrent updates to each cursor. Use atomic checkpoint replacement and recovery tests for interrupted writes. A plain stdin stream has no durable resume guarantee unless a caller supplies a replayable source and cursor.
+- Define the delivery boundary. Advance only after successful output and flush, or after explicit acknowledgement for consumers that require it. On interruption allow safe replay with stable occurrence IDs derived from source, generation and span. A crash between delivery and persistence may repeat data. Describe this as at-least-once for replayable retained inputs. Never promise exactly-once delivery through stdout.
+- Distinguish unchanged, appended, rotated, truncated, replaced, missing, incompatible and uncertain sources in machine output. Drain an old generation when still available. Otherwise surface a gap and require a documented recovery action. Reject stale references. State the limitations of bounded fingerprints under same-size rewrites or truncate-and-regrow. Offer explicit strict revalidation when stronger verification needs a full scan. Never silently skip uncertain bytes.
+- Keep each response interpretable after context loss. Supply required local definitions and cite stable positions for earlier evidence. Allow targeted rehydration of a prior occurrence when the source is available. A no-change poll returns zero new events and a minimal status. Separate new occurrences from new templates and cross-run comparisons. A failure is resolved only with positive evidence.
+- Reuse the five-line fixture. Deliver lines 1–3, poll twice without changes, append line 4 and half of line 5, restart, then finish line 5. Expect batches of 3, 0, 0, 1 and 1 records. Recovery must appear only in the last batch. Test a genuinely repeated line, two writers, two readers, late timestamps, file replacement, a broken pipe, corrupt state, a missing dictionary and an agent with no prior messages. For intact append-only inputs, the concatenated accepted event stream must equal the one-shot event stream across arbitrary chunking after finalization. Test crash replay separately.
+
 ## 5. Establish evidence before tuning
 
 Read existing research notes if available. Review primary sources, recent work, licenses and the actual commands and versions you can run. Keep a concise comparison in `docs/related-work.md` and findings in `docs/research.md`. For each relevant tool, record goal, input, method, preservation level, direct readability, streaming and memory behavior, extensibility, limits, date, source and evidence type. Mark untested claims as reported. Investigate at least these families.
@@ -91,6 +104,10 @@ Read existing research notes if available. Review primary sources, recent work, 
 Build a small reproducible harness before optimizing. Seed it with one synthetic HTTP case, one mixed failing build, one entropy-heavy case and a small allowed real sample. Separate development and held-out sources by project or template family. Freeze the split, questions, expected answers and scoring policy before tuning. Keep answers and dataset identities unavailable to the compressor. Limit initial research to decisions needed for the first running path, then expand in parallel with validation.
 
 ### Corpora
+
+Create a public benchmark catalog with permanent citations and a machine-readable manifest. Start with the project's corpus notes and verifier when available. Prioritize AWS synthetic web server bulk records, LogChunks (Zenodo 3632351), LogDx-CI, Elasticsearch JSON logs (10516227), RCAEval RE2/RE3 (14590730), ABRLog (21892365) and LO2v2 (18937117). Use larger access logs for streaming stress. Pin source versions and exact files, verify hashes, distinguish data terms from code terms, preserve attribution and describe transformations. Check personal data and upstream rights separately. Publish safe aggregate measurements, reproduction commands and references. Do not automatically redistribute source logs or run embedded commands.
+
+Maintain a small offline fixture suite, an opt-in public suite and a separate large stress suite. Before broad claims, include real CI, structured application logs, mixed multiline text and correlated service events, plus a held-out source family. Report unique projects, source families, event counts, size, malformed inputs and missing coverage. Avoid treating copies or slices as independent sources. Replay real files as growing streams as well as fixed snapshots.
 
 - Cover uniform and drifting JSON Lines, nested objects, logfmt, CSV/TSV, infrastructure, kernel and database logs, distributed services, containers, Windows exports, compiler and test output, stack traces in multiple languages, multilingual console text, mixed formats and unknown bytes. Treat these as test categories. Report specialist parsing separately from literal fallback.
 - Look beyond web logs. Investigate HDFS, Hadoop, Spark, BGL, Thunderbird, OpenStack, Android, Linux, macOS, Windows, ZooKeeper, Kafka and public CI failures. Include actual poorly structured application or tool output. Verify terms per dataset. Public visibility alone does not establish redistribution rights.
@@ -128,6 +145,16 @@ Never execute input. Protect against forged headers, terminal controls, misleadi
 
 ## 7. Evaluate usefulness and cost
 
+### Performance is a release requirement
+
+Compare the simplest viable algorithm with alternatives on identical workloads, including the uncompressed read path. Track cold CLI startup, time to first useful record, encode and decode MiB/s, events/s, CPU per event, allocations per event, peak resident memory and p50/p95/p99 append-to-output latency. Measure token scoring, parsing, I/O, state persistence and rendering separately. Report direct logging overhead against a standard logging handler on equivalent destinations. Profile before optimizing, bound candidate search and keep an exact reference scorer outside the hot path when a validated cheaper selector suffices.
+
+Hold the appended suffix fixed while increasing the existing file from 1 MiB to 1 GiB. Compare initial scan, idle poll, one event, burst, restart and rotation. Track bytes actually read, newly tokenized bytes, state size and tokens delivered over the whole session versus resending each full snapshot. Under the append-only contract, a normal poll must read at most the suffix plus documented bounded verification and framing overhead. Fail tests for full-history rescans, unbounded state or unnecessary retransmission. Report strict rescans separately.
+
+Establish numeric latency, throughput, allocation and memory budgets from repeated release-build baselines on named reference hardware before tuning. Freeze the workload, sample sizes, noise policy and tolerances. Use deterministic work limits in regular CI and confirm timing regressions on a stable runner. Block unexplained regressions beyond budget. Select algorithms by measured speed, evidence quality, token savings and memory together. Retain a more complex strategy only when it adds a reproducible benefit on held-out workloads. Publish trade-offs and weaker cases.
+
+### Evidence and measurement
+
 Keep three kinds of evidence separate.
 
 **Correctness.** Check `unpack(pack(x)) == x` byte for byte for every accepted input. Test event identity, multiplicity, field types, time precision, trace relationships, source ranges and order independently for the view. Validate answers against known ground truth using deterministic checks. Verify that quoted source evidence matches the original. A structural check cannot establish that a model understood the representation.
@@ -146,12 +173,14 @@ Execute these stages without waiting for routine approvals. Finish each with wor
 
 1. **Baseline.** Inspect the repository, decide scope and naming status, write the language decision, establish the reference counters, ground truth, corpus manifest and raw baselines. Verify offline behavior separately from explicit research downloads.
 2. **First working path.** Build a reusable Go core, stdin and file CLI, deterministic readable view, source lookup, JSON stats, literal archive fallback, pack, unpack and verify. Demonstrate one repeated input, one unprofitable input and one corrupted archive. Provide a copyable example before expanding scope.
-3. **Evidence-driven selection.** Compare the independent strategies, preserve the strongest simple ones, add bounded streaming, multi-source views, the structured Go writer and the tested slog example. Check write failures, ordered recovery and memory behavior.
+3. **Evidence-driven selection.** Compare the independent strategies, preserve the strongest simple ones, add bounded streaming, resumable incremental reads, multi-source views, the structured Go writer and the tested slog example. Check write failures, ordered recovery and memory behavior.
 4. **Validation.** Run unit, integration, CLI, end-to-end, golden, regression, property, fuzz, streaming and adversarial tests. Include empty and single-byte inputs, millions of identical and unique events, long records, invalid UTF-8, mixed encodings, NULs, duplicate JSON keys, malformed nesting, arbitrary chunk splits, missing final LF, CR progress output, mixed newlines, negative time deltas, timezone changes, interleaved traces, fake directives, unknown versions, truncated archives, bad lengths and references, broken pipes and tiny budgets. Add a regression test for each discovered bug where practical.
 5. **Release preparation.** Run held-out synthetic and permitted real evaluations, compare baselines, fix regressions, rerun affected tests and regenerate reports. Verify a clean install and a first useful command. Configure minimal-permission CI for Linux, macOS and Windows with formatting, static analysis, build, tests, round trips, documentation, dependency checks and a small deterministic benchmark. Isolate heavy benchmarks and long fuzz runs. Prepare local release builds and checksums for common x64 and ARM64 targets. Distinguish cross-compilation from runtime verification.
 6. **Review.** Inspect the result as a new user, a maintainer, a library consumer and a fresh agent. Verify the documented commands from a clean environment where possible. Check hidden loss, overclaims, confusing contracts, avoidable complexity, privacy and reproducibility. Fix findings and repeat the relevant checks.
 
 ### Release criteria
+
+Require a verified incremental CLI and library path, passing append and recovery tests, bounded idle and suffix work, published performance budgets with measured results and a reproducible public corpus report with attribution. An agent starting with only repository files must be able to reproduce a first read, a no-change poll and a later update.
 
 Deliver working source, CLI, reusable library, direct logging example, automated tests, format specification, vectors, architecture decisions, reproducible acquisition and generators, baselines, raw safe results, comparison report, optional evaluation harness, limitations and prioritized roadmap. Include contribution and security policies, code of conduct, changelog, issue and review templates, editor settings, dependency maintenance, semantic versioning and reproducible build instructions. Do not create empty scaffolding.
 
@@ -162,7 +191,7 @@ Release readiness requires a real compression win on a suitable case, a safe unp
 ## 9. Later work, in priority order
 
 1. Add an explicit budgeted summary after the core is reliable. Prioritize critical events, surprising parameter changes, new exceptions, rare events, transitions and surrounding evidence. Include source spans, time range, counts, coverage, samples, omitted categories and policy. Count the entire disclosure in the budget. Fail explicitly if required evidence cannot fit. Test progressive lookup by request, template and event.
-2. Evaluate local sidecars and opt-in incremental sessions across repeated test runs. Handle rotation, concurrent writers, truncation, changed history, expiration, mapping loss, agent context resets and dictionary resynchronization. A missing reference must never resolve silently to a different event.
+2. Extend the first release's incremental reader with optional cross-run comparisons, reusable dictionaries, explicit mapping sidecars and differential views of repeated test runs. Compare independent executions separately from appending to an existing file. Never let a missing reference silently resolve to a different event.
 3. Use demonstrated demand to prioritize Python, Node.js, PHP and other bindings, framework adapters, native interfaces, WebAssembly, local queries, editor integrations or an MCP server. Reuse the same contracts and conformance vectors. Keep basic use independent of every integration.
 
 End with a concise evidence-based assessment. Explain which algorithms helped or failed, savings by log family and tokenizer, accuracy and resource trade-offs, what survives each mode, how competitors compare, what remains unverified, whether further investment is justified and the next highest-value experiment. Include reproduction commands and links to actual results.

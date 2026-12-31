@@ -7,9 +7,10 @@ These rules apply across the project. Read this file, README.md and any more spe
 - README.md describes current capabilities and the verified entry point.
 - docs/build-prompt.md is the implementation brief. Use its stages when asked to build the product. Reading the brief during a smaller task does not expand that task.
 - docs/research.md records source findings, assumptions and limitations.
+- docs/corpora.md lists citable data sources, usage terms and the verified append experiment. experiments/corpus/check.py holds the source pins.
 - experiments/http_ids/probe.py and results.json form a synthetic reference experiment. They are separate from production code.
 
-The repository is in the research stage. Go is the intended implementation language. There is no product binary, Go module, build, lint, fuzz or release command yet. The next implementation step is to pin the baseline and ground truth, then verify the first Go byte round trip and readable view. Add tested commands here when they exist.
+The repository is in the research stage. Go is the intended implementation language. There is no product binary, Go module, build, lint, fuzz or release command yet. Next, capture the five-line diagnostic case and its incremental batches as test vectors, then verify the first Go round trip, readable view and resume path. Add tested commands here when they exist.
 
 ## Reproduce the current check
 
@@ -23,7 +24,14 @@ python -c "import json, subprocess, sys; p = 'experiments/http_ids/'; actual = s
 
 Investigate count changes before refreshing results. Regenerate measurements from the probe, keep output as UTF-8 JSON and verify the table in docs/research.md. Never edit counts to make a check pass.
 
+## Check public log inputs
+
+Use `python experiments/corpus/check.py --local DATA_DIR` with the two pinned files described in docs/corpora.md. The alternative `python experiments/corpus/check.py --fetch` downloads about 28 MB into memory on explicit request. Expect 798 source streams, including three unterminated tails. Never enable downloads as a side effect of routine tests. Preserve source credit, license, transformations and split information. Share safe aggregates by default.
+
 ## Non-negotiable behavior
+
+- Design for an AI agent repeatedly reading a growing log. Preserve stable evidence and resume across calls. Append repeated messages as new occurrences. Test zero-change polls, partial lines, restarts, interrupted output, file rotation and stale state. A detected gap must be visible.
+- Keep normal incremental reads proportional to new data plus bounded checks. Measure latency, throughput, bytes read, memory, allocations and total session tokens before accepting a performance change. Compare against a fixed baseline at equivalent correctness and diagnostic quality.
 
 - Keep the core local, deterministic, bounded and independent of the CLI. Preserve event order, rare values and source references. A lossless archive must restore the exact bytes. A summary must disclose its omissions.
 - Count complete delivered text. Label estimates, external mappings, skipped checks and unavailable measurements. Structural checks cannot establish model accuracy.
