@@ -1,0 +1,5 @@
+gateway req=A attempt=1 region=eu status=504
+gateway req=B attempt=1 region=us status=200
+gateway req=A attempt=2 region=eu status=504
+gateway req=B attempt=2 region=us status=200
+gateway req=A attempt=3 region=us status=200

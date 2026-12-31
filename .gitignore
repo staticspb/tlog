@@ -1,0 +1,12 @@
+/bin/
+/dist/
+/tlog
+/tlog.exe
+*.test
+*.out
+*.tlog
+__pycache__/
+.env
+/.cache/
+/.tlog/
+/datasets/

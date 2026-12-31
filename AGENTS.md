@@ -10,7 +10,7 @@ These rules apply across the project. Read this file, README.md and any more spe
 - docs/corpora.md lists citable data sources, usage terms and the verified append experiment. experiments/corpus/check.py holds the source pins.
 - experiments/http_ids/probe.py and results.json form a synthetic reference experiment. They are separate from production code.
 
-The repository is in the research stage. Go is the intended implementation language. There is no product binary, Go module, build, lint, fuzz or release command yet. Next, capture the five-line diagnostic case and its incremental batches as test vectors, then verify the first Go round trip, readable view and resume path. Add tested commands here when they exist.
+The root Go library implements views and archives. cmd/tlog contains the CLI and token stats. Read docs/spec.md for byte and display contracts. Go 1.26+ is required. Run `go build ./cmd/tlog`, `go test ./...` and `go vet ./...` from the root. Use `go test -fuzz=FuzzArchive -fuzztime=10s .` for a local fuzz run. Keep examples LF-stable. Next, implement incremental cursor recovery and test the five-line fixture across polls.
 
 ## Reproduce the current check
 

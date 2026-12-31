@@ -1,0 +1,10 @@
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+INFO worker heartbeat queue=orders
+ERROR req=A status=504
+INFO req=A status=200

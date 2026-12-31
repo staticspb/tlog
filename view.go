@@ -1,0 +1,331 @@
+// Package tlog renders ordered log evidence and packs lossless byte archives.
+package tlog
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"strconv"
+	"unicode"
+	"unicode/utf8"
+)
+
+const MaxLine = 1 << 20
+const maxRows = 1024
+
+type Counter func(string) (int, error)
+
+// Options selects a block strategy. A nil Count uses a fast byte comparison.
+type Options struct {
+	Strategy  string
+	Count     Counter
+	FirstLine int64
+}
+
+type Stats struct {
+	Lines   int64 `json:"lines"`
+	In      int64 `json:"input_bytes"`
+	Out     int64 `json:"output_bytes"`
+	Raw     int64 `json:"literal_lines"`
+	Escaped int64 `json:"escaped_lines"`
+	Runs    int64 `json:"runs"`
+	Tables  int64 `json:"tables"`
+}
+
+func (s *Stats) Add(t Stats) {
+	s.Lines += t.Lines
+	s.In += t.In
+	s.Out += t.Out
+	s.Raw += t.Raw
+	s.Escaped += t.Escaped
+	s.Runs += t.Runs
+	s.Tables += t.Tables
+}
+
+var ErrStrategy = errors.New("strategy must be auto, raw, runs or rows")
+
+// View groups only adjacent physical lines. It buffers up to 1024 lines or
+// 64 KiB plus one lookahead line. No global state or external map is required.
+func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, error) {
+	var s Stats
+	switch o.Strategy {
+	case "", "auto", "raw", "runs", "rows":
+	default:
+		return s, ErrStrategy
+	}
+	if o.FirstLine < 1 {
+		o.FirstLine = 1
+	}
+	br := bufio.NewReaderSize(r, blockSize)
+	var data []byte
+	ends := make([]int, 0, maxRows)
+	flush := func() error {
+		if len(ends) == 0 {
+			return nil
+		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		t, err := render(w, data, ends, o)
+		if err != nil {
+			return err
+		}
+		s.Add(t)
+		o.FirstLine += t.Lines
+		ends = ends[:0]
+		data = data[:0]
+		return nil
+	}
+	var extra []byte
+	for {
+		if err := ctx.Err(); err != nil {
+			return s, err
+		}
+		p, err := br.ReadSlice('\n')
+		if len(p)+len(extra) > MaxLine {
+			return s, fmt.Errorf("line %d exceeds %d bytes: %w", o.FirstLine+int64(len(ends)), MaxLine, ErrLimit)
+		}
+		if err == bufio.ErrBufferFull {
+			extra = append(extra, p...)
+			continue
+		}
+		if err != nil && err != io.EOF {
+			return s, err
+		}
+		if len(extra) > 0 {
+			p = append(extra, p...)
+			extra = extra[:0]
+		}
+		if len(p) > 0 {
+			if len(data)+len(p) > blockSize {
+				if e := flush(); e != nil {
+					return s, e
+				}
+			}
+			data = append(data, p...)
+			ends = append(ends, len(data))
+			if len(ends) == maxRows || len(data) >= blockSize {
+				if e := flush(); e != nil {
+					return s, e
+				}
+			}
+		}
+		if err == io.EOF {
+			e := flush()
+			return s, e
+		}
+	}
+}
+
+func body(p []byte) []byte {
+	if len(p) > 0 && p[len(p)-1] == '\n' {
+		p = p[:len(p)-1]
+		if len(p) > 0 && p[len(p)-1] == '\r' {
+			p = p[:len(p)-1]
+		}
+	}
+	return p
+}
+
+func safe(p []byte) bool {
+	if bytes.HasPrefix(p, []byte("@t ")) {
+		return false
+	}
+	for len(p) > 0 {
+		if p[0] < 128 {
+			if p[0] < 32 && p[0] != '\t' || p[0] == 127 {
+				return false
+			}
+			p = p[1:]
+			continue
+		}
+		c, n := utf8.DecodeRune(p)
+		if c == utf8.RuneError && n == 1 || unicode.IsControl(c) || unicode.Is(unicode.Cf, c) || c == '\u2028' || c == '\u2029' {
+			return false
+		}
+		p = p[n:]
+	}
+	return true
+}
+
+type record struct {
+	raw, literal, keys, values []byte
+	escaped                    bool
+}
+
+func render(w io.Writer, data []byte, ends []int, o Options) (Stats, error) {
+	rows := make([]record, len(ends))
+	start := 0
+	var base, compressed bytes.Buffer
+	st := Stats{Lines: int64(len(rows)), In: int64(len(data))}
+	for i, end := range ends {
+		p := data[start:end]
+		start = end
+		r := &rows[i]
+		r.raw = p
+		r.literal = p
+		if !safe(body(p)) {
+			r.escaped = true
+			st.Escaped++
+			r.literal = []byte(fmt.Sprintf("@t escaped L%d %s\n", o.FirstLine+int64(i), strconv.QuoteToASCII(string(p))))
+		} else if o.Strategy != "raw" && o.Strategy != "runs" {
+			r.keys, r.values = splitObject(body(p))
+		}
+		base.Write(r.literal)
+	}
+	for i := 0; i < len(rows); {
+		first := o.FirstLine + int64(i)
+		r := rows[i]
+		j := i + 1
+		if !r.escaped && o.Strategy != "raw" && o.Strategy != "rows" {
+			for j < len(rows) && bytes.Equal(r.raw, rows[j].raw) {
+				j++
+			}
+			if j-i >= 2 {
+				var b bytes.Buffer
+				fmt.Fprintf(&b, "@t repeat L%d-%d x%d ", first, first+int64(j-i)-1, j-i)
+				b.Write(body(r.raw))
+				b.WriteByte('\n')
+				if b.Len() < len(r.raw)*(j-i) {
+					compressed.Write(b.Bytes())
+					st.Runs++
+					i = j
+					continue
+				}
+			}
+		}
+		if r.keys != nil {
+			j = i + 1
+			size := len(r.raw)
+			for j < len(rows) && bytes.Equal(r.keys, rows[j].keys) {
+				if o.Strategy != "rows" && j+1 < len(rows) && bytes.Equal(rows[j].raw, rows[j+1].raw) {
+					break
+				}
+				size += len(rows[j].raw)
+				j++
+			}
+			if j-i >= 2 {
+				var b bytes.Buffer
+				fmt.Fprintf(&b, "@t rows L%d-%d keys %s\n", first, first+int64(j-i)-1, r.keys)
+				for _, v := range rows[i:j] {
+					b.Write(v.values)
+					b.WriteByte('\n')
+				}
+				if b.Len() < size {
+					compressed.Write(b.Bytes())
+					st.Tables++
+					i = j
+					continue
+				}
+			}
+		}
+		compressed.Write(r.literal)
+		st.Raw++
+		i++
+	}
+	result := compressed.Bytes()
+	if o.Count != nil && (st.Tables+st.Runs) > 0 {
+		a, err := o.Count(base.String())
+		if err != nil {
+			return Stats{}, err
+		}
+		b, err := o.Count(compressed.String())
+		if err != nil {
+			return Stats{}, err
+		}
+		if b >= a {
+			result = base.Bytes()
+			st.Raw = st.Lines
+			st.Runs = 0
+			st.Tables = 0
+		}
+	}
+	st.Out = int64(len(result))
+	return st, write(w, result)
+}
+
+// splitObject copies raw JSON lexemes in order, including duplicate keys.
+// json.Valid checks grammar before the scan. No map or float conversion occurs.
+func splitObject(p []byte) ([]byte, []byte) {
+	p = bytes.Trim(p, " \t")
+	if len(p) < 3 || p[0] != '{' || !json.Valid(p) {
+		return nil, nil
+	}
+	keys, values := []byte{'['}, []byte{'['}
+	depth, start := 0, 1
+	quoted := false
+	for i := 1; i < len(p); i++ {
+		c := p[i]
+		if quoted {
+			if c == '\\' {
+				i++
+			} else if c == '"' {
+				quoted = false
+			}
+			continue
+		}
+		switch c {
+		case '"':
+			quoted = true
+		case '{', '[':
+			depth++
+		case '}', ']', ',':
+			if depth > 0 {
+				if c != ',' {
+					depth--
+				}
+				continue
+			}
+			v := bytes.Trim(p[start:i], " \t\r\n")
+			if len(v) == 0 {
+				return nil, nil
+			}
+			if len(values) > 1 {
+				values = append(values, ',')
+			}
+			values = append(values, v...)
+			start = i + 1
+		case ':':
+			if depth == 0 {
+				if len(keys) > 1 {
+					keys = append(keys, ',')
+				}
+				keys = append(keys, bytes.Trim(p[start:i], " \t\r\n")...)
+				start = i + 1
+			}
+		}
+	}
+	return append(keys, ']'), append(values, ']')
+}
+
+// Show retrieves a one-based physical line range, retaining its original bytes.
+func Show(w io.Writer, r io.Reader, first, last int64) error {
+	if first < 1 || last < first {
+		return errors.New("expected a positive, inclusive line range")
+	}
+	br := bufio.NewReader(r)
+	for line := int64(1); ; {
+		p, e := br.ReadSlice('\n')
+		if e == io.EOF && len(p) == 0 {
+			return io.ErrUnexpectedEOF
+		}
+		if e != nil && e != bufio.ErrBufferFull && e != io.EOF {
+			return e
+		}
+		if line >= first {
+			if err := write(w, p); err != nil {
+				return err
+			}
+		}
+		if e != bufio.ErrBufferFull {
+			if line == last {
+				return nil
+			}
+			line++
+		}
+	}
+}

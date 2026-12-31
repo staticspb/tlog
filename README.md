@@ -1,17 +1,34 @@
 # TLOG
 
-A local tool in development for AI agents that need to check new log events quickly, trace failures and verify the original evidence.
+Shrink repeated log lines for an AI agent while keeping the original evidence easy to find. Local Go library and CLI, currently a development preview.
 
-**Research stage.** The repository contains a design brief, a tokenizer experiment and a public log replay check. The Go library and command-line tool are planned. TLOG is a working name.
+Eight identical heartbeats followed by a timeout and a successful retry become three lines. Try [the input](examples/repeated.log).
 
-## What the first release should do
+```text
+@t repeat L1-8 x8 INFO worker heartbeat queue=orders
+ERROR req=A status=504
+INFO req=A status=200
+```
 
-A test run contains thousands of successful requests and ten timeouts. An agent needs to find the first timeout, check whether that request recovered and point to the original lines. The tool should preserve those details while removing repeated structure.
+## Build and try
 
-- **Read existing logs** from files or a pipe, with a readable view and source references.
-- **Resume a growing file** after each debugging step. Return only new occurrences, retain partial records and report gaps or rotation. Measure idle work and latency for small updates against large histories.
-- **Restore original bytes** from a separate self-contained archive.
-- **Write events directly** through Go's structured logging interface, without an intermediate text log.
+Install Go 1.26 or newer. The first build downloads modules. Runtime works offline with no account or configuration.
+
+```sh
+go build -o tlog.exe ./cmd/tlog
+./tlog.exe examples/repeated.log
+./tlog.exe stats examples/events.jsonl --json
+./tlog.exe show examples/retry.log --lines 3-5
+./tlog.exe pack examples/retry.log -o sample.tlog
+./tlog.exe verify sample.tlog
+./tlog.exe unpack sample.tlog -o restored.log
+```
+
+Use `.\tlog.exe` in CMD. Bash and PowerShell accept `./tlog.exe`. On Unix choose any executable name. Omit the input for a pipe. Use `go test ./... 2>&1 | ./tlog.exe` for text. Preserve the upstream status separately, for example with Bash `set -o pipefail`. Shells may transform bytes before delivery. Use file paths to verify exact restoration.
+
+The view preserves occurrence order. It groups adjacent repeats and homogeneous JSON objects. Unknown formats stay literal with escaping for unsafe text. `--strategy raw|runs|rows|auto` controls grouping. Default selection compares byte lengths. Add `--tokenizer o200k_base` or `--tokenizer cl100k_base` to reject block candidates that do not save tokens. Stats uses the token selector, defaulting to o200k_base, and counts the whole input and view up to 1 MiB each. See [the format](docs/spec.md) for limits. The view is not an archive. No redaction or lossy summaries are applied.
+
+Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
 
 ## Try the research experiment
 
@@ -40,4 +57,4 @@ The reference replay reconstructed all 798 byte streams, including three that en
 - [Research notes](docs/research.md) explain the evidence, trade-offs and limitations.
 - [Contributor and agent instructions](AGENTS.md) describe the current checks and documentation rules.
 
-The intended license is MIT. See the [implementation brief](docs/build-prompt.md) for release requirements.
+[MIT license](LICENSE). External datasets retain their own terms.
