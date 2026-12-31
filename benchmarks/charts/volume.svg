@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 450" width="1040" height="450" role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">458.5 million fewer tokens</title><desc id="description">From 3,378,717,587 to 2,920,249,240 tokens. 34 requests grew.</desc>
+<rect x="0" y="0" width="1040.00" height="450" rx="16" fill="#f3f6fa"/>
+<text x="32" y="36" fill="#50667c" font-size="16" font-weight="600" text-anchor="start">TLOG  /  LARGE LOGS  ·  o200k_base</text>
+<text x="32" y="87" fill="#122941" font-size="39" font-weight="700" text-anchor="start">458.5 million fewer tokens</text>
+<text x="1008" y="82" fill="#007c70" font-size="28" font-weight="700" text-anchor="end">13.57% saved</text>
+<text x="32" y="122" fill="#50667c" font-size="18" font-weight="400" text-anchor="start">10.47 GB    ·    26,565,095 lines    ·    5,853 independent requests    ·    Default byte selection</text>
+<rect x="30" y="147" width="980.00" height="241" rx="10" fill="#ffffff"/>
+<text x="50" y="181" fill="#50667c" font-size="17" font-weight="600" text-anchor="start">Collection</text>
+<text x="401" y="181" fill="#50667c" font-size="17" font-weight="600" text-anchor="start">Share of original tokens</text>
+<text x="794" y="181" fill="#50667c" font-size="17" font-weight="600" text-anchor="end">View tokens</text>
+<text x="984" y="181" fill="#50667c" font-size="17" font-weight="600" text-anchor="end">Saved</text>
+<text x="50" y="222" fill="#122941" font-size="20" font-weight="600" text-anchor="start">Elasticsearch</text>
+<rect x="227" y="206" width="370.00" height="19" rx="3" fill="#ccebe1"/>
+<rect x="227" y="206" width="324.83" height="19" rx="3" fill="#526f99"/>
+<text x="794" y="222" fill="#122941" font-size="19" font-weight="500" text-anchor="end">2,322,690,579</text>
+<text x="984" y="222" fill="#007c70" font-size="22" font-weight="700" text-anchor="end">12.21%</text>
+<text x="50" y="283" fill="#122941" font-size="20" font-weight="600" text-anchor="start">Android</text>
+<rect x="227" y="267" width="370.00" height="19" rx="3" fill="#ccebe1"/>
+<rect x="227" y="267" width="316.39" height="19" rx="3" fill="#526f99"/>
+<text x="794" y="283" fill="#122941" font-size="19" font-weight="500" text-anchor="end">406,140,921</text>
+<text x="984" y="283" fill="#007c70" font-size="22" font-weight="700" text-anchor="end">14.49%</text>
+<text x="50" y="344" fill="#122941" font-size="20" font-weight="600" text-anchor="start">Sock Shop</text>
+<rect x="227" y="328" width="370.00" height="19" rx="3" fill="#ccebe1"/>
+<rect x="227" y="328" width="274.39" height="19" rx="3" fill="#526f99"/>
+<text x="794" y="344" fill="#122941" font-size="19" font-weight="500" text-anchor="end">191,417,740</text>
+<text x="984" y="344" fill="#007c70" font-size="22" font-weight="700" text-anchor="end">25.84%</text>
+<rect x="32" y="414" width="15.00" height="15" rx="3" fill="#526f99"/>
+<text x="57" y="428" fill="#50667c" font-size="17" font-weight="400" text-anchor="start">Retained</text>
+<rect x="165" y="414" width="15.00" height="15" rx="3" fill="#ccebe1"/>
+<text x="190" y="428" fill="#50667c" font-size="17" font-weight="400" text-anchor="start">Saved</text>
+<text x="1008" y="428" fill="#50667c" font-size="17" font-weight="400" text-anchor="end">34 requests grew. Each bar starts at zero and spans its own input.</text>
+</svg>

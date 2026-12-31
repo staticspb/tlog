@@ -42,6 +42,12 @@ Run `python scripts/check.py` to reconstruct each event, compare it to independe
 
 Run `go test ./cmd/tlog -run 'TestTokenCounts|TestWhitespaceParity'` after changing tokenizer dependencies. The CLI adapter in cmd/tlog/count.go registers interpreter matchers for two exact patterns in tokenizer v0.10.0 to preserve greedy whitespace runs. Keep this process-wide registration confined to the CLI. Remove the adapter once upstream matches the regression cases and both reference counters on the full corpus.
 
+## Large logs and charts
+
+Read benchmarks/guides/scale.md before full runs. Use benchmarks/tools/scale.py for bounded CLI requests, benchmarks/stream for one continuous Go call and benchmarks/tools/field.py for four-poll comparisons. The latter requires dev.2 as its reference. Compare automatic and literal deltas at identical source boundaries. Keep large-log coverage separate from overlapping short windows and synthetic examples.
+
+After reviewing measurements, run `python benchmarks/report.py` to update the guides, README, SVGs and standalone benchmarks/index.html together. Edit the template in benchmarks/tools/dashboard.html and the renderer in benchmarks/tools/charts.py. Do not hand-edit generated outputs. Run `python benchmarks/report.py --check` and `python scripts/check.py`. Verify both tokenizers, all navigation tabs, small screens and the offline ZIP. Keep the dashboard self-contained and free of log excerpts.
+
 ## Reproduce the current check
 
 Use an isolated Python 3.10+ environment from the repository root. Initial dependency setup and tokenizer vocabulary acquisition may need network access. Run the probe offline once the two vocabularies are cached. Leave Python assertions enabled.

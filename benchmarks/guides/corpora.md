@@ -32,6 +32,8 @@ The [reference replay](../experiments/corpus/check.py) advances by 4,093 bytes p
 
 ## Mixed-format replay and additional sources
 
+The [large-log benchmark](scale.md) reads every byte of the selected log members across the first three measured families below. It overlaps the short replay. Both use the same original archives. No third-party payloads are included in the repository.
+
 The [mixed-format replay](field.md) checks the complete Elasticsearch, RCAEval RE3-SS and ABRLog archive digests and reads 78 bounded windows. See the [SHA-256 pins](../tools/field.py) and [results](../data/field.json). These three records list [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Derived results contain counts and fingerprints only. The other entries below are metadata candidates. Pin each file and checksum before use. Treat overlapping projects as one family across development and holdout splits.
 
 | Source and credit | Candidate data | Diagnostic use | Listed data terms |

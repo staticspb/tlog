@@ -31,7 +31,7 @@ def run(exe, data, *args):
     return subprocess.check_output([exe, *args], input=data, timeout=60)
 
 
-def replay(exe, data, line):
+def replay(exe, data, line, strategy="auto"):
     if not data.endswith(b"\n"):
         raise ValueError("expected complete LF records")
     packed = run(exe, data, "pack")
@@ -51,7 +51,7 @@ def replay(exe, data, line):
                 f.write(data[sent:end])
             sent = end
             stop = data.rfind(b"\n", 0, end) + 1
-            p = subprocess.run([exe, path, *session, "--new", "--json"],
+            p = subprocess.run([exe, path, *session, "--new", "--json", "--strategy", strategy],
                                env=env, capture_output=True, check=True, timeout=60)
             m = json.loads(p.stderr)
             generation = generation or m["generation"]

@@ -15,8 +15,8 @@ def groups():
     report = json.loads((HERE.parent / "data/field.json").read_text(encoding="utf8"))
     rows = report["rows"]
     expected = {**PUBLIC, **dict.fromkeys(CASES, 1)}
-    if (report["schema"] != 1 or report["files"] != FILES
-            or report["previous"] != "0.1.0-dev.2" or report["current"] != "0.1.0-dev.3"
+    if (report["schema"] != 2 or report["files"] != FILES
+            or report["previous"] != "0.1.0-dev.2" or report["current"] != "0.1.0-dev.4"
             or Counter(r["family"] for r in rows) != expected
             or len({r["sha256"] for r in rows}) != len(rows)):
         raise ValueError("unexpected paired inputs")
@@ -44,7 +44,7 @@ def summary():
     return (f"Across {len(rows)} [additional public samples](benchmarks/guides/field.md) from Elasticsearch, "
             f"Sock Shop and Android, the default saved {pct('default'):.2f}% of o200k_base tokens. "
             f"With `--tokenizer o200k_base` the savings rose from {pct('previous'):.2f}% "
-            f"in dev.2 to {pct('selected'):.2f}% in dev.3. These samples are separate from the table above.")
+            f"in dev.2 to {pct('selected'):.2f}% in dev.4. These samples are separate from the table above.")
 
 
 def tables():
@@ -56,21 +56,23 @@ def tables():
         out.append(f"| {name} | {len(rows)} | {values} |")
     for enc in ENC:
         out += ["", f"### {enc}", "",
-                "| Family | Source | dev.2 exact | dev.3 default | dev.3 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |",
+                "| Family | Source | dev.2 exact | dev.4 default | dev.4 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for name, rows in sets:
             c = totals(rows, enc)
             saved = 100 * (1 - c["selected"] / c["source"])
             out.append(f"| {name} | {c['source']:,} | {c['previous']:,} | {c['default']:,} | "
                        f"{c['selected']:,} | {saved:.2f}% | {c['grew']} | {c['regressed']} | {c['dictionaries']} |")
-        out += ["", "| Family | Resend complete raw history | dev.2 deltas | dev.3 deltas | Savings vs dev.2 deltas |",
-                "|---|---:|---:|---:|---:|"]
+        out += ["", "| Family | Resend history | Literal deltas | dev.2 deltas | dev.4 deltas | Saved vs literal | Saved vs dev.2 |",
+                "|---|---:|---:|---:|---:|---:|---:|"]
         for name, rows in sets:
             c = totals(rows, enc)
             saved = 100 * (1 - c["delta"] / c["prior_delta"])
-            out.append(f"| {name} | {c['resend']:,} | {c['prior_delta']:,} | {c['delta']:,} | {saved:.2f}% |")
+            literal = 100 * (1 - c["delta"] / c["literal_delta"])
+            out.append(f"| {name} | {c['resend']:,} | {c['literal_delta']:,} | {c['prior_delta']:,} | "
+                       f"{c['delta']:,} | {literal:.2f}% | {saved:.2f}% |")
     out += ["", "### Individual lab examples", "",
-            "| Fixture | o200k input | dev.2 exact | dev.3 exact | cl100k input | dev.2 exact | dev.3 exact |",
+            "| Fixture | o200k input | dev.2 exact | dev.4 exact | cl100k input | dev.2 exact | dev.4 exact |",
             "|---|---:|---:|---:|---:|---:|---:|"]
     for r in dict(sets)["Synthetic lab"]:
         values = " | ".join(f"{r['tokens'][enc][key]:,}" for enc in ENC

@@ -4,7 +4,7 @@ import json
 import statistics
 from pathlib import Path
 
-from tools import field_report, pipeline_report
+from tools import charts, field_report, pipeline_report
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -117,8 +117,30 @@ if __name__ == "__main__":
         raise SystemExit("Unexpected CI sample order")
     if [r.get("split")=="holdout" for r in cases] != [False]*38+[True]*12:
         raise SystemExit("Unexpected holdout split")
-    update(ROOT / "README.md", brief() + "\n\n" + field_report.summary() + "\n\n"
-           + pipeline_report.brief(), args.check)
+    rows, stream_run = charts.scale()
+    pipeline_report.check()
+    charts.render(rows, stream_run, cases, stream, args.check)
+    a, b, n = charts.token_totals(rows)
+    public = dict(field_report.groups())["Public windows"]
+    delta = field_report.totals(public, "o200k_base")
+    savings = charts.savings(delta["literal_delta"], delta["delta"])
+    overview = ("## Large logs\n\n"
+                "![Full log collections by token count](benchmarks/charts/volume.svg)\n\n"
+                f"Across {sum(r['files'] for r in rows):,} files, TLOG used **{b:,} of {a:,} tokens** "
+                f"with o200k_base. The benchmark includes {n} requests that grew. "
+                "These are independent requests of up to 2 MiB, using the default byte selector. "
+                "See [coverage and limitations](benchmarks/guides/scale.md).\n\n"
+                f"On a separate replay of {len(public)} short windows from the same collections, "
+                f"compression saved **{savings}** against literal updates using the same cursor. "
+                "See the [four-poll comparison](benchmarks/guides/field.md).\n\n"
+                "[Open the offline explorer](benchmarks/index.html) from an extracted copy, or "
+                "browse the [benchmark guide](benchmarks/README.md). Token savings do not measure model accuracy.")
+    update(ROOT / "README.md", overview, args.check)
+    update(BASE / "guides/scale.md", charts.scale_tables(rows, stream_run), args.check)
+    summary = ("### Go logging\n\n![Go logging paths](charts/go.svg)\n\n" + pipeline_report.brief()
+               + "\n\n### CLI regression\n\n" + brief() + "\n\n" + field_report.summary())
+    update(BASE / "README.md", summary.replace("(benchmarks/guides/", "(guides/").replace(
+        "(docs/logging.md)", "(../docs/logging.md)"), args.check)
     update(ROOT / "docs/logging.md", pipeline_report.tables(), args.check)
     update(ROOT / "benchmarks/guides/field.md", field_report.tables(), args.check)
     update(ROOT / "benchmarks/guides/cli.md", tables(), args.check)

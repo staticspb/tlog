@@ -71,6 +71,8 @@ For an existing log use `stats, err := tlog.View(ctx, dst, src, tlog.Options{})`
 
 ## Measurements
 
+![Direct and staged delivery of the same events](../benchmarks/charts/go.svg)
+
 <!-- measurements -->
 Measured on windows/amd64 with go1.27.0 and tiktoken 0.14.0. The previous direct handler is e170403. Direct and staged outputs were byte-identical in all five cases.
 

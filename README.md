@@ -6,6 +6,7 @@ Shrink repeated log lines for an AI agent while keeping the original evidence ea
 
 | What you have | Where to start |
 |---|---|
+| Multi-gigabyte files | [Check the large-log measurements](benchmarks/guides/scale.md) or start with `./tlog.exe service.log -o service.view` on a private file. |
 | Existing logs | Run `./tlog.exe stats FILE --json` on a sample up to 1 MiB. Check a rare event with `show`. |
 | A Go application | Compare [direct logging and staged conversion](docs/logging.md) before choosing a handler. |
 | A growing file | [Read only new events](#read-only-new-events) and keep the session generation. |
@@ -20,18 +21,15 @@ INFO req=A status=200
 ```
 
 <!-- measurements -->
-| Input | Original | View | Savings |
-|---|---:|---:|---:|
-| HTTP, 1,000 synthetic | 63,524 | 40,639 | 36.03% |
-| AWS, 1,000 documents | 135,387 | 80,563 | 40.49% |
-| CI, 12 prior holdout projects | 353,263 | 309,735 | 12.32% |
-| All 50 inputs | 1,540,176 | 1,228,045 | 20.27% |
+## Large logs
 
-Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 6.07%. The suite includes overlapping representations. See [results and limitations](benchmarks/guides/cli.md). No model accuracy measurements yet.
+![Full log collections by token count](benchmarks/charts/volume.svg)
 
-Across 78 [additional public samples](benchmarks/guides/field.md) from Elasticsearch, Sock Shop and Android, the default saved 25.51% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 27.76% in dev.3. These samples are separate from the table above.
+Across 1,043 files, TLOG used **2,920,249,240 of 3,378,717,587 tokens** with o200k_base. The benchmark includes 34 requests that grew. These are independent requests of up to 2 MiB, using the default byte selector. See [coverage and limitations](benchmarks/guides/scale.md).
 
-For 1,000 synthetic Go requests, the direct handler used **21,068 instead of 39,999 tokens** (47.33% saved with o200k_base). Direct and staged compression produced identical bytes. Median times were 263 ns/event for plain JSON, 373 for direct TLOG and 1,189 for JSON followed by TLOG. Flushing every event saved zero tokens. See the [Go comparison and reproduction guide](docs/logging.md) for conditions, verification and trade-offs.
+On a separate replay of 78 short windows from the same collections, compression saved **23.70%** against literal updates using the same cursor. See the [four-poll comparison](benchmarks/guides/field.md).
+
+[Open the offline explorer](benchmarks/index.html) from an extracted copy, or browse the [benchmark guide](benchmarks/README.md). Token savings do not measure model accuracy.
 <!-- /measurements -->
 
 ## Build and try

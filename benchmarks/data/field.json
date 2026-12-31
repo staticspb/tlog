@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "reference": "0.14.0",
   "files": {
     "elasticsearch.tar.gz": "0c11428f9046d7839d80eb1fab0a4a6eb8a97f2184ef708900dab5534aae53d6",
@@ -22,6 +22,7 @@
           "dictionaries": 0,
           "resend": 246,
           "prior_delta": 115,
+          "literal_delta": 147,
           "delta": 115
         },
         "cl100k_base": {
@@ -32,6 +33,7 @@
           "dictionaries": 0,
           "resend": 246,
           "prior_delta": 115,
+          "literal_delta": 147,
           "delta": 115
         }
       }
@@ -51,6 +53,7 @@
           "dictionaries": 1,
           "resend": 2244,
           "prior_delta": 934,
+          "literal_delta": 934,
           "delta": 888
         },
         "cl100k_base": {
@@ -61,6 +64,7 @@
           "dictionaries": 1,
           "resend": 2244,
           "prior_delta": 934,
+          "literal_delta": 934,
           "delta": 888
         }
       }
@@ -80,6 +84,7 @@
           "dictionaries": 0,
           "resend": 155,
           "prior_delta": 119,
+          "literal_delta": 119,
           "delta": 119
         },
         "cl100k_base": {
@@ -90,6 +95,7 @@
           "dictionaries": 0,
           "resend": 155,
           "prior_delta": 119,
+          "literal_delta": 119,
           "delta": 119
         }
       }
@@ -109,6 +115,7 @@
           "dictionaries": 0,
           "resend": 1434,
           "prior_delta": 446,
+          "literal_delta": 617,
           "delta": 446
         },
         "cl100k_base": {
@@ -119,6 +126,7 @@
           "dictionaries": 0,
           "resend": 1434,
           "prior_delta": 446,
+          "literal_delta": 617,
           "delta": 446
         }
       }
@@ -138,6 +146,7 @@
           "dictionaries": 0,
           "resend": 69,
           "prior_delta": 90,
+          "literal_delta": 90,
           "delta": 90
         },
         "cl100k_base": {
@@ -148,6 +157,7 @@
           "dictionaries": 0,
           "resend": 67,
           "prior_delta": 89,
+          "literal_delta": 89,
           "delta": 89
         }
       }
@@ -167,6 +177,7 @@
           "dictionaries": 1,
           "resend": 1489,
           "prior_delta": 639,
+          "literal_delta": 639,
           "delta": 616
         },
         "cl100k_base": {
@@ -177,6 +188,7 @@
           "dictionaries": 1,
           "resend": 1489,
           "prior_delta": 639,
+          "literal_delta": 639,
           "delta": 616
         }
       }
@@ -196,6 +208,7 @@
           "dictionaries": 0,
           "resend": 134,
           "prior_delta": 112,
+          "literal_delta": 112,
           "delta": 112
         },
         "cl100k_base": {
@@ -206,6 +219,7 @@
           "dictionaries": 0,
           "resend": 134,
           "prior_delta": 112,
+          "literal_delta": 112,
           "delta": 112
         }
       }
@@ -225,6 +239,7 @@
           "dictionaries": 0,
           "resend": 1526,
           "prior_delta": 481,
+          "literal_delta": 652,
           "delta": 481
         },
         "cl100k_base": {
@@ -235,6 +250,7 @@
           "dictionaries": 0,
           "resend": 1475,
           "prior_delta": 461,
+          "literal_delta": 632,
           "delta": 461
         }
       }
@@ -254,6 +270,7 @@
           "dictionaries": 0,
           "resend": 206,
           "prior_delta": 128,
+          "literal_delta": 128,
           "delta": 128
         },
         "cl100k_base": {
@@ -264,6 +281,7 @@
           "dictionaries": 0,
           "resend": 206,
           "prior_delta": 128,
+          "literal_delta": 128,
           "delta": 128
         }
       }
@@ -283,6 +301,7 @@
           "dictionaries": 0,
           "resend": 1173,
           "prior_delta": 309,
+          "literal_delta": 514,
           "delta": 309
         },
         "cl100k_base": {
@@ -293,6 +312,7 @@
           "dictionaries": 0,
           "resend": 1173,
           "prior_delta": 309,
+          "literal_delta": 514,
           "delta": 309
         }
       }
@@ -312,6 +332,7 @@
           "dictionaries": 1,
           "resend": 2069,
           "prior_delta": 867,
+          "literal_delta": 867,
           "delta": 828
         },
         "cl100k_base": {
@@ -322,6 +343,7 @@
           "dictionaries": 1,
           "resend": 2069,
           "prior_delta": 867,
+          "literal_delta": 867,
           "delta": 828
         }
       }
@@ -341,6 +363,7 @@
           "dictionaries": 1,
           "resend": 1430,
           "prior_delta": 615,
+          "literal_delta": 615,
           "delta": 526
         },
         "cl100k_base": {
@@ -351,6 +374,7 @@
           "dictionaries": 1,
           "resend": 1456,
           "prior_delta": 625,
+          "literal_delta": 625,
           "delta": 528
         }
       }
@@ -370,6 +394,7 @@
           "dictionaries": 0,
           "resend": 1277,
           "prior_delta": 337,
+          "literal_delta": 555,
           "delta": 337
         },
         "cl100k_base": {
@@ -380,6 +405,7 @@
           "dictionaries": 0,
           "resend": 1277,
           "prior_delta": 337,
+          "literal_delta": 555,
           "delta": 337
         }
       }
@@ -399,6 +425,7 @@
           "dictionaries": 1,
           "resend": 1367,
           "prior_delta": 589,
+          "literal_delta": 589,
           "delta": 517
         },
         "cl100k_base": {
@@ -409,6 +436,7 @@
           "dictionaries": 1,
           "resend": 1367,
           "prior_delta": 589,
+          "literal_delta": 589,
           "delta": 517
         }
       }
@@ -428,6 +456,7 @@
           "dictionaries": 0,
           "resend": 8,
           "prior_delta": 40,
+          "literal_delta": 40,
           "delta": 40
         },
         "cl100k_base": {
@@ -438,6 +467,7 @@
           "dictionaries": 0,
           "resend": 8,
           "prior_delta": 40,
+          "literal_delta": 40,
           "delta": 40
         }
       }
@@ -457,6 +487,7 @@
           "dictionaries": 1,
           "resend": 767,
           "prior_delta": 355,
+          "literal_delta": 355,
           "delta": 275
         },
         "cl100k_base": {
@@ -467,6 +498,7 @@
           "dictionaries": 1,
           "resend": 1328,
           "prior_delta": 575,
+          "literal_delta": 575,
           "delta": 373
         }
       }
@@ -486,6 +518,7 @@
           "dictionaries": 1,
           "resend": 26102,
           "prior_delta": 6888,
+          "literal_delta": 10036,
           "delta": 6888
         },
         "cl100k_base": {
@@ -496,6 +529,7 @@
           "dictionaries": 1,
           "resend": 26300,
           "prior_delta": 6907,
+          "literal_delta": 10116,
           "delta": 6907
         }
       }
@@ -515,6 +549,7 @@
           "dictionaries": 1,
           "resend": 25641,
           "prior_delta": 4457,
+          "literal_delta": 9774,
           "delta": 4457
         },
         "cl100k_base": {
@@ -525,6 +560,7 @@
           "dictionaries": 1,
           "resend": 25854,
           "prior_delta": 4458,
+          "literal_delta": 9857,
           "delta": 4458
         }
       }
@@ -544,6 +580,7 @@
           "dictionaries": 0,
           "resend": 26550,
           "prior_delta": 5862,
+          "literal_delta": 10099,
           "delta": 5862
         },
         "cl100k_base": {
@@ -554,6 +591,7 @@
           "dictionaries": 0,
           "resend": 26867,
           "prior_delta": 5951,
+          "literal_delta": 10229,
           "delta": 5951
         }
       }
@@ -573,6 +611,7 @@
           "dictionaries": 1,
           "resend": 26255,
           "prior_delta": 6346,
+          "literal_delta": 10012,
           "delta": 6346
         },
         "cl100k_base": {
@@ -583,6 +622,7 @@
           "dictionaries": 1,
           "resend": 26458,
           "prior_delta": 6344,
+          "literal_delta": 10090,
           "delta": 6344
         }
       }
@@ -602,6 +642,7 @@
           "dictionaries": 1,
           "resend": 25580,
           "prior_delta": 5356,
+          "literal_delta": 9844,
           "delta": 5356
         },
         "cl100k_base": {
@@ -612,6 +653,7 @@
           "dictionaries": 1,
           "resend": 25788,
           "prior_delta": 5371,
+          "literal_delta": 9921,
           "delta": 5371
         }
       }
@@ -631,6 +673,7 @@
           "dictionaries": 0,
           "resend": 26059,
           "prior_delta": 4526,
+          "literal_delta": 9966,
           "delta": 4526
         },
         "cl100k_base": {
@@ -641,6 +684,7 @@
           "dictionaries": 0,
           "resend": 26280,
           "prior_delta": 4501,
+          "literal_delta": 10049,
           "delta": 4501
         }
       }
@@ -660,6 +704,7 @@
           "dictionaries": 0,
           "resend": 23129,
           "prior_delta": 4364,
+          "literal_delta": 8896,
           "delta": 4364
         },
         "cl100k_base": {
@@ -670,6 +715,7 @@
           "dictionaries": 0,
           "resend": 23315,
           "prior_delta": 4378,
+          "literal_delta": 8963,
           "delta": 4378
         }
       }
@@ -689,6 +735,7 @@
           "dictionaries": 0,
           "resend": 267,
           "prior_delta": 284,
+          "literal_delta": 284,
           "delta": 284
         },
         "cl100k_base": {
@@ -699,6 +746,7 @@
           "dictionaries": 0,
           "resend": 269,
           "prior_delta": 286,
+          "literal_delta": 286,
           "delta": 286
         }
       }
@@ -718,6 +766,7 @@
           "dictionaries": 1,
           "resend": 25912,
           "prior_delta": 5586,
+          "literal_delta": 9988,
           "delta": 5586
         },
         "cl100k_base": {
@@ -728,6 +777,7 @@
           "dictionaries": 1,
           "resend": 26111,
           "prior_delta": 5601,
+          "literal_delta": 10068,
           "delta": 5601
         }
       }
@@ -747,6 +797,7 @@
           "dictionaries": 1,
           "resend": 26501,
           "prior_delta": 5092,
+          "literal_delta": 10058,
           "delta": 5092
         },
         "cl100k_base": {
@@ -757,6 +808,7 @@
           "dictionaries": 1,
           "resend": 26716,
           "prior_delta": 5102,
+          "literal_delta": 10132,
           "delta": 5102
         }
       }
@@ -776,6 +828,7 @@
           "dictionaries": 0,
           "resend": 24512,
           "prior_delta": 3397,
+          "literal_delta": 9412,
           "delta": 3397
         },
         "cl100k_base": {
@@ -786,6 +839,7 @@
           "dictionaries": 0,
           "resend": 24669,
           "prior_delta": 3406,
+          "literal_delta": 9474,
           "delta": 3406
         }
       }
@@ -805,6 +859,7 @@
           "dictionaries": 1,
           "resend": 25661,
           "prior_delta": 4688,
+          "literal_delta": 9784,
           "delta": 4688
         },
         "cl100k_base": {
@@ -815,6 +870,7 @@
           "dictionaries": 1,
           "resend": 25892,
           "prior_delta": 4697,
+          "literal_delta": 9872,
           "delta": 4697
         }
       }
@@ -834,6 +890,7 @@
           "dictionaries": 0,
           "resend": 24768,
           "prior_delta": 4448,
+          "literal_delta": 9549,
           "delta": 4448
         },
         "cl100k_base": {
@@ -844,6 +901,7 @@
           "dictionaries": 0,
           "resend": 24921,
           "prior_delta": 4423,
+          "literal_delta": 9607,
           "delta": 4423
         }
       }
@@ -863,6 +921,7 @@
           "dictionaries": 1,
           "resend": 25947,
           "prior_delta": 4922,
+          "literal_delta": 9946,
           "delta": 4922
         },
         "cl100k_base": {
@@ -873,6 +932,7 @@
           "dictionaries": 1,
           "resend": 26137,
           "prior_delta": 4937,
+          "literal_delta": 10019,
           "delta": 4937
         }
       }
@@ -892,6 +952,7 @@
           "dictionaries": 0,
           "resend": 25185,
           "prior_delta": 3663,
+          "literal_delta": 9549,
           "delta": 3663
         },
         "cl100k_base": {
@@ -902,6 +963,7 @@
           "dictionaries": 0,
           "resend": 25392,
           "prior_delta": 3651,
+          "literal_delta": 9625,
           "delta": 3651
         }
       }
@@ -921,6 +983,7 @@
           "dictionaries": 0,
           "resend": 40282,
           "prior_delta": 40300,
+          "literal_delta": 40300,
           "delta": 40300
         },
         "cl100k_base": {
@@ -931,6 +994,7 @@
           "dictionaries": 0,
           "resend": 40017,
           "prior_delta": 40035,
+          "literal_delta": 40035,
           "delta": 40035
         }
       }
@@ -950,6 +1014,7 @@
           "dictionaries": 0,
           "resend": 24594,
           "prior_delta": 3132,
+          "literal_delta": 9382,
           "delta": 3132
         },
         "cl100k_base": {
@@ -960,6 +1025,7 @@
           "dictionaries": 0,
           "resend": 24765,
           "prior_delta": 3143,
+          "literal_delta": 9446,
           "delta": 3143
         }
       }
@@ -979,6 +1045,7 @@
           "dictionaries": 0,
           "resend": 25530,
           "prior_delta": 4202,
+          "literal_delta": 9727,
           "delta": 4202
         },
         "cl100k_base": {
@@ -989,6 +1056,7 @@
           "dictionaries": 0,
           "resend": 25747,
           "prior_delta": 4198,
+          "literal_delta": 9808,
           "delta": 4198
         }
       }
@@ -1008,6 +1076,7 @@
           "dictionaries": 0,
           "resend": 24680,
           "prior_delta": 3441,
+          "literal_delta": 9425,
           "delta": 3441
         },
         "cl100k_base": {
@@ -1018,6 +1087,7 @@
           "dictionaries": 0,
           "resend": 24843,
           "prior_delta": 3452,
+          "literal_delta": 9488,
           "delta": 3452
         }
       }
@@ -1037,6 +1107,7 @@
           "dictionaries": 0,
           "resend": 25187,
           "prior_delta": 3890,
+          "literal_delta": 9658,
           "delta": 3890
         },
         "cl100k_base": {
@@ -1047,6 +1118,7 @@
           "dictionaries": 0,
           "resend": 25381,
           "prior_delta": 3913,
+          "literal_delta": 9732,
           "delta": 3913
         }
       }
@@ -1066,6 +1138,7 @@
           "dictionaries": 1,
           "resend": 26398,
           "prior_delta": 7764,
+          "literal_delta": 10084,
           "delta": 7764
         },
         "cl100k_base": {
@@ -1076,6 +1149,7 @@
           "dictionaries": 1,
           "resend": 26600,
           "prior_delta": 7798,
+          "literal_delta": 10161,
           "delta": 7798
         }
       }
@@ -1095,6 +1169,7 @@
           "dictionaries": 0,
           "resend": 27042,
           "prior_delta": 6867,
+          "literal_delta": 10462,
           "delta": 6867
         },
         "cl100k_base": {
@@ -1105,6 +1180,7 @@
           "dictionaries": 0,
           "resend": 27340,
           "prior_delta": 6947,
+          "literal_delta": 10581,
           "delta": 6947
         }
       }
@@ -1124,6 +1200,7 @@
           "dictionaries": 0,
           "resend": 24942,
           "prior_delta": 3769,
+          "literal_delta": 9477,
           "delta": 3769
         },
         "cl100k_base": {
@@ -1134,6 +1211,7 @@
           "dictionaries": 0,
           "resend": 25117,
           "prior_delta": 3781,
+          "literal_delta": 9541,
           "delta": 3781
         }
       }
@@ -1153,6 +1231,7 @@
           "dictionaries": 0,
           "resend": 27882,
           "prior_delta": 6842,
+          "literal_delta": 10613,
           "delta": 6842
         },
         "cl100k_base": {
@@ -1163,6 +1242,7 @@
           "dictionaries": 0,
           "resend": 28203,
           "prior_delta": 6930,
+          "literal_delta": 10739,
           "delta": 6930
         }
       }
@@ -1182,6 +1262,7 @@
           "dictionaries": 1,
           "resend": 23845,
           "prior_delta": 9072,
+          "literal_delta": 9072,
           "delta": 6926
         },
         "cl100k_base": {
@@ -1192,6 +1273,7 @@
           "dictionaries": 1,
           "resend": 23705,
           "prior_delta": 9026,
+          "literal_delta": 9026,
           "delta": 6882
         }
       }
@@ -1211,6 +1293,7 @@
           "dictionaries": 1,
           "resend": 33220,
           "prior_delta": 12454,
+          "literal_delta": 12454,
           "delta": 9630
         },
         "cl100k_base": {
@@ -1221,6 +1304,7 @@
           "dictionaries": 1,
           "resend": 33377,
           "prior_delta": 12509,
+          "literal_delta": 12509,
           "delta": 9605
         }
       }
@@ -1240,6 +1324,7 @@
           "dictionaries": 1,
           "resend": 31717,
           "prior_delta": 12119,
+          "literal_delta": 12119,
           "delta": 9758
         },
         "cl100k_base": {
@@ -1250,6 +1335,7 @@
           "dictionaries": 1,
           "resend": 31860,
           "prior_delta": 12183,
+          "literal_delta": 12183,
           "delta": 9748
         }
       }
@@ -1269,6 +1355,7 @@
           "dictionaries": 1,
           "resend": 31929,
           "prior_delta": 12069,
+          "literal_delta": 12069,
           "delta": 9801
         },
         "cl100k_base": {
@@ -1279,6 +1366,7 @@
           "dictionaries": 1,
           "resend": 31859,
           "prior_delta": 12036,
+          "literal_delta": 12036,
           "delta": 9775
         }
       }
@@ -1298,6 +1386,7 @@
           "dictionaries": 1,
           "resend": 33580,
           "prior_delta": 12511,
+          "literal_delta": 12511,
           "delta": 9579
         },
         "cl100k_base": {
@@ -1308,6 +1397,7 @@
           "dictionaries": 1,
           "resend": 33790,
           "prior_delta": 12591,
+          "literal_delta": 12591,
           "delta": 9576
         }
       }
@@ -1327,6 +1417,7 @@
           "dictionaries": 1,
           "resend": 30678,
           "prior_delta": 11844,
+          "literal_delta": 11844,
           "delta": 9479
         },
         "cl100k_base": {
@@ -1337,6 +1428,7 @@
           "dictionaries": 1,
           "resend": 30712,
           "prior_delta": 11854,
+          "literal_delta": 11854,
           "delta": 9490
         }
       }
@@ -1356,6 +1448,7 @@
           "dictionaries": 1,
           "resend": 33551,
           "prior_delta": 12796,
+          "literal_delta": 12796,
           "delta": 9738
         },
         "cl100k_base": {
@@ -1366,6 +1459,7 @@
           "dictionaries": 1,
           "resend": 33391,
           "prior_delta": 12732,
+          "literal_delta": 12732,
           "delta": 9687
         }
       }
@@ -1385,6 +1479,7 @@
           "dictionaries": 1,
           "resend": 29559,
           "prior_delta": 11207,
+          "literal_delta": 11207,
           "delta": 9100
         },
         "cl100k_base": {
@@ -1395,6 +1490,7 @@
           "dictionaries": 1,
           "resend": 29711,
           "prior_delta": 11270,
+          "literal_delta": 11270,
           "delta": 9109
         }
       }
@@ -1414,6 +1510,7 @@
           "dictionaries": 1,
           "resend": 34007,
           "prior_delta": 13099,
+          "literal_delta": 13099,
           "delta": 10131
         },
         "cl100k_base": {
@@ -1424,6 +1521,7 @@
           "dictionaries": 1,
           "resend": 33969,
           "prior_delta": 13084,
+          "literal_delta": 13084,
           "delta": 10107
         }
       }
@@ -1443,6 +1541,7 @@
           "dictionaries": 1,
           "resend": 31055,
           "prior_delta": 11755,
+          "literal_delta": 11755,
           "delta": 9356
         },
         "cl100k_base": {
@@ -1453,6 +1552,7 @@
           "dictionaries": 1,
           "resend": 31097,
           "prior_delta": 11768,
+          "literal_delta": 11768,
           "delta": 9335
         }
       }
@@ -1472,6 +1572,7 @@
           "dictionaries": 1,
           "resend": 32745,
           "prior_delta": 12329,
+          "literal_delta": 12329,
           "delta": 9693
         },
         "cl100k_base": {
@@ -1482,6 +1583,7 @@
           "dictionaries": 1,
           "resend": 32801,
           "prior_delta": 12353,
+          "literal_delta": 12353,
           "delta": 9695
         }
       }
@@ -1501,6 +1603,7 @@
           "dictionaries": 1,
           "resend": 30804,
           "prior_delta": 11307,
+          "literal_delta": 11307,
           "delta": 8673
         },
         "cl100k_base": {
@@ -1511,6 +1614,7 @@
           "dictionaries": 1,
           "resend": 30804,
           "prior_delta": 11313,
+          "literal_delta": 11313,
           "delta": 8666
         }
       }
@@ -1530,6 +1634,7 @@
           "dictionaries": 1,
           "resend": 31708,
           "prior_delta": 12129,
+          "literal_delta": 12129,
           "delta": 9776
         },
         "cl100k_base": {
@@ -1540,6 +1645,7 @@
           "dictionaries": 1,
           "resend": 31784,
           "prior_delta": 12153,
+          "literal_delta": 12153,
           "delta": 9781
         }
       }
@@ -1559,6 +1665,7 @@
           "dictionaries": 1,
           "resend": 32949,
           "prior_delta": 12452,
+          "literal_delta": 12452,
           "delta": 9567
         },
         "cl100k_base": {
@@ -1569,6 +1676,7 @@
           "dictionaries": 1,
           "resend": 33161,
           "prior_delta": 12512,
+          "literal_delta": 12512,
           "delta": 9581
         }
       }
@@ -1588,6 +1696,7 @@
           "dictionaries": 1,
           "resend": 32097,
           "prior_delta": 12501,
+          "literal_delta": 12501,
           "delta": 9479
         },
         "cl100k_base": {
@@ -1598,6 +1707,7 @@
           "dictionaries": 1,
           "resend": 32059,
           "prior_delta": 12479,
+          "literal_delta": 12479,
           "delta": 9466
         }
       }
@@ -1617,6 +1727,7 @@
           "dictionaries": 1,
           "resend": 32698,
           "prior_delta": 12572,
+          "literal_delta": 12572,
           "delta": 9860
         },
         "cl100k_base": {
@@ -1627,6 +1738,7 @@
           "dictionaries": 1,
           "resend": 32908,
           "prior_delta": 12656,
+          "literal_delta": 12656,
           "delta": 9861
         }
       }
@@ -1646,6 +1758,7 @@
           "dictionaries": 1,
           "resend": 30898,
           "prior_delta": 11904,
+          "literal_delta": 11904,
           "delta": 9416
         },
         "cl100k_base": {
@@ -1656,6 +1769,7 @@
           "dictionaries": 1,
           "resend": 30880,
           "prior_delta": 11895,
+          "literal_delta": 11895,
           "delta": 9410
         }
       }
@@ -1675,6 +1789,7 @@
           "dictionaries": 1,
           "resend": 32982,
           "prior_delta": 12388,
+          "literal_delta": 12388,
           "delta": 9522
         },
         "cl100k_base": {
@@ -1685,6 +1800,7 @@
           "dictionaries": 1,
           "resend": 32888,
           "prior_delta": 12361,
+          "literal_delta": 12361,
           "delta": 9499
         }
       }
@@ -1704,6 +1820,7 @@
           "dictionaries": 1,
           "resend": 32350,
           "prior_delta": 12190,
+          "literal_delta": 12190,
           "delta": 9479
         },
         "cl100k_base": {
@@ -1714,6 +1831,7 @@
           "dictionaries": 1,
           "resend": 32563,
           "prior_delta": 12277,
+          "literal_delta": 12277,
           "delta": 9486
         }
       }
@@ -1733,6 +1851,7 @@
           "dictionaries": 1,
           "resend": 29711,
           "prior_delta": 11327,
+          "literal_delta": 11327,
           "delta": 9255
         },
         "cl100k_base": {
@@ -1743,6 +1862,7 @@
           "dictionaries": 1,
           "resend": 29719,
           "prior_delta": 11326,
+          "literal_delta": 11326,
           "delta": 9255
         }
       }
@@ -1762,6 +1882,7 @@
           "dictionaries": 1,
           "resend": 32647,
           "prior_delta": 12434,
+          "literal_delta": 12434,
           "delta": 9651
         },
         "cl100k_base": {
@@ -1772,6 +1893,7 @@
           "dictionaries": 1,
           "resend": 32742,
           "prior_delta": 12465,
+          "literal_delta": 12465,
           "delta": 9607
         }
       }
@@ -1791,6 +1913,7 @@
           "dictionaries": 1,
           "resend": 30220,
           "prior_delta": 11703,
+          "literal_delta": 11703,
           "delta": 9431
         },
         "cl100k_base": {
@@ -1801,6 +1924,7 @@
           "dictionaries": 1,
           "resend": 30302,
           "prior_delta": 11725,
+          "literal_delta": 11725,
           "delta": 9455
         }
       }
@@ -1820,6 +1944,7 @@
           "dictionaries": 1,
           "resend": 31786,
           "prior_delta": 11988,
+          "literal_delta": 11988,
           "delta": 9522
         },
         "cl100k_base": {
@@ -1830,6 +1955,7 @@
           "dictionaries": 1,
           "resend": 31852,
           "prior_delta": 12007,
+          "literal_delta": 12007,
           "delta": 9519
         }
       }
@@ -1849,6 +1975,7 @@
           "dictionaries": 1,
           "resend": 32663,
           "prior_delta": 12437,
+          "literal_delta": 12437,
           "delta": 9573
         },
         "cl100k_base": {
@@ -1859,6 +1986,7 @@
           "dictionaries": 1,
           "resend": 32625,
           "prior_delta": 12426,
+          "literal_delta": 12426,
           "delta": 9532
         }
       }
@@ -1878,6 +2006,7 @@
           "dictionaries": 1,
           "resend": 33142,
           "prior_delta": 12539,
+          "literal_delta": 12539,
           "delta": 9624
         },
         "cl100k_base": {
@@ -1888,6 +2017,7 @@
           "dictionaries": 1,
           "resend": 33136,
           "prior_delta": 12542,
+          "literal_delta": 12542,
           "delta": 9629
         }
       }
@@ -1907,6 +2037,7 @@
           "dictionaries": 1,
           "resend": 32695,
           "prior_delta": 12605,
+          "literal_delta": 12605,
           "delta": 10398
         },
         "cl100k_base": {
@@ -1917,6 +2048,7 @@
           "dictionaries": 1,
           "resend": 32775,
           "prior_delta": 12622,
+          "literal_delta": 12622,
           "delta": 10377
         }
       }
@@ -1936,6 +2068,7 @@
           "dictionaries": 1,
           "resend": 33038,
           "prior_delta": 12575,
+          "literal_delta": 12575,
           "delta": 9618
         },
         "cl100k_base": {
@@ -1946,6 +2079,7 @@
           "dictionaries": 1,
           "resend": 32862,
           "prior_delta": 12509,
+          "literal_delta": 12509,
           "delta": 9567
         }
       }
@@ -1965,6 +2099,7 @@
           "dictionaries": 1,
           "resend": 32399,
           "prior_delta": 12265,
+          "literal_delta": 12265,
           "delta": 9653
         },
         "cl100k_base": {
@@ -1975,6 +2110,7 @@
           "dictionaries": 1,
           "resend": 32511,
           "prior_delta": 12310,
+          "literal_delta": 12310,
           "delta": 9618
         }
       }
@@ -1994,6 +2130,7 @@
           "dictionaries": 1,
           "resend": 32339,
           "prior_delta": 12021,
+          "literal_delta": 12021,
           "delta": 9556
         },
         "cl100k_base": {
@@ -2004,6 +2141,7 @@
           "dictionaries": 1,
           "resend": 32514,
           "prior_delta": 12084,
+          "literal_delta": 12084,
           "delta": 9546
         }
       }
@@ -2023,6 +2161,7 @@
           "dictionaries": 1,
           "resend": 31829,
           "prior_delta": 12013,
+          "literal_delta": 12013,
           "delta": 9671
         },
         "cl100k_base": {
@@ -2033,6 +2172,7 @@
           "dictionaries": 1,
           "resend": 31942,
           "prior_delta": 12056,
+          "literal_delta": 12056,
           "delta": 9690
         }
       }
@@ -2052,6 +2192,7 @@
           "dictionaries": 1,
           "resend": 29313,
           "prior_delta": 9782,
+          "literal_delta": 11395,
           "delta": 9782
         },
         "cl100k_base": {
@@ -2062,6 +2203,7 @@
           "dictionaries": 1,
           "resend": 29448,
           "prior_delta": 9835,
+          "literal_delta": 11452,
           "delta": 9835
         }
       }
@@ -2081,6 +2223,7 @@
           "dictionaries": 1,
           "resend": 43495,
           "prior_delta": 16273,
+          "literal_delta": 16273,
           "delta": 16248
         },
         "cl100k_base": {
@@ -2091,6 +2234,7 @@
           "dictionaries": 1,
           "resend": 43487,
           "prior_delta": 16271,
+          "literal_delta": 16271,
           "delta": 16246
         }
       }
@@ -2110,6 +2254,7 @@
           "dictionaries": 1,
           "resend": 41831,
           "prior_delta": 15686,
+          "literal_delta": 15686,
           "delta": 15627
         },
         "cl100k_base": {
@@ -2120,6 +2265,7 @@
           "dictionaries": 1,
           "resend": 41827,
           "prior_delta": 15684,
+          "literal_delta": 15684,
           "delta": 15625
         }
       }
@@ -2139,6 +2285,7 @@
           "dictionaries": 1,
           "resend": 26836,
           "prior_delta": 10151,
+          "literal_delta": 10151,
           "delta": 8832
         },
         "cl100k_base": {
@@ -2149,6 +2296,7 @@
           "dictionaries": 1,
           "resend": 26960,
           "prior_delta": 10193,
+          "literal_delta": 10193,
           "delta": 8849
         }
       }
@@ -2168,6 +2316,7 @@
           "dictionaries": 1,
           "resend": 36405,
           "prior_delta": 13693,
+          "literal_delta": 13693,
           "delta": 12224
         },
         "cl100k_base": {
@@ -2178,6 +2327,7 @@
           "dictionaries": 1,
           "resend": 36229,
           "prior_delta": 13614,
+          "literal_delta": 13614,
           "delta": 12189
         }
       }
@@ -2197,6 +2347,7 @@
           "dictionaries": 1,
           "resend": 31129,
           "prior_delta": 10892,
+          "literal_delta": 12109,
           "delta": 10892
         },
         "cl100k_base": {
@@ -2207,6 +2358,7 @@
           "dictionaries": 1,
           "resend": 31255,
           "prior_delta": 10926,
+          "literal_delta": 12147,
           "delta": 10926
         }
       }
@@ -2226,6 +2378,7 @@
           "dictionaries": 1,
           "resend": 28816,
           "prior_delta": 10887,
+          "literal_delta": 10903,
           "delta": 10881
         },
         "cl100k_base": {
@@ -2236,6 +2389,7 @@
           "dictionaries": 1,
           "resend": 28560,
           "prior_delta": 10786,
+          "literal_delta": 10802,
           "delta": 10780
         }
       }
@@ -2255,6 +2409,7 @@
           "dictionaries": 0,
           "resend": 32138,
           "prior_delta": 10112,
+          "literal_delta": 12185,
           "delta": 10112
         },
         "cl100k_base": {
@@ -2265,6 +2420,7 @@
           "dictionaries": 0,
           "resend": 32112,
           "prior_delta": 10106,
+          "literal_delta": 12179,
           "delta": 10106
         }
       }
@@ -2284,6 +2440,7 @@
           "dictionaries": 1,
           "resend": 24114,
           "prior_delta": 7533,
+          "literal_delta": 9163,
           "delta": 7533
         },
         "cl100k_base": {
@@ -2294,6 +2451,7 @@
           "dictionaries": 1,
           "resend": 23693,
           "prior_delta": 7440,
+          "literal_delta": 8993,
           "delta": 7440
         }
       }
@@ -2313,6 +2471,7 @@
           "dictionaries": 1,
           "resend": 26137,
           "prior_delta": 8182,
+          "literal_delta": 9652,
           "delta": 8182
         },
         "cl100k_base": {
@@ -2323,6 +2482,7 @@
           "dictionaries": 1,
           "resend": 25950,
           "prior_delta": 8155,
+          "literal_delta": 9570,
           "delta": 8155
         }
       }
@@ -2342,6 +2502,7 @@
           "dictionaries": 1,
           "resend": 36980,
           "prior_delta": 13789,
+          "literal_delta": 13789,
           "delta": 12001
         },
         "cl100k_base": {
@@ -2352,6 +2513,7 @@
           "dictionaries": 1,
           "resend": 37003,
           "prior_delta": 13790,
+          "literal_delta": 13790,
           "delta": 11985
         }
       }
@@ -2371,6 +2533,7 @@
           "dictionaries": 1,
           "resend": 29483,
           "prior_delta": 11199,
+          "literal_delta": 11199,
           "delta": 9662
         },
         "cl100k_base": {
@@ -2381,6 +2544,7 @@
           "dictionaries": 1,
           "resend": 29406,
           "prior_delta": 11164,
+          "literal_delta": 11164,
           "delta": 9622
         }
       }
@@ -2400,6 +2564,7 @@
           "dictionaries": 1,
           "resend": 38440,
           "prior_delta": 14284,
+          "literal_delta": 14365,
           "delta": 14284
         },
         "cl100k_base": {
@@ -2410,6 +2575,7 @@
           "dictionaries": 1,
           "resend": 38422,
           "prior_delta": 14277,
+          "literal_delta": 14358,
           "delta": 14277
         }
       }
@@ -2429,6 +2595,7 @@
           "dictionaries": 1,
           "resend": 24629,
           "prior_delta": 9009,
+          "literal_delta": 9632,
           "delta": 9009
         },
         "cl100k_base": {
@@ -2439,6 +2606,7 @@
           "dictionaries": 1,
           "resend": 24793,
           "prior_delta": 9088,
+          "literal_delta": 9706,
           "delta": 9088
         }
       }
@@ -2458,6 +2626,7 @@
           "dictionaries": 1,
           "resend": 38916,
           "prior_delta": 14731,
+          "literal_delta": 14731,
           "delta": 12498
         },
         "cl100k_base": {
@@ -2468,6 +2637,7 @@
           "dictionaries": 1,
           "resend": 38660,
           "prior_delta": 14609,
+          "literal_delta": 14609,
           "delta": 12491
         }
       }
@@ -2487,6 +2657,7 @@
           "dictionaries": 1,
           "resend": 29100,
           "prior_delta": 10843,
+          "literal_delta": 10843,
           "delta": 10830
         },
         "cl100k_base": {
@@ -2497,6 +2668,7 @@
           "dictionaries": 1,
           "resend": 28980,
           "prior_delta": 10793,
+          "literal_delta": 10793,
           "delta": 10787
         }
       }
@@ -2516,6 +2688,7 @@
           "dictionaries": 0,
           "resend": 31449,
           "prior_delta": 9894,
+          "literal_delta": 11912,
           "delta": 9894
         },
         "cl100k_base": {
@@ -2526,6 +2699,7 @@
           "dictionaries": 0,
           "resend": 31389,
           "prior_delta": 9870,
+          "literal_delta": 11888,
           "delta": 9870
         }
       }
@@ -2545,6 +2719,7 @@
           "dictionaries": 1,
           "resend": 37310,
           "prior_delta": 14034,
+          "literal_delta": 14034,
           "delta": 12482
         },
         "cl100k_base": {
@@ -2555,6 +2730,7 @@
           "dictionaries": 1,
           "resend": 37132,
           "prior_delta": 13971,
+          "literal_delta": 13971,
           "delta": 12454
         }
       }
@@ -2574,6 +2750,7 @@
           "dictionaries": 1,
           "resend": 27823,
           "prior_delta": 9311,
+          "literal_delta": 10395,
           "delta": 9311
         },
         "cl100k_base": {
@@ -2584,6 +2761,7 @@
           "dictionaries": 1,
           "resend": 27312,
           "prior_delta": 9189,
+          "literal_delta": 10227,
           "delta": 9189
         }
       }
@@ -2603,6 +2781,7 @@
           "dictionaries": 1,
           "resend": 29539,
           "prior_delta": 10916,
+          "literal_delta": 10916,
           "delta": 9096
         },
         "cl100k_base": {
@@ -2613,6 +2792,7 @@
           "dictionaries": 1,
           "resend": 29588,
           "prior_delta": 10941,
+          "literal_delta": 10941,
           "delta": 9100
         }
       }
@@ -2632,6 +2812,7 @@
           "dictionaries": 2,
           "resend": 33218,
           "prior_delta": 12505,
+          "literal_delta": 12505,
           "delta": 8480
         },
         "cl100k_base": {
@@ -2642,6 +2823,7 @@
           "dictionaries": 2,
           "resend": 32834,
           "prior_delta": 12363,
+          "literal_delta": 12363,
           "delta": 8466
         }
       }
@@ -2661,6 +2843,7 @@
           "dictionaries": 0,
           "resend": 33460,
           "prior_delta": 9738,
+          "literal_delta": 12551,
           "delta": 9738
         },
         "cl100k_base": {
@@ -2671,6 +2854,7 @@
           "dictionaries": 0,
           "resend": 33486,
           "prior_delta": 9690,
+          "literal_delta": 12557,
           "delta": 9690
         }
       }
@@ -2690,6 +2874,7 @@
           "dictionaries": 1,
           "resend": 34330,
           "prior_delta": 13186,
+          "literal_delta": 13186,
           "delta": 12381
         },
         "cl100k_base": {
@@ -2700,6 +2885,7 @@
           "dictionaries": 1,
           "resend": 34352,
           "prior_delta": 13203,
+          "literal_delta": 13203,
           "delta": 12378
         }
       }
@@ -2719,6 +2905,7 @@
           "dictionaries": 1,
           "resend": 32364,
           "prior_delta": 11177,
+          "literal_delta": 12224,
           "delta": 11177
         },
         "cl100k_base": {
@@ -2729,11 +2916,12 @@
           "dictionaries": 1,
           "resend": 32302,
           "prior_delta": 11190,
+          "literal_delta": 12233,
           "delta": 11190
         }
       }
     }
   ],
   "previous": "0.1.0-dev.2",
-  "current": "0.1.0-dev.3"
+  "current": "0.1.0-dev.4"
 }

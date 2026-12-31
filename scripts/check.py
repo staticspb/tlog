@@ -1,5 +1,6 @@
 """Run local checks without external logs, model calls or optional npm tools."""
 import json
+import io
 import os
 from pathlib import Path
 import re
@@ -34,6 +35,19 @@ def docs():
                 target = doc.parent / link.split("#")[0]
                 require(target.exists(), f"missing {link} in {doc.name}")
     run(sys.executable, "benchmarks/report.py", "--check")
+
+
+def check_scale_windows():
+    sys.path.insert(0, str(ROOT / "benchmarks"))
+    from tools.scale import LIMIT, windows
+
+    line = "注文".encode() * 300 + b"\r\n"
+    data = line * (2 * LIMIT // len(line) + 1) + b"without newline"
+    for source in (b"", b"\n", data, b"x\n" * (LIMIT // 2), b"a\n" + data):
+        parts = list(windows(io.BytesIO(source)))
+        require(b"".join(parts) == source, "scale request dropped or repeated bytes")
+        require(all(0 < len(p) <= LIMIT for p in parts), "request exceeds scale limit")
+        require(all(p.endswith(b"\n") for p in parts[:-1]), "split a physical line")
 
 
 def smoke(exe, folder):
@@ -82,6 +96,7 @@ def smoke(exe, folder):
 
 if __name__ == "__main__":
     docs()
+    check_scale_windows()
     require(not subprocess.check_output(["gofmt", "-l", "."]).strip(), "run gofmt")
     run("go", "mod", "verify")
     run("go", "vet", "./...")

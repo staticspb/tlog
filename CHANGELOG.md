@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.1.0-dev.4
 
+- Grouped runnable examples under examples and separated benchmark tools, data, baselines and guides. Quickstart logs now live in examples/quickstart.
+- Added the complete large-log comparison, a continuous Elasticsearch run, a literal cursor baseline and offline charts.
+
 - Share constant fields in native Go log batches, reuse scalar storage and handle simple groups without the full fallback. The archive format is unchanged.
 - Compare JSON, staged conversion and direct delivery on identical typed events with complete flush timing, byte and token counts, allocation metrics and event reconstruction.
 - Include a deterministic orders fixture and the logging guide in portable archives.

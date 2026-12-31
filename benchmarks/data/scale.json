@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "version": "0.1.0-dev.4",
+  "reference": "0.14.0",
+  "numpy": "2.5.3",
+  "limit": 2097152,
+  "archives": {
+    "elasticsearch.tar.gz": "0c11428f9046d7839d80eb1fab0a4a6eb8a97f2184ef708900dab5534aae53d6",
+    "RE3-SS.zip": "6c760fe241e7c4ec11c280a55388b2361ddb31e074c1b97893b11c8c334def08",
+    "ABRLog_Dataset.zip": "d07ce32c6b71f46331b6d8c9e5f0ef8769b4dce357d62006acadbc8302a0d1b0"
+  },
+  "groups": {
+    "Sock Shop": {
+      "files": 30,
+      "source_bytes": 680133880,
+      "output_bytes": 455244880,
+      "lines": 2592696,
+      "requests": 338,
+      "sha256": "347b4cdf5c32830125819ba63389f6df3d9488efb05fde2dce8227edc0111f42",
+      "tokens": {
+        "o200k_base": {
+          "source": 258120255,
+          "view": 191417740,
+          "grew": 0,
+          "median": 25.5403,
+          "worst": 15.3553,
+          "best": 29.4697
+        },
+        "cl100k_base": {
+          "source": 258138062,
+          "view": 190886260,
+          "grew": 0,
+          "median": 25.7956,
+          "worst": 15.6054,
+          "best": 29.6029
+        }
+      }
+    },
+    "Android": {
+      "files": 1012,
+      "source_bytes": 1221599973,
+      "output_bytes": 1037786485,
+      "lines": 9971165,
+      "requests": 1427,
+      "sha256": "8ba1bbf8077c3aa8e77a968dcd7ec07a9b857aa59a53452a45f462cd8a0d62a6",
+      "tokens": {
+        "o200k_base": {
+          "source": 474956568,
+          "view": 406140921,
+          "grew": 34,
+          "median": 6.2835,
+          "worst": -3.517,
+          "best": 76.7651
+        },
+        "cl100k_base": {
+          "source": 474349463,
+          "view": 405816063,
+          "grew": 35,
+          "median": 6.2927,
+          "worst": -3.3721,
+          "best": 76.513
+        }
+      }
+    },
+    "Elasticsearch": {
+      "files": 1,
+      "source_bytes": 8565304619,
+      "output_bytes": 6952726886,
+      "lines": 14001234,
+      "requests": 4088,
+      "sha256": "97630f3675bb3e75e33e757444ba46154fc619eb468a7d8739da01f0882b2c91",
+      "tokens": {
+        "o200k_base": {
+          "source": 2645640764,
+          "view": 2322690579,
+          "grew": 0,
+          "median": 12.0639,
+          "worst": 6.0046,
+          "best": 30.1146
+        },
+        "cl100k_base": {
+          "source": 2665335845,
+          "view": 2335172213,
+          "grew": 0,
+          "median": 12.2606,
+          "worst": 6.0228,
+          "best": 30.3644
+        }
+      }
+    }
+  }
+}

@@ -1,12 +1,16 @@
 # Mixed-format log replay
 
-Compare dev.3 with the Windows x64 executable from 26bb0c6 (dev.2). The [50-input regression suite](cli.md) is separate. These measurements cover 78 bounded public windows and the [16 synthetic lab cases](../../examples/README.md). Elasticsearch and Sock Shop informed the candidate design. Android payloads were first scored after implementation. All three families are now development evidence.
+Compare dev.4 with the Windows x64 executable from 26bb0c6 (dev.2). The [50-input regression suite](cli.md) is separate. These measurements cover 78 bounded public windows and the [16 synthetic lab cases](../../examples/README.md). Elasticsearch and Sock Shop informed the candidate design. Android payloads were first scored after implementation. All three families are now development evidence.
 
 The largest new gain is in Sock Shop. Service and node names recur across nonadjacent CSV lines while timestamps and messages change. An inline dictionary keeps those names local to the current block. Repeating fields in mixed JSON also help. On several short inputs the header would cost more than it saves. The synthetic markers fixture expands because its forged directive requires quoting.
 
+## What does the cursor save?
+
+Resending history includes old events again. To isolate compression, compare **literal deltas** (`--strategy raw`) to automatic deltas on dev.4. Both runs use the same cursor rules, fresh sessions, safe escaping and normalized headers. They must read the same number of source bytes and emit the same source ranges. The dev.2 column answers a separate question about the change since the prior selector. The first column is a hypothetical resend of complete raw source lines without a cursor header.
+
 ## Results
 
-Exact columns use the named tokenizer for block selection. Default uses the byte heuristic. The savings, growth counts and dictionary counts in each first table refer to exact selection. Percentages use sums of whole-text counts. The second table counts four separate default CLI deliveries per window. Only payload text is counted. Neither model accuracy nor conversation overhead was measured.
+Exact columns use the named tokenizer for block selection. Default uses the byte heuristic. The savings, growth counts and dictionary counts in each first table refer to exact selection. Percentages use sums of whole-text counts. The second table compares four polls per window, including an idle poll. Only payload text is counted. Neither model accuracy nor conversation overhead was measured.
 
 <!-- measurements -->
 | Family | Windows | Lines | Bytes | Four polls, bytes read |
@@ -19,7 +23,7 @@ Exact columns use the named tokenizer for block selection. Default uses the byte
 
 ### o200k_base
 
-| Family | Source | dev.2 exact | dev.3 default | dev.3 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
+| Family | Source | dev.2 exact | dev.4 default | dev.4 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Elasticsearch | 255,058 | 145,301 | 145,301 | 137,139 | 46.23% | 0 | 0 | 9 |
 | Sock Shop | 360,925 | 360,925 | 273,358 | 273,358 | 24.26% | 0 | 0 | 30 |
@@ -27,17 +31,17 @@ Exact columns use the named tokenizer for block selection. Default uses the byte
 | Public windows | 908,130 | 782,592 | 676,462 | 656,055 | 27.76% | 0 | 0 | 61 |
 | Synthetic lab | 6,138 | 5,191 | 4,504 | 4,504 | 26.62% | 1 | 0 | 6 |
 
-| Family | Resend complete raw history | dev.2 deltas | dev.3 deltas | Savings vs dev.2 deltas |
-|---|---:|---:|---:|---:|
-| Elasticsearch | 604,606 | 150,086 | 150,086 | 0.00% |
-| Sock Shop | 954,841 | 362,605 | 284,915 | 21.43% |
-| Android | 777,255 | 277,807 | 261,156 | 5.99% |
-| Public windows | 2,336,702 | 790,498 | 696,157 | 11.93% |
-| Synthetic lab | 15,594 | 6,176 | 5,827 | 5.65% |
+| Family | Resend history | Literal deltas | dev.2 deltas | dev.4 deltas | Saved vs literal | Saved vs dev.2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Elasticsearch | 604,606 | 256,325 | 150,086 | 150,086 | 41.45% | 0.00% |
+| Sock Shop | 954,841 | 362,605 | 362,605 | 284,915 | 21.43% | 21.43% |
+| Android | 777,255 | 293,492 | 277,807 | 261,156 | 11.02% | 5.99% |
+| Public windows | 2,336,702 | 912,422 | 790,498 | 696,157 | 23.70% | 11.93% |
+| Synthetic lab | 15,594 | 6,973 | 6,176 | 5,827 | 16.43% | 5.65% |
 
 ### cl100k_base
 
-| Family | Source | dev.2 exact | dev.3 default | dev.3 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
+| Family | Source | dev.2 exact | dev.4 default | dev.4 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Elasticsearch | 256,572 | 145,396 | 145,396 | 137,270 | 46.50% | 0 | 0 | 9 |
 | Sock Shop | 361,444 | 361,444 | 272,905 | 272,905 | 24.50% | 0 | 0 | 30 |
@@ -45,17 +49,17 @@ Exact columns use the named tokenizer for block selection. Default uses the byte
 | Public windows | 909,379 | 782,547 | 675,711 | 655,367 | 27.93% | 0 | 0 | 61 |
 | Synthetic lab | 6,347 | 5,400 | 4,505 | 4,505 | 29.02% | 1 | 0 | 6 |
 
-| Family | Resend complete raw history | dev.2 deltas | dev.3 deltas | Savings vs dev.2 deltas |
-|---|---:|---:|---:|---:|
-| Elasticsearch | 608,982 | 150,210 | 150,210 | 0.00% |
-| Sock Shop | 956,299 | 363,124 | 284,554 | 21.64% |
-| Android | 775,180 | 277,148 | 260,738 | 5.92% |
-| Public windows | 2,340,461 | 790,482 | 695,502 | 12.02% |
-| Synthetic lab | 16,128 | 6,385 | 5,906 | 7.50% |
+| Family | Resend history | Literal deltas | dev.2 deltas | dev.4 deltas | Saved vs literal | Saved vs dev.2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Elasticsearch | 608,982 | 257,839 | 150,210 | 150,210 | 41.74% | 0.00% |
+| Sock Shop | 956,299 | 363,124 | 363,124 | 284,554 | 21.64% | 21.64% |
+| Android | 775,180 | 292,708 | 277,148 | 260,738 | 10.92% | 5.92% |
+| Public windows | 2,340,461 | 913,671 | 790,482 | 695,502 | 23.88% | 12.02% |
+| Synthetic lab | 16,128 | 7,182 | 6,385 | 5,906 | 17.77% | 7.50% |
 
 ### Individual lab examples
 
-| Fixture | o200k input | dev.2 exact | dev.3 exact | cl100k input | dev.2 exact | dev.3 exact |
+| Fixture | o200k input | dev.2 exact | dev.4 exact | cl100k input | dev.2 exact | dev.4 exact |
 |---|---:|---:|---:|---:|---:|---:|
 | build | 96 | 35 | 35 | 96 | 35 | 35 |
 | gateway | 880 | 880 | 799 | 880 | 880 | 799 |

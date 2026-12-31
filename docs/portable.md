@@ -1,5 +1,7 @@
 # TLOG portable preview
 
+Open `benchmarks/index.html` locally to compare large logs, Go logging paths, file updates and individual examples. It works offline. The figures use recorded measurements. No third-party log archives are in the ZIP.
+
 Extract the ZIP into a new directory and open a terminal there. No installer, account, network or Go runtime is required. Use `.\tlog.exe` in Windows PowerShell or CMD. Use `./tlog` in Bash on Linux or macOS.
 
 ```powershell

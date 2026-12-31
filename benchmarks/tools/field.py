@@ -104,8 +104,8 @@ def expand(body, count, lines, data):
         raise ValueError("dictionary expansion mismatch")
 
 
-def session(exe, data, lines):
-    deltas, reads = replay(exe, data, (lines + 1) // 2)
+def session(exe, data, lines, strategy="auto"):
+    deltas, reads = replay(exe, data, (lines + 1) // 2, strategy)
     # Normalize just the random generation ID in each header.
     return [b"@t delta 0123456789abcdef " + part.split(b" ", 3)[3]
             for part in deltas if part], reads
@@ -125,9 +125,12 @@ def measure(exe, previous, folder):
         seen.add(digest)
         lines = data.count(b"\n")
         deltas, reads = session(exe, data, lines)
+        literal, literal_reads = session(exe, data, lines, "raw")
         before, prior_reads = session(previous, data, lines)
-        if reads != prior_reads:
+        if not (reads == prior_reads == literal_reads):
             raise ValueError("changed cursor read volume")
+        if [d.split(b"\n", 1)[0] for d in deltas] != [d.split(b"\n", 1)[0] for d in literal]:
+            raise ValueError("different source ranges for literal and automatic delivery")
         prefixes = [data[:data.rfind(b"\n", 0, end) + 1]
                     for end in (len(data)//3, len(data)//3, len(data)-1, len(data))]
         default = run(exe, data)
@@ -150,11 +153,11 @@ def measure(exe, previous, folder):
             row["tokens"][name] = dict(source=cost(data), previous=old, selected=new,
                                        default=cost(default), dictionaries=stats["metrics"]["dict_blocks"],
                                        resend=sum(map(cost, prefixes)), prior_delta=sum(map(cost, before)),
-                                       delta=sum(map(cost, deltas)))
+                                       literal_delta=sum(map(cost, literal)), delta=sum(map(cost, deltas)))
         rows.append(row)
         if len(rows) % 10 == 0:
             print(len(rows), "complete", flush=True)
-    return dict(schema=1, reference=tiktoken.__version__, files=FILES, rows=rows,
+    return dict(schema=2, reference=tiktoken.__version__, files=FILES, rows=rows,
                 previous=run(previous, b"", "--version").decode().strip(),
                 current=run(exe, b"", "--version").decode().strip())
 

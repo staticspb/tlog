@@ -1,0 +1,77 @@
+[
+  {
+    "elapsed_ns": 38373491500,
+    "go": "go1.27.0",
+    "heap_samples": 510,
+    "max_sampled_heap_object_bytes": 3629720,
+    "output_sha256": "804ffa3acaa294bd3ecfcf742816bbaa9b78f4aef1e17131ffd86a93c694174e",
+    "sample_interval_bytes": 16777216,
+    "source_sha256": "97630f3675bb3e75e33e757444ba46154fc619eb468a7d8739da01f0882b2c91",
+    "stats": {
+      "lines": 14001234,
+      "input_bytes": 8565304619,
+      "output_bytes": 6996936303,
+      "literal_lines": 460879,
+      "escaped_lines": 0,
+      "runs": 3,
+      "tables": 6308709,
+      "fixed_tables": 78886,
+      "control_tables": 0,
+      "dict_blocks": 0,
+      "ansi_blocks": 0,
+      "prefixes": 0,
+      "cycles": 22
+    },
+    "target": "windows/amd64"
+  },
+  {
+    "elapsed_ns": 38493993600,
+    "go": "go1.27.0",
+    "heap_samples": 510,
+    "max_sampled_heap_object_bytes": 3583424,
+    "output_sha256": "804ffa3acaa294bd3ecfcf742816bbaa9b78f4aef1e17131ffd86a93c694174e",
+    "sample_interval_bytes": 16777216,
+    "source_sha256": "97630f3675bb3e75e33e757444ba46154fc619eb468a7d8739da01f0882b2c91",
+    "stats": {
+      "lines": 14001234,
+      "input_bytes": 8565304619,
+      "output_bytes": 6996936303,
+      "literal_lines": 460879,
+      "escaped_lines": 0,
+      "runs": 3,
+      "tables": 6308709,
+      "fixed_tables": 78886,
+      "control_tables": 0,
+      "dict_blocks": 0,
+      "ansi_blocks": 0,
+      "prefixes": 0,
+      "cycles": 22
+    },
+    "target": "windows/amd64"
+  },
+  {
+    "elapsed_ns": 38500366600,
+    "go": "go1.27.0",
+    "heap_samples": 510,
+    "max_sampled_heap_object_bytes": 3584832,
+    "output_sha256": "804ffa3acaa294bd3ecfcf742816bbaa9b78f4aef1e17131ffd86a93c694174e",
+    "sample_interval_bytes": 16777216,
+    "source_sha256": "97630f3675bb3e75e33e757444ba46154fc619eb468a7d8739da01f0882b2c91",
+    "stats": {
+      "lines": 14001234,
+      "input_bytes": 8565304619,
+      "output_bytes": 6996936303,
+      "literal_lines": 460879,
+      "escaped_lines": 0,
+      "runs": 3,
+      "tables": 6308709,
+      "fixed_tables": 78886,
+      "control_tables": 0,
+      "dict_blocks": 0,
+      "ansi_blocks": 0,
+      "prefixes": 0,
+      "cycles": 22
+    },
+    "target": "windows/amd64"
+  }
+]
