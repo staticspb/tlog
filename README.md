@@ -43,6 +43,8 @@ The view preserves occurrence order. It groups adjacent repeats and homogeneous 
 
 Data uses stdout. Errors use stderr. Exit 0 means success, 1 operational failure, 2 usage error, 3 invalid archive and 4 a resource limit. Output paths must be new. Review the [implementation brief](docs/build-prompt.md) for plans. TLOG remains a provisional name.
 
+The counter treats log text as ordinary input. The CLI includes a compatibility fix for whitespace spanning multiple line breaks, including indented blank lines in CRLF files. Counts exclude model-specific chat wrappers and subsequent requests.
+
 ## Read only new events
 
 ```sh

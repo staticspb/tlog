@@ -16,7 +16,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/staticspb/tlog"
-	"github.com/tiktoken-go/tokenizer"
 )
 
 const version = "0.1.0-dev"
@@ -235,7 +234,7 @@ func destination(path string, out io.Writer, fn func(io.Writer) error) error {
 func (c config) execute(ctx context.Context, in io.Reader, w, diag io.Writer) error {
 	o := tlog.Options{Strategy: c.strategy}
 	if c.encoding != "" {
-		codec, e := tokenizer.Get(tokenizer.Encoding(c.encoding))
+		codec, e := counter(c.encoding)
 		if e != nil {
 			return e
 		}

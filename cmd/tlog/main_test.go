@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"encoding/json"
-	"github.com/tiktoken-go/tokenizer"
 	"os"
 	"path/filepath"
 	"strings"
@@ -46,7 +45,7 @@ func TestCLI(t *testing.T) {
 }
 func TestTokenCounts(t *testing.T) {
 	for name, want := range map[string][]int{"o200k_base": {1, 15, 6, 512, 2}, "cl100k_base": {1, 16, 9, 512, 2}} {
-		c, e := tokenizer.Get(tokenizer.Encoding(name))
+		c, e := counter(name)
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -54,6 +53,25 @@ func TestTokenCounts(t *testing.T) {
 			got, e := c.Count(s)
 			if e != nil || got != want[i] {
 				t.Fatal(name, i, got, want[i], e)
+			}
+		}
+	}
+}
+
+// Whole-input reference counts from tiktoken 0.14.0, encode_ordinary.
+func TestWhitespaceParity(t *testing.T) {
+	for _, name := range []string{"o200k_base", "cl100k_base"} {
+		c, e := counter(name)
+		if e != nil {
+			t.Fatal(e)
+		}
+		for input, want := range map[string]int{
+			"\r\n    \r\n": 1, "A\r\n    \r\nB": 3, "x\n \ny": 3, "\t\n\t\n": 1, "\n \n    \n": 2,
+			"abcd!\n  \nx": 4, strings.Repeat("a\r\n    \r\nb", 20): 41,
+		} {
+			n, e := c.Count(input)
+			if e != nil || n != want {
+				t.Errorf("%s %q: got %d want %d (%v)", name, input, n, want, e)
 			}
 		}
 	}

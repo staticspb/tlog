@@ -20,6 +20,10 @@ Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See doc
 
 Run `python scripts/check.py` as the local and CI entry point with Python 3.10+ and Go 1.26+. It runs formatting, dependency verification, vet, tests, build, help, synthetic CLI checks and documentation checks. `python scripts/package.py windows/amd64` prepares an unsigned ZIP and checksum under dist. The other targets are linux and darwin with amd64 or arm64, plus windows/arm64. Do not mark a target as tested based on cross-compilation. See ROADMAP.md for open validation. Model adapters in evaluation are optional and never enabled in normal checks.
 
+## Tokenizer compatibility
+
+Run `go test ./cmd/tlog -run 'TestTokenCounts|TestWhitespaceParity'` after changing tokenizer dependencies. The CLI adapter in cmd/tlog/count.go registers interpreter matchers for two exact patterns in tokenizer v0.10.0 to preserve greedy whitespace runs. Keep this process-wide registration confined to the CLI. Remove the adapter once upstream matches the regression cases and both reference counters on the full corpus.
+
 ## Reproduce the current check
 
 Use an isolated Python 3.10+ environment from the repository root. Initial dependency setup and tokenizer vocabulary acquisition may need network access. Run the probe offline once the two vocabularies are cached. Leave Python assertions enabled.
