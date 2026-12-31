@@ -15,21 +15,21 @@ TLOG is a local CLI and Go library that turns logs into compact, readable text. 
 <!-- measurements -->
 ## One Elasticsearch log, 14,001,234 lines
 
-Reading every line of this 8.57 GB public log through TLOG saved **322,950,185 tokens (12.21%)**. We split the file at line boundaries into 4,088 independent chunks of up to 2 MiB and counted `o200k_base` tokens across all chunks.
+Reading every line of this 8.57 GB public log through TLOG saved **1,499,298,770 tokens (56.67%)**. We split the file at line boundaries into 4,088 independent chunks of up to 2 MiB and counted `o200k_base` tokens across all chunks.
 
 | Public logs | Original tokens | TLOG tokens | Saved |
 |---|---:|---:|---:|
-| Elasticsearch | 2,645,640,764 | 2,322,690,579 | 12.21% |
-| All three collections including Elasticsearch | 3,378,717,587 | 2,920,249,240 | 13.57% |
+| Elasticsearch | 2,645,640,764 | 1,146,341,994 | 56.67% |
+| All three collections including Elasticsearch | 3,378,717,587 | 1,741,093,957 | 48.47% |
 
-Across 1,043 files (10.47 GB), 34 of 5,853 chunks grew with the default byte-based selection. These are offline token counts. No model was called.
+Across 1,043 files (10.47 GB), 23 of 5,853 chunks grew with the default byte-based selection. Elasticsearch drives most of the [gain over dev.4](benchmarks/guides/scale.md#what-changed-since-dev4). These counts measure token cost only. No model was called.
 
 <details>
 <summary>Compare Elasticsearch, Android and Sock Shop</summary>
 
 ![Token savings by log collection](benchmarks/charts/volume.svg)
 
-A [separate four-poll test](benchmarks/guides/field.md) saved **23.70%** over plain text with the same cursor on 78 short samples.
+A [separate four-poll test](benchmarks/guides/field.md) saved **24.37%** over plain text with the same cursor on 78 short samples.
 
 See [datasets and methodology](benchmarks/guides/scale.md) or open the [interactive report](benchmarks/index.html) locally after extraction.
 
@@ -46,7 +46,7 @@ go build -o tlog.exe ./cmd/tlog
 ./tlog.exe show service.log --lines 1000000-1000010
 ```
 
-The first TLOG command writes a compact view to a new file. Read it in sections that fit your agent’s context. The second retrieves eleven original lines around the millionth record. Replace that range with the one you need.
+The first TLOG command writes a compact view to a new file. Give the agent [complete blocks with their definitions](docs/cli.md#keep-context-across-agent-calls) so it can interpret each row. The second retrieves eleven original lines around the millionth record. Replace that range with the one you need.
 
 The first build may download dependencies. TLOG runs offline. Keep the original log for verification. The view can change formatting and does not redact secrets.
 

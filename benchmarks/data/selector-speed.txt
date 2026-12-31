@@ -1,0 +1,129 @@
+Pair 1, dev.4
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	     918	    396026 ns/op	 606.02 MB/s	 1366540 B/op	      70 allocs/op
+BenchmarkEngine/rows-20        	     214	   1652175 ns/op	 145.26 MB/s	 1464436 B/op	    8041 allocs/op
+BenchmarkEngine/auto-20        	     252	   1419275 ns/op	 169.10 MB/s	 1359935 B/op	    8059 allocs/op
+BenchmarkField/services-20     	    2743	    167021 ns/op	 191.72 MB/s	  407808 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1016	    508515 ns/op	  62.39 MB/s	  432238 B/op	     542 allocs/op
+BenchmarkField/syslog-20       	     711	    493836 ns/op	  65.17 MB/s	  392440 B/op	      39 allocs/op
+PASS
+
+Pair 1, dev.5
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	    1584	    223062 ns/op	1075.93 MB/s	  613054 B/op	      34 allocs/op
+BenchmarkEngine/rows-20        	     236	   1513842 ns/op	 158.54 MB/s	  650195 B/op	      36 allocs/op
+BenchmarkEngine/auto-20        	     218	   1425927 ns/op	 168.31 MB/s	  625044 B/op	      56 allocs/op
+BenchmarkField/services-20     	    3352	    131915 ns/op	 242.75 MB/s	  407802 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1749	    294129 ns/op	 107.86 MB/s	  425049 B/op	     104 allocs/op
+BenchmarkField/syslog-20       	    1563	    427243 ns/op	  75.33 MB/s	  392433 B/op	      39 allocs/op
+PASS
+
+Pair 2, dev.5
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	    1724	    215454 ns/op	1113.93 MB/s	  613048 B/op	      34 allocs/op
+BenchmarkEngine/rows-20        	     277	   1281527 ns/op	 187.28 MB/s	  650170 B/op	      36 allocs/op
+BenchmarkEngine/auto-20        	     208	   1638640 ns/op	 146.46 MB/s	  625104 B/op	      56 allocs/op
+BenchmarkField/services-20     	    3021	    123431 ns/op	 259.43 MB/s	  407808 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1419	    299498 ns/op	 105.92 MB/s	  425066 B/op	     104 allocs/op
+BenchmarkField/syslog-20       	    1900	    455399 ns/op	  70.67 MB/s	  392438 B/op	      39 allocs/op
+PASS
+
+Pair 2, dev.4
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	     970	    456830 ns/op	 525.36 MB/s	 1366531 B/op	      70 allocs/op
+BenchmarkEngine/rows-20        	     241	   1498548 ns/op	 160.16 MB/s	 1464388 B/op	    8041 allocs/op
+BenchmarkEngine/auto-20        	     250	   1428632 ns/op	 167.99 MB/s	 1359947 B/op	    8059 allocs/op
+BenchmarkField/services-20     	    1479	    209877 ns/op	 152.58 MB/s	  407810 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1266	    352526 ns/op	  89.99 MB/s	  432196 B/op	     542 allocs/op
+BenchmarkField/syslog-20       	    1052	    403329 ns/op	  79.80 MB/s	  392440 B/op	      39 allocs/op
+PASS
+
+Pair 3, dev.4
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	     980	    442768 ns/op	 542.04 MB/s	 1366536 B/op	      70 allocs/op
+BenchmarkEngine/rows-20        	     212	   1582440 ns/op	 151.66 MB/s	 1464420 B/op	    8041 allocs/op
+BenchmarkEngine/auto-20        	     250	   1427874 ns/op	 168.08 MB/s	 1359935 B/op	    8059 allocs/op
+BenchmarkField/services-20     	    2636	    192239 ns/op	 166.57 MB/s	  407811 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1114	    516012 ns/op	  61.48 MB/s	  432253 B/op	     542 allocs/op
+BenchmarkField/syslog-20       	     829	    513950 ns/op	  62.62 MB/s	  392435 B/op	      39 allocs/op
+PASS
+
+Pair 3, dev.5
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	    1796	    193813 ns/op	1238.31 MB/s	  613051 B/op	      34 allocs/op
+BenchmarkEngine/rows-20        	     284	   1272609 ns/op	 188.59 MB/s	  650252 B/op	      36 allocs/op
+BenchmarkEngine/auto-20        	     290	   1277418 ns/op	 187.88 MB/s	  625014 B/op	      56 allocs/op
+BenchmarkField/services-20     	    3320	    119185 ns/op	 268.67 MB/s	  407813 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1215	    348182 ns/op	  91.11 MB/s	  425078 B/op	     104 allocs/op
+BenchmarkField/syslog-20       	    1111	    415400 ns/op	  77.48 MB/s	  392424 B/op	      39 allocs/op
+PASS
+
+Pair 4, dev.5
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	    1796	    192135 ns/op	1249.12 MB/s	  613052 B/op	      34 allocs/op
+BenchmarkEngine/rows-20        	     284	   1257935 ns/op	 190.79 MB/s	  650160 B/op	      36 allocs/op
+BenchmarkEngine/auto-20        	     260	   1320971 ns/op	 181.68 MB/s	  625012 B/op	      56 allocs/op
+BenchmarkField/services-20     	    3420	    110675 ns/op	 289.33 MB/s	  407811 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1750	    345277 ns/op	  91.88 MB/s	  425036 B/op	     104 allocs/op
+BenchmarkField/syslog-20       	    1806	    396491 ns/op	  81.17 MB/s	  392435 B/op	      39 allocs/op
+PASS
+
+Pair 4, dev.4
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	     974	    374387 ns/op	 641.05 MB/s	 1366540 B/op	      70 allocs/op
+BenchmarkEngine/rows-20        	     241	   1548817 ns/op	 154.96 MB/s	 1464339 B/op	    8041 allocs/op
+BenchmarkEngine/auto-20        	     237	   1469633 ns/op	 163.31 MB/s	 1360123 B/op	    8060 allocs/op
+BenchmarkField/services-20     	    2607	    183842 ns/op	 174.18 MB/s	  407798 B/op	      47 allocs/op
+BenchmarkField/search-20       	     871	    425922 ns/op	  74.48 MB/s	  432237 B/op	     542 allocs/op
+BenchmarkField/syslog-20       	     674	    588118 ns/op	  54.72 MB/s	  392435 B/op	      39 allocs/op
+PASS
+
+Pair 5, dev.4
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	     913	    379541 ns/op	 632.34 MB/s	 1366542 B/op	      70 allocs/op
+BenchmarkEngine/rows-20        	     238	   1590357 ns/op	 150.91 MB/s	 1464467 B/op	    8041 allocs/op
+BenchmarkEngine/auto-20        	     252	   1421774 ns/op	 168.80 MB/s	 1359926 B/op	    8059 allocs/op
+BenchmarkField/services-20     	    2606	    232395 ns/op	 137.79 MB/s	  407806 B/op	      47 allocs/op
+BenchmarkField/search-20       	     940	    451053 ns/op	  70.33 MB/s	  432242 B/op	     542 allocs/op
+BenchmarkField/syslog-20       	    1344	    504957 ns/op	  63.74 MB/s	  392436 B/op	      39 allocs/op
+PASS
+
+Pair 5, dev.5
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/raw-20         	    1776	    192712 ns/op	1245.38 MB/s	  613053 B/op	      34 allocs/op
+BenchmarkEngine/rows-20        	     282	   1276865 ns/op	 187.96 MB/s	  650179 B/op	      36 allocs/op
+BenchmarkEngine/auto-20        	     286	   1275044 ns/op	 188.23 MB/s	  625076 B/op	      56 allocs/op
+BenchmarkField/services-20     	    3279	    109275 ns/op	 293.04 MB/s	  407809 B/op	      47 allocs/op
+BenchmarkField/search-20       	    1749	    306526 ns/op	 103.50 MB/s	  425047 B/op	     104 allocs/op
+BenchmarkField/syslog-20       	    2652	    314734 ns/op	 102.26 MB/s	  392430 B/op	      39 allocs/op
+PASS

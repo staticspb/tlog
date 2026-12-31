@@ -137,7 +137,7 @@ if __name__ == "__main__":
                 f"| All three collections including Elasticsearch | {a:,} | {b:,} | {charts.savings(a, b)} |\n\n"
                 f"Across {sum(r['files'] for r in rows):,} files ({sum(r['source_bytes'] for r in rows)/1e9:.2f} GB), "
                 f"{n} of {sum(r['requests'] for r in rows):,} chunks grew with the default byte-based selection. "
-                "These are offline token counts. No model was called.\n\n"
+                "Elasticsearch drives most of the [gain over dev.4](benchmarks/guides/scale.md#what-changed-since-dev4). These counts measure token cost only. No model was called.\n\n"
                 "<details>\n<summary>Compare Elasticsearch, Android and Sock Shop</summary>\n\n"
                 "![Token savings by log collection](benchmarks/charts/volume.svg)\n\n"
                 f"A [separate four-poll test](benchmarks/guides/field.md) saved **{savings}** "

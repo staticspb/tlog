@@ -33,6 +33,8 @@ For stream and retrieval changes, run `go test -run 'TestLiveBatch|TestBatchRang
 
 For terminal rendering run `go test -run 'TestANSI|TestFactoring' .` and `go test -run '^$' -fuzz=FuzzANSI -fuzztime=15s .`. Test reversibility, reserved markers, no live escape bytes and both counter profiles. For the paired report, use 26bb0c6 as the previous executable. The full 50-input suite and the 78 additional public windows have now been scored. Use fresh sources for any further blind evaluation.
 
+For mixed JSON and numeric text, run `go test -run 'TestMixedDictionary|TestShortDictionary|TestSafeASCII|TestScratch' .`. Verify that alternating schemas, duplicate keys, numeric spellings, rare errors, literal aliases and line endings survive dictionary expansion. Keep scratch buffers private to one View and compare consecutive blocks with independent calls. Recheck the 78 public samples and full collections on both encodings when changing selection. For performance comparisons use edac8e8 as the dev.4 baseline and run timings after token scoring ends.
+
 For dictionaries run `go test -run TestDict .` and `go test -run '^$' -fuzz=FuzzDict -fuzztime=15s .`. Verify single-pass expansion, scope across batches, unsafe fallback and ties. Keep `--strategy basic` independent of dictionary search. Use `go test -run "^$" -bench BenchmarkField -benchmem -count=3 .` for mixed formats. Follow benchmarks/guides/field.md for the optional extended replay.
 
 ## Direct logging comparisons

@@ -5,6 +5,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -85,6 +86,7 @@ func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, erro
 	}
 	br := bufio.NewReaderSize(r, blockSize)
 	var data []byte
+	var scratch viewScratch
 	ends := make([]int, 0, o.BatchLines)
 	flush := func() error {
 		if len(ends) == 0 {
@@ -93,7 +95,7 @@ func View(ctx context.Context, w io.Writer, r io.Reader, o Options) (Stats, erro
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		t, err := render(w, data, ends, o)
+		t, err := scratch.render(w, data, ends, o)
 		if err != nil {
 			return err
 		}
@@ -159,6 +161,16 @@ func safe(p []byte) bool {
 		return false
 	}
 	for len(p) > 0 {
+		// Skip eight printable ASCII bytes. Any high bit, byte below space
+		// or DEL falls through to the original control and UTF-8 checks.
+		if len(p) >= 8 {
+			x := binary.LittleEndian.Uint64(p)
+			const high = 0x8080808080808080
+			if (x|(x-0x2020202020202020)|(x+0x0101010101010101))&high == 0 {
+				p = p[8:]
+				continue
+			}
+		}
 		if p[0] < 128 {
 			if p[0] < 32 && p[0] != '\t' || p[0] == 127 {
 				return false
@@ -182,19 +194,38 @@ type record struct {
 	escaped                    bool
 }
 
-func render(w io.Writer, data []byte, ends []int, o Options) (Stats, error) {
-	rows := make([]record, len(ends))
+// Scratch belongs to a single View. No record survives a block write.
+type viewScratch struct {
+	rows         []record
+	keys, values []byte
+	output       bytes.Buffer
+}
+
+func (s *viewScratch) render(w io.Writer, data []byte, ends []int, o Options) (Stats, error) {
+	if cap(s.rows) < len(ends) {
+		s.rows = make([]record, len(ends))
+	}
+	rows := s.rows[:len(ends)]
+	clear(rows)
+	s.keys, s.values = s.keys[:0], s.values[:0]
 	start := 0
 	for i, end := range ends {
 		p := data[start:end]
 		start = end
 		rows[i].raw = p
 	}
-	return renderRecords(w, rows, o)
+	return s.encode(w, rows, o)
 }
 
 func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
-	var base, compressed bytes.Buffer
+	var s viewScratch
+	return s.encode(w, rows, o)
+}
+
+func (s *viewScratch) encode(w io.Writer, rows []record, o Options) (Stats, error) {
+	var base bytes.Buffer
+	compressed := &s.output
+	compressed.Reset()
 	st := Stats{Lines: int64(len(rows))}
 	for i := range rows {
 		r := &rows[i]
@@ -212,7 +243,16 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		} else if o.Strategy == "raw" || o.Strategy == "runs" || o.Strategy == "ansi" || o.Strategy == "dict" {
 			r.keys = nil
 		} else if r.keys == nil {
-			r.keys, r.values = splitObject(body(p))
+			if i > 0 && bytes.Equal(rows[i-1].raw, p) {
+				r.keys, r.values = rows[i-1].keys, rows[i-1].values
+			} else {
+				if s.keys == nil && len(p) > 0 && p[0] == '{' && len(rows) > 1 {
+					n := min(blockSize, len(rows)*len(p))
+					s.keys = make([]byte, 0, n/2)
+					s.values = make([]byte, 0, n)
+				}
+				r.keys, r.values = s.splitObject(body(p))
+			}
 		}
 		if o.Count != nil {
 			base.Write(r.literal)
@@ -282,7 +322,7 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 				j++
 			}
 			if j-i >= 2 {
-				if ok, fixed := writeTable(&compressed, rows[i:j], first, size, auto); ok {
+				if ok, fixed := writeTable(compressed, rows[i:j], first, size, auto); ok {
 					st.Tables++
 					if fixed {
 						st.Factored++
@@ -296,9 +336,9 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		st.Raw++
 		i++
 	}
-	// Keep the fast default path for structured or already grouped logs.
+	// Short adjacent JSON tables can hide repetition across schemas.
 	mixed := st.Raw > 0 || st.Tables > 1
-	tryDict := auto && o.Strategy != "basic" && st.In >= 512 && (st.Raw == st.Lines || (o.Count != nil && mixed))
+	tryDict := auto && o.Strategy != "basic" && st.In >= 512 && (st.Raw == st.Lines || mixed && (st.Tables > 0 || o.Count != nil))
 	if st.Escaped == 0 && (o.Strategy == "dict" || tryDict) {
 		alternative = dictBlock(rows, o.FirstLine)
 	}
@@ -361,13 +401,17 @@ func (r *record) ensureLiteral(line int64) {
 // splitObject copies raw JSON lexemes in order, including duplicate keys.
 // json.Valid checks grammar before the scan. No map or float conversion occurs.
 func splitObject(p []byte) ([]byte, []byte) {
+	var s viewScratch
+	return s.splitObject(p)
+}
+
+func (s *viewScratch) splitObject(p []byte) ([]byte, []byte) {
 	p = bytes.Trim(p, " \t")
 	if len(p) < 3 || p[0] != '{' || !json.Valid(p) {
 		return nil, nil
 	}
-	keys, values := make([]byte, 1, min(128, len(p))), make([]byte, 1, min(128, len(p)))
-	keys[0] = '['
-	values[0] = '['
+	k, offset := len(s.keys), len(s.values)
+	keys, values := append(s.keys, '['), append(s.values, '[')
 	depth, start := 0, 1
 	quoted := false
 	for i := 1; i < len(p); i++ {
@@ -396,14 +440,14 @@ func splitObject(p []byte) ([]byte, []byte) {
 			if len(v) == 0 {
 				return nil, nil
 			}
-			if len(values) > 1 {
+			if len(values) > offset+1 {
 				values = append(values, ',')
 			}
 			values = append(values, v...)
 			start = i + 1
 		case ':':
 			if depth == 0 {
-				if len(keys) > 1 {
+				if len(keys) > k+1 {
 					keys = append(keys, ',')
 				}
 				keys = append(keys, bytes.Trim(p[start:i], " \t\r\n")...)
@@ -411,7 +455,8 @@ func splitObject(p []byte) ([]byte, []byte) {
 			}
 		}
 	}
-	return append(keys, ']'), append(values, ']')
+	s.keys, s.values = append(keys, ']'), append(values, ']')
+	return s.keys[k:len(s.keys):len(s.keys)], s.values[offset:len(s.values):len(s.values)]
 }
 
 // Show retrieves a one-based physical line range, retaining its original bytes.

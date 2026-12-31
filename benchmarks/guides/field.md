@@ -1,12 +1,16 @@
 # Mixed-format log replay
 
-Compare dev.4 with the Windows x64 executable from 26bb0c6 (dev.2). The [50-input regression suite](cli.md) is separate. These measurements cover 78 bounded public windows and the [16 synthetic lab cases](../../examples/README.md). Elasticsearch and Sock Shop informed the candidate design. Android payloads were first scored after implementation. All three families are now development evidence.
+Compare dev.5 with the Windows x64 executable from 26bb0c6 (dev.2). The [50-input regression suite](cli.md) is separate. These measurements cover 78 bounded public windows and the [16 synthetic lab cases](../../examples/README.md). All three families informed dev.5 tuning. Treat these as development measurements.
 
-The largest new gain is in Sock Shop. Service and node names recur across nonadjacent CSV lines while timestamps and messages change. An inline dictionary keeps those names local to the current block. Repeating fields in mixed JSON also help. On several short inputs the header would cost more than it saves. The synthetic markers fixture expands because its forged directive requires quoting.
+Sock Shop illustrates how a dictionary can work across services. Service and node names recur across nonadjacent CSV lines while timestamps and messages change. An inline dictionary keeps those names local to the current block. Repeating fields in mixed JSON also help. On several short inputs the header would cost more than it saves. The synthetic markers fixture expands because its forged directive requires quoting.
+
+## Changes since dev.4
+
+On the same 78 public windows with `o200k_base`, the default fell from 676,462 to 667,574 tokens. Seven windows cost more than in dev.4, with a maximum increase of 707 tokens. Exact selection fell from 656,055 to 653,205 tokens with one increase of one token. Four-poll payloads fell from 696,157 to 690,106 tokens with nine increases. Source hashes, polling boundaries and read volumes were unchanged. The dev.4 reference is benchmarks/data/field.json at edac8e8.
 
 ## What does the cursor save?
 
-Resending history includes old events again. To isolate compression, compare **literal deltas** (`--strategy raw`) to automatic deltas on dev.4. Both runs use the same cursor rules, fresh sessions, safe escaping and normalized headers. They must read the same number of source bytes and emit the same source ranges. The dev.2 column answers a separate question about the change since the prior selector. The first column is a hypothetical resend of complete raw source lines without a cursor header.
+Resending history includes old events again. To isolate compression, compare **literal deltas** (`--strategy raw`) to automatic deltas on dev.5. Both runs use the same cursor rules, fresh sessions, safe escaping and normalized headers. They must read the same number of source bytes and emit the same source ranges. The dev.2 column answers a separate question about the change since the prior selector. The first column is a hypothetical resend of complete raw source lines without a cursor header.
 
 ## Results
 
@@ -23,43 +27,43 @@ Exact columns use the named tokenizer for block selection. Default uses the byte
 
 ### o200k_base
 
-| Family | Source | dev.2 exact | dev.4 default | dev.4 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
+| Family | Source | dev.2 exact | dev.5 default | dev.5 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Elasticsearch | 255,058 | 145,301 | 145,301 | 137,139 | 46.23% | 0 | 0 | 9 |
-| Sock Shop | 360,925 | 360,925 | 273,358 | 273,358 | 24.26% | 0 | 0 | 30 |
-| Android | 292,147 | 276,366 | 257,803 | 245,558 | 15.95% | 0 | 0 | 22 |
-| Public windows | 908,130 | 782,592 | 676,462 | 656,055 | 27.76% | 0 | 0 | 61 |
+| Elasticsearch | 255,058 | 145,301 | 138,570 | 137,139 | 46.23% | 0 | 0 | 9 |
+| Sock Shop | 360,925 | 360,925 | 273,349 | 273,349 | 24.26% | 0 | 0 | 30 |
+| Android | 292,147 | 276,366 | 255,655 | 242,717 | 16.92% | 0 | 0 | 22 |
+| Public windows | 908,130 | 782,592 | 667,574 | 653,205 | 28.07% | 0 | 0 | 61 |
 | Synthetic lab | 6,138 | 5,191 | 4,504 | 4,504 | 26.62% | 1 | 0 | 6 |
 
-| Family | Resend history | Literal deltas | dev.2 deltas | dev.4 deltas | Saved vs literal | Saved vs dev.2 |
+| Family | Resend history | Literal deltas | dev.2 deltas | dev.5 deltas | Saved vs literal | Saved vs dev.2 |
 |---|---:|---:|---:|---:|---:|---:|
-| Elasticsearch | 604,606 | 256,325 | 150,086 | 150,086 | 41.45% | 0.00% |
-| Sock Shop | 954,841 | 362,605 | 362,605 | 284,915 | 21.43% | 21.43% |
-| Android | 777,255 | 293,492 | 277,807 | 261,156 | 11.02% | 5.99% |
-| Public windows | 2,336,702 | 912,422 | 790,498 | 696,157 | 23.70% | 11.93% |
+| Elasticsearch | 604,606 | 256,325 | 150,086 | 146,034 | 43.03% | 2.70% |
+| Sock Shop | 954,841 | 362,605 | 362,605 | 284,898 | 21.43% | 21.43% |
+| Android | 777,255 | 293,492 | 277,807 | 259,174 | 11.69% | 6.71% |
+| Public windows | 2,336,702 | 912,422 | 790,498 | 690,106 | 24.37% | 12.70% |
 | Synthetic lab | 15,594 | 6,973 | 6,176 | 5,827 | 16.43% | 5.65% |
 
 ### cl100k_base
 
-| Family | Source | dev.2 exact | dev.4 default | dev.4 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
+| Family | Source | dev.2 exact | dev.5 default | dev.5 exact | Savings vs source | Grew vs source | Grew vs dev.2 | Dictionary blocks |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Elasticsearch | 256,572 | 145,396 | 145,396 | 137,270 | 46.50% | 0 | 0 | 9 |
-| Sock Shop | 361,444 | 361,444 | 272,905 | 272,905 | 24.50% | 0 | 0 | 30 |
-| Android | 291,363 | 275,707 | 257,410 | 245,192 | 15.85% | 0 | 0 | 22 |
-| Public windows | 909,379 | 782,547 | 675,711 | 655,367 | 27.93% | 0 | 0 | 61 |
+| Elasticsearch | 256,572 | 145,396 | 138,808 | 137,270 | 46.50% | 0 | 0 | 9 |
+| Sock Shop | 361,444 | 361,444 | 272,895 | 272,895 | 24.50% | 0 | 0 | 30 |
+| Android | 291,363 | 275,707 | 255,296 | 242,386 | 16.81% | 0 | 0 | 22 |
+| Public windows | 909,379 | 782,547 | 666,999 | 652,551 | 28.24% | 0 | 0 | 61 |
 | Synthetic lab | 6,347 | 5,400 | 4,505 | 4,505 | 29.02% | 1 | 0 | 6 |
 
-| Family | Resend history | Literal deltas | dev.2 deltas | dev.4 deltas | Saved vs literal | Saved vs dev.2 |
+| Family | Resend history | Literal deltas | dev.2 deltas | dev.5 deltas | Saved vs literal | Saved vs dev.2 |
 |---|---:|---:|---:|---:|---:|---:|
-| Elasticsearch | 608,982 | 257,839 | 150,210 | 150,210 | 41.74% | 0.00% |
-| Sock Shop | 956,299 | 363,124 | 363,124 | 284,554 | 21.64% | 21.64% |
-| Android | 775,180 | 292,708 | 277,148 | 260,738 | 10.92% | 5.92% |
-| Public windows | 2,340,461 | 913,671 | 790,482 | 695,502 | 23.88% | 12.02% |
+| Elasticsearch | 608,982 | 257,839 | 150,210 | 146,330 | 43.25% | 2.58% |
+| Sock Shop | 956,299 | 363,124 | 363,124 | 284,537 | 21.64% | 21.64% |
+| Android | 775,180 | 292,708 | 277,148 | 258,796 | 11.59% | 6.62% |
+| Public windows | 2,340,461 | 913,671 | 790,482 | 689,663 | 24.52% | 12.75% |
 | Synthetic lab | 16,128 | 7,182 | 6,385 | 5,906 | 17.77% | 7.50% |
 
 ### Individual lab examples
 
-| Fixture | o200k input | dev.2 exact | dev.4 exact | cl100k input | dev.2 exact | dev.4 exact |
+| Fixture | o200k input | dev.2 exact | dev.5 exact | cl100k input | dev.2 exact | dev.5 exact |
 |---|---:|---:|---:|---:|---:|---:|
 | build | 96 | 35 | 35 | 96 | 35 | 35 |
 | gateway | 880 | 880 | 799 | 880 | 880 | 799 |

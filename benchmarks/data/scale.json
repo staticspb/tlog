@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.1.0-dev.4",
+  "version": "0.1.0-dev.5",
   "reference": "0.14.0",
   "numpy": "2.5.3",
   "limit": 2097152,
@@ -13,51 +13,51 @@
     "Sock Shop": {
       "files": 30,
       "source_bytes": 680133880,
-      "output_bytes": 455244880,
+      "output_bytes": 454855504,
       "lines": 2592696,
       "requests": 338,
       "sha256": "347b4cdf5c32830125819ba63389f6df3d9488efb05fde2dce8227edc0111f42",
       "tokens": {
         "o200k_base": {
           "source": 258120255,
-          "view": 191417740,
+          "view": 191336882,
           "grew": 0,
           "median": 25.5403,
           "worst": 15.3553,
-          "best": 29.4697
+          "best": 29.9464
         },
         "cl100k_base": {
           "source": 258138062,
-          "view": 190886260,
+          "view": 190805132,
           "grew": 0,
           "median": 25.7956,
           "worst": 15.6054,
-          "best": 29.6029
+          "best": 30.0739
         }
       }
     },
     "Android": {
       "files": 1012,
       "source_bytes": 1221599973,
-      "output_bytes": 1037786485,
+      "output_bytes": 1021860072,
       "lines": 9971165,
       "requests": 1427,
       "sha256": "8ba1bbf8077c3aa8e77a968dcd7ec07a9b857aa59a53452a45f462cd8a0d62a6",
       "tokens": {
         "o200k_base": {
           "source": 474956568,
-          "view": 406140921,
-          "grew": 34,
-          "median": 6.2835,
-          "worst": -3.517,
+          "view": 403415081,
+          "grew": 23,
+          "median": 7.7825,
+          "worst": -1.5544,
           "best": 76.7651
         },
         "cl100k_base": {
           "source": 474349463,
-          "view": 405816063,
-          "grew": 35,
-          "median": 6.2927,
-          "worst": -3.3721,
+          "view": 403039731,
+          "grew": 23,
+          "median": 7.7735,
+          "worst": -1.6791,
           "best": 76.513
         }
       }
@@ -65,26 +65,26 @@
     "Elasticsearch": {
       "files": 1,
       "source_bytes": 8565304619,
-      "output_bytes": 6952726886,
+      "output_bytes": 2436463291,
       "lines": 14001234,
       "requests": 4088,
       "sha256": "97630f3675bb3e75e33e757444ba46154fc619eb468a7d8739da01f0882b2c91",
       "tokens": {
         "o200k_base": {
           "source": 2645640764,
-          "view": 2322690579,
+          "view": 1146341994,
           "grew": 0,
-          "median": 12.0639,
-          "worst": 6.0046,
-          "best": 30.1146
+          "median": 58.8365,
+          "worst": 8.2229,
+          "best": 59.8681
         },
         "cl100k_base": {
           "source": 2665335845,
-          "view": 2335172213,
+          "view": 1145833064,
           "grew": 0,
-          "median": 12.2606,
-          "worst": 6.0228,
-          "best": 30.3644
+          "median": 59.2221,
+          "worst": 8.3142,
+          "best": 60.2626
         }
       }
     }

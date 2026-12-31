@@ -149,7 +149,7 @@ function scale(enc){
  '<p class="note">¹ Requests whose view exceeded the source. UTF-8 files only. No deduplication or sampling. Decimal GB.</p>')+
  section('Elasticsearch in one pass',grid(['Go library','Source bytes','View bytes','Byte savings','Median time','Sampled heap²'],[['One call to View',fmt(s.stats.input_bytes),fmt(s.stats.output_bytes),change(s.stats.input_bytes,s.stats.output_bytes),fmt(s.elapsed_ns/1e9,1)+' s',fmt(s.max_sampled_heap_object_bytes/1048576,1)+' MiB']])+
  '<p class="note">Three continuous runs including decompression and hashing. ² Highest observed Go heap object bytes, sampled every 16 MiB. Peak process memory and tokenizer time are outside this measure.</p>'),
- 'dev.4 · Scale and continuous stream')
+ 'dev.5 · Scale and continuous stream')
 }
 function go(enc){
  const labels={orders:'1,000 orders',short:'10 orders',single:'1 order',nested:'128 nested events',immediate:'1,000 immediate flushes'}
@@ -176,7 +176,7 @@ function delta(enc){
  section('Tokens across four polls',bars(rows)+note('Full resend repeats all complete raw lines. The other three paths carry normalized generation headers. Compare literal and TLOG deltas to isolate compression.'))+
  section('One new event after a long history',grid(['History','Idle p50','Append p50','Append p95','Max bytes read'],data.latency.map(r=>[fmt(r.mib)+' MiB',fmt(r.idle,2)+' ms',fmt(r.one,2)+' ms',fmt(r.tail,2)+' ms',fmt(r.read)]))+
  '<p class="note">Separate dev.3 latency test with synthetic 1 KiB history lines, 26 new bytes, 30 trials per size and a fresh CLI process per poll. This test does not measure full-log compression.</p>'),
- 'dev.4 · Public replay  /  dev.3 · Synthetic latency')
+ 'dev.5 · Public replay  /  dev.3 · Synthetic latency')
 }
 function cases(enc){
  const lab=state.filter==='lab'
@@ -188,7 +188,7 @@ function cases(enc){
  layout('Individual inputs','The CLI suite includes overlapping representations. The inspection lab is separate. Escaping terminal controls or reserved markers may increase token counts.',
  select('filter','Suite',{all:'50 CLI inputs',ci:'42 CI projects',lab:'16 lab fixtures'})+select('sort','Sort',{worst:'Lowest savings first',best:'Highest savings first'}),
  stats(card('Weighted savings',rate(a,b),fmt(a-b)+' fewer tokens'),card('Median savings',fmt((rates[Math.floor((rates.length-1)/2)]+rates[Math.floor(rates.length/2)])/2,2)+'%','Each input weighted equally'),card('Expanded inputs',grew+' / '+all.length,'View larger than original'))+
- section('Original vs token-selected view',grid(['Input','Original','View','Tokens saved','Saved'],ordered.map(([k,x,y])=>[k,fmt(x),fmt(y),fmt(x-y),change(x,y)]))),lab?'dev.4 · Synthetic lab':'dev.3 · CLI regression')
+ section('Original vs token-selected view',grid(['Input','Original','View','Tokens saved','Saved'],ordered.map(([k,x,y])=>[k,fmt(x),fmt(y),fmt(x-y),change(x,y)]))),lab?'dev.5 · Synthetic lab':'dev.3 · CLI regression')
 }
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab)))

@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased · 0.1.0-dev.4
+## Unreleased · 0.1.0-dev.5
+
+- Compare block dictionaries with short JSON tables across interleaved schemas. Include frequently repeated short phrases before numbers and skip whitespace-only aliases.
+- Reuse row storage, ordered JSON vectors and the output buffer across blocks within a View call. Scan printable ASCII in eight-byte groups with the same control and Unicode fallback.
+- Keep the archive format, cursor protocol and dictionary syntax unchanged. Generated views and token counts can differ from dev.4.
+
+## 0.1.0-dev.4
 
 - Grouped runnable examples under examples and separated benchmark tools, data, baselines and guides. Quickstart logs now live in examples/quickstart.
 - Added the complete large-log comparison, a continuous Elasticsearch run, a literal cursor baseline and offline charts.

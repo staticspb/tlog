@@ -1,6 +1,6 @@
 # Benchmark guide
 
-Choose the question first. Each suite uses a different workload. Counts from different rows below cannot be added into a single savings rate.
+Start with the [dev.4 to dev.5 comparison](guides/scale.md#what-changed-since-dev4) for the effect of changing the default selector. Each suite uses a different workload. Counts from different rows below cannot be added into a single savings rate.
 
 Open [the interactive report](index.html) in a local browser for both tokenizers, all five Go scenarios, updates and the inputs that grew. The report works offline. In a source viewer use the figures and tables below.
 
@@ -9,7 +9,7 @@ Open [the interactive report](index.html) in a local browser for both tokenizers
 | Question | Test | Inputs and baseline | Evidence in source |
 |---|---|---|---|
 | How much do large logs cost? | [Full collections](guides/scale.md) | Three complete log selections in bounded requests plus three continuous Elasticsearch runs. | [Token counts](data/scale.json) and [Go stream](data/continuous.json) |
-| Should a Go app log directly? | [Go logging](../docs/logging.md) | Five deterministic workloads. JSON, staged conversion and direct delivery with the same events. Prior handler at e170403. | [Trials](data/pipeline.json) |
+| Should a Go app log directly? | [Go logging](../docs/logging.md) | Five deterministic dev.4 workloads. JSON, staged conversion and direct delivery with the same events. Prior handler at e170403. | [Trials](data/pipeline.json) |
 | Do real logs compress? | [Public replay](guides/field.md) | 78 bounded windows across three families. Exact and byte selection. Four polls per window. | [Window counts](data/field.json) |
 | Where can output grow? | [CLI regression](guides/cli.md) | 50 inputs including 42 CI projects and overlapping AWS representations. | [Per-input counts](data/results.json) |
 | Does an append reread the history? | [File sessions](guides/cli.md) | 30 trials per condition on 1 to 1,024 MiB histories. | [Read volume and latency](data/stream.json) |
@@ -35,7 +35,7 @@ For 1,000 synthetic Go requests, the direct handler used **21,068 instead of 39,
 
 Whole-text `o200k_base` counts with token selection. 2 of 50 inputs grew. Median savings were 6.07%. The suite includes overlapping representations. See [results and limitations](guides/cli.md). No model accuracy measurements yet.
 
-Across 78 [additional public samples](guides/field.md) from Elasticsearch, Sock Shop and Android, the default saved 25.51% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 27.76% in dev.4. These samples are separate from the table above.
+Across 78 [additional public samples](guides/field.md) from Elasticsearch, Sock Shop and Android, the default saved 26.49% of o200k_base tokens. With `--tokenizer o200k_base` the savings rose from 13.82% in dev.2 to 28.07% in dev.5. These samples are separate from the table above.
 <!-- /measurements -->
 
 ## Read the comparisons

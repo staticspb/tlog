@@ -15,12 +15,25 @@ const dictCodes = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 func spans(p []byte, visit func(int, int)) {
 	comma := bytes.Count(p, []byte{','}) >= 3
 	start := 0
-	for i, b := range p {
-		if (comma && b == ',') || (!comma && b >= '0' && b <= '9') {
-			if i-start >= 12 && i-start <= 512 {
-				visit(start, i)
+	if comma {
+		for {
+			n := bytes.IndexByte(p[start:], ',')
+			if n < 0 {
+				break
 			}
-			start = i + 1
+			if n >= 12 && n <= 512 {
+				visit(start, start+n)
+			}
+			start += n + 1
+		}
+	} else {
+		for i, b := range p {
+			if b >= '0' && b <= '9' {
+				if i-start >= 7 && i-start <= 512 {
+					visit(start, i)
+				}
+				start = i + 1
+			}
 		}
 	}
 	if len(p)-start >= 12 && len(p)-start <= 512 {
@@ -53,7 +66,7 @@ func dictBlock(rows []record, first int64) []byte {
 	}
 	var best []*sequence
 	for _, v := range codes {
-		if v.count < 2 {
+		if v.count < 2 || (len(v.data) < 12 && v.count < 5) || strings.TrimSpace(v.data) == "" {
 			continue
 		}
 		v.savings = (len(v.data)-2)*v.count - (len(strconv.Quote(v.data)) + 4)

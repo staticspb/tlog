@@ -514,23 +514,23 @@
           "source": 9980,
           "previous": 6628,
           "selected": 5069,
-          "default": 6628,
+          "default": 5069,
           "dictionaries": 1,
           "resend": 26102,
           "prior_delta": 6888,
           "literal_delta": 10036,
-          "delta": 6888
+          "delta": 5588
         },
         "cl100k_base": {
           "source": 10060,
           "previous": 6644,
           "selected": 5087,
-          "default": 6644,
+          "default": 5087,
           "dictionaries": 1,
           "resend": 26300,
           "prior_delta": 6907,
           "literal_delta": 10116,
-          "delta": 6907
+          "delta": 5612
         }
       }
     },
@@ -545,23 +545,23 @@
           "source": 9718,
           "previous": 4314,
           "selected": 4090,
-          "default": 4314,
+          "default": 4090,
           "dictionaries": 1,
           "resend": 25641,
           "prior_delta": 4457,
           "literal_delta": 9774,
-          "delta": 4457
+          "delta": 4498
         },
         "cl100k_base": {
           "source": 9801,
           "previous": 4320,
           "selected": 4100,
-          "default": 4320,
+          "default": 4100,
           "dictionaries": 1,
           "resend": 25854,
           "prior_delta": 4458,
           "literal_delta": 9857,
-          "delta": 4458
+          "delta": 4511
         }
       }
     },
@@ -607,23 +607,23 @@
           "source": 9956,
           "previous": 5992,
           "selected": 4670,
-          "default": 5992,
+          "default": 4670,
           "dictionaries": 1,
           "resend": 26255,
           "prior_delta": 6346,
           "literal_delta": 10012,
-          "delta": 6346
+          "delta": 5167
         },
         "cl100k_base": {
           "source": 10034,
           "previous": 5986,
           "selected": 4680,
-          "default": 5986,
+          "default": 4680,
           "dictionaries": 1,
           "resend": 26458,
           "prior_delta": 6344,
           "literal_delta": 10090,
-          "delta": 6344
+          "delta": 5182
         }
       }
     },
@@ -638,23 +638,23 @@
           "source": 9788,
           "previous": 5037,
           "selected": 4500,
-          "default": 5037,
+          "default": 4500,
           "dictionaries": 1,
           "resend": 25580,
           "prior_delta": 5356,
           "literal_delta": 9844,
-          "delta": 5356
+          "delta": 4877
         },
         "cl100k_base": {
           "source": 9865,
           "previous": 5050,
           "selected": 4517,
-          "default": 5050,
+          "default": 4517,
           "dictionaries": 1,
           "resend": 25788,
           "prior_delta": 5371,
           "literal_delta": 9921,
-          "delta": 5371
+          "delta": 4898
         }
       }
     },
@@ -669,23 +669,23 @@
           "source": 9910,
           "previous": 4223,
           "selected": 4223,
-          "default": 4223,
+          "default": 4251,
           "dictionaries": 0,
           "resend": 26059,
           "prior_delta": 4526,
           "literal_delta": 9966,
-          "delta": 4526
+          "delta": 4634
         },
         "cl100k_base": {
           "source": 9993,
           "previous": 4196,
           "selected": 4196,
-          "default": 4196,
+          "default": 4259,
           "dictionaries": 0,
           "resend": 26280,
           "prior_delta": 4501,
           "literal_delta": 10049,
-          "delta": 4501
+          "delta": 4645
         }
       }
     },
@@ -700,23 +700,23 @@
           "source": 8840,
           "previous": 4207,
           "selected": 4207,
-          "default": 4207,
+          "default": 4219,
           "dictionaries": 0,
           "resend": 23129,
           "prior_delta": 4364,
           "literal_delta": 8896,
-          "delta": 4364
+          "delta": 4574
         },
         "cl100k_base": {
           "source": 8907,
           "previous": 4220,
           "selected": 4220,
-          "default": 4220,
+          "default": 4240,
           "dictionaries": 0,
           "resend": 23315,
           "prior_delta": 4378,
           "literal_delta": 8963,
-          "delta": 4378
+          "delta": 4598
         }
       }
     },
@@ -762,23 +762,23 @@
           "source": 9932,
           "previous": 5250,
           "selected": 4577,
-          "default": 5250,
+          "default": 4577,
           "dictionaries": 1,
           "resend": 25912,
           "prior_delta": 5586,
           "literal_delta": 9988,
-          "delta": 5586
+          "delta": 5063
         },
         "cl100k_base": {
           "source": 10012,
           "previous": 5262,
           "selected": 4599,
-          "default": 5262,
+          "default": 4599,
           "dictionaries": 1,
           "resend": 26111,
           "prior_delta": 5601,
           "literal_delta": 10068,
-          "delta": 5601
+          "delta": 5088
         }
       }
     },
@@ -793,23 +793,23 @@
           "source": 10002,
           "previous": 4922,
           "selected": 4764,
-          "default": 4922,
+          "default": 4764,
           "dictionaries": 1,
           "resend": 26501,
           "prior_delta": 5092,
           "literal_delta": 10058,
-          "delta": 5092
+          "delta": 5138
         },
         "cl100k_base": {
           "source": 10076,
           "previous": 4928,
           "selected": 4783,
-          "default": 4928,
+          "default": 4783,
           "dictionaries": 1,
           "resend": 26716,
           "prior_delta": 5102,
           "literal_delta": 10132,
-          "delta": 5102
+          "delta": 5159
         }
       }
     },
@@ -855,23 +855,23 @@
           "source": 9728,
           "previous": 4545,
           "selected": 4169,
-          "default": 4545,
+          "default": 4169,
           "dictionaries": 1,
           "resend": 25661,
           "prior_delta": 4688,
           "literal_delta": 9784,
-          "delta": 4688
+          "delta": 4577
         },
         "cl100k_base": {
           "source": 9816,
           "previous": 4559,
           "selected": 4184,
-          "default": 4559,
+          "default": 4184,
           "dictionaries": 1,
           "resend": 25892,
           "prior_delta": 4697,
           "literal_delta": 9872,
-          "delta": 4697
+          "delta": 4595
         }
       }
     },
@@ -886,23 +886,23 @@
           "source": 9493,
           "previous": 4291,
           "selected": 4291,
-          "default": 4291,
+          "default": 4404,
           "dictionaries": 0,
           "resend": 24768,
           "prior_delta": 4448,
           "literal_delta": 9549,
-          "delta": 4448
+          "delta": 4904
         },
         "cl100k_base": {
           "source": 9551,
           "previous": 4265,
           "selected": 4265,
-          "default": 4265,
+          "default": 4410,
           "dictionaries": 0,
           "resend": 24921,
           "prior_delta": 4423,
           "literal_delta": 9607,
-          "delta": 4423
+          "delta": 4912
         }
       }
     },
@@ -917,23 +917,23 @@
           "source": 9890,
           "previous": 4831,
           "selected": 4220,
-          "default": 4831,
+          "default": 4220,
           "dictionaries": 1,
           "resend": 25947,
           "prior_delta": 4922,
           "literal_delta": 9946,
-          "delta": 4922
+          "delta": 4652
         },
         "cl100k_base": {
           "source": 9963,
           "previous": 4834,
           "selected": 4233,
-          "default": 4834,
+          "default": 4233,
           "dictionaries": 1,
           "resend": 26137,
           "prior_delta": 4937,
           "literal_delta": 10019,
-          "delta": 4937
+          "delta": 4667
         }
       }
     },
@@ -948,23 +948,23 @@
           "source": 9493,
           "previous": 3341,
           "selected": 3341,
-          "default": 3341,
+          "default": 4048,
           "dictionaries": 0,
           "resend": 25185,
           "prior_delta": 3663,
           "literal_delta": 9549,
-          "delta": 3663
+          "delta": 4467
         },
         "cl100k_base": {
           "source": 9569,
           "previous": 3328,
           "selected": 3328,
-          "default": 3328,
+          "default": 4055,
           "dictionaries": 0,
           "resend": 25392,
           "prior_delta": 3651,
           "literal_delta": 9625,
-          "delta": 3651
+          "delta": 4477
         }
       }
     },
@@ -1041,23 +1041,23 @@
           "source": 9671,
           "previous": 3880,
           "selected": 3880,
-          "default": 3880,
+          "default": 4062,
           "dictionaries": 0,
           "resend": 25530,
           "prior_delta": 4202,
           "literal_delta": 9727,
-          "delta": 4202
+          "delta": 4463
         },
         "cl100k_base": {
           "source": 9752,
           "previous": 3875,
           "selected": 3875,
-          "default": 3875,
+          "default": 4072,
           "dictionaries": 0,
           "resend": 25747,
           "prior_delta": 4198,
           "literal_delta": 9808,
-          "delta": 4198
+          "delta": 4476
         }
       }
     },
@@ -1134,23 +1134,23 @@
           "source": 10028,
           "previous": 7708,
           "selected": 5006,
-          "default": 7708,
+          "default": 5006,
           "dictionaries": 1,
           "resend": 26398,
           "prior_delta": 7764,
           "literal_delta": 10084,
-          "delta": 7764
+          "delta": 5635
         },
         "cl100k_base": {
           "source": 10105,
           "previous": 7742,
           "selected": 5016,
-          "default": 7742,
+          "default": 5016,
           "dictionaries": 1,
           "resend": 26600,
           "prior_delta": 7798,
           "literal_delta": 10161,
-          "delta": 7798
+          "delta": 5654
         }
       }
     },
@@ -1196,23 +1196,23 @@
           "source": 9421,
           "previous": 3459,
           "selected": 3459,
-          "default": 3459,
+          "default": 3848,
           "dictionaries": 0,
           "resend": 24942,
           "prior_delta": 3769,
           "literal_delta": 9477,
-          "delta": 3769
+          "delta": 3782
         },
         "cl100k_base": {
           "source": 9485,
           "previous": 3470,
           "selected": 3470,
-          "default": 3470,
+          "default": 3856,
           "dictionaries": 0,
           "resend": 25117,
           "prior_delta": 3781,
           "literal_delta": 9541,
-          "delta": 3781
+          "delta": 3793
         }
       }
     },
@@ -1474,24 +1474,24 @@
         "o200k_base": {
           "source": 11151,
           "previous": 11151,
-          "selected": 8405,
-          "default": 8405,
+          "selected": 8396,
+          "default": 8396,
           "dictionaries": 1,
           "resend": 29559,
           "prior_delta": 11207,
           "literal_delta": 11207,
-          "delta": 9100
+          "delta": 9083
         },
         "cl100k_base": {
           "source": 11214,
           "previous": 11214,
-          "selected": 8407,
-          "default": 8407,
+          "selected": 8397,
+          "default": 8397,
           "dictionaries": 1,
           "resend": 29711,
           "prior_delta": 11270,
           "literal_delta": 11270,
-          "delta": 9109
+          "delta": 9092
         }
       }
     },
@@ -2187,7 +2187,7 @@
         "o200k_base": {
           "source": 11339,
           "previous": 9771,
-          "selected": 9443,
+          "selected": 9228,
           "default": 9771,
           "dictionaries": 1,
           "resend": 29313,
@@ -2198,7 +2198,7 @@
         "cl100k_base": {
           "source": 11396,
           "previous": 9824,
-          "selected": 9480,
+          "selected": 9267,
           "default": 9824,
           "dictionaries": 1,
           "resend": 29448,
@@ -2218,24 +2218,24 @@
         "o200k_base": {
           "source": 16217,
           "previous": 16217,
-          "selected": 16192,
-          "default": 16192,
+          "selected": 15840,
+          "default": 15840,
           "dictionaries": 1,
           "resend": 43495,
           "prior_delta": 16273,
           "literal_delta": 16273,
-          "delta": 16248
+          "delta": 15913
         },
         "cl100k_base": {
           "source": 16215,
           "previous": 16215,
-          "selected": 16190,
-          "default": 16190,
+          "selected": 15838,
+          "default": 15838,
           "dictionaries": 1,
           "resend": 43487,
           "prior_delta": 16271,
           "literal_delta": 16271,
-          "delta": 16246
+          "delta": 15911
         }
       }
     },
@@ -2249,24 +2249,24 @@
         "o200k_base": {
           "source": 15630,
           "previous": 15630,
-          "selected": 15571,
-          "default": 15571,
+          "selected": 15209,
+          "default": 15209,
           "dictionaries": 1,
           "resend": 41831,
           "prior_delta": 15686,
           "literal_delta": 15686,
-          "delta": 15627
+          "delta": 15282
         },
         "cl100k_base": {
           "source": 15628,
           "previous": 15628,
-          "selected": 15569,
-          "default": 15569,
+          "selected": 15207,
+          "default": 15207,
           "dictionaries": 1,
           "resend": 41827,
           "prior_delta": 15684,
           "literal_delta": 15684,
-          "delta": 15625
+          "delta": 15280
         }
       }
     },
@@ -2280,24 +2280,24 @@
         "o200k_base": {
           "source": 10095,
           "previous": 10095,
-          "selected": 8519,
-          "default": 8519,
+          "selected": 8412,
+          "default": 8412,
           "dictionaries": 1,
           "resend": 26836,
           "prior_delta": 10151,
           "literal_delta": 10151,
-          "delta": 8832
+          "delta": 8714
         },
         "cl100k_base": {
           "source": 10137,
           "previous": 10137,
-          "selected": 8538,
-          "default": 8538,
+          "selected": 8431,
+          "default": 8431,
           "dictionaries": 1,
           "resend": 26960,
           "prior_delta": 10193,
           "literal_delta": 10193,
-          "delta": 8849
+          "delta": 8736
         }
       }
     },
@@ -2311,24 +2311,24 @@
         "o200k_base": {
           "source": 13637,
           "previous": 13637,
-          "selected": 11715,
-          "default": 11715,
+          "selected": 11620,
+          "default": 11620,
           "dictionaries": 1,
           "resend": 36405,
           "prior_delta": 13693,
           "literal_delta": 13693,
-          "delta": 12224
+          "delta": 12128
         },
         "cl100k_base": {
           "source": 13558,
           "previous": 13558,
-          "selected": 11687,
-          "default": 11687,
+          "selected": 11589,
+          "default": 11589,
           "dictionaries": 1,
           "resend": 36229,
           "prior_delta": 13614,
           "literal_delta": 13614,
-          "delta": 12189
+          "delta": 12091
         }
       }
     },
@@ -2342,7 +2342,7 @@
         "o200k_base": {
           "source": 12053,
           "previous": 10836,
-          "selected": 9209,
+          "selected": 9024,
           "default": 10836,
           "dictionaries": 1,
           "resend": 31129,
@@ -2353,7 +2353,7 @@
         "cl100k_base": {
           "source": 12091,
           "previous": 10870,
-          "selected": 9221,
+          "selected": 9035,
           "default": 10870,
           "dictionaries": 1,
           "resend": 31255,
@@ -2435,7 +2435,7 @@
         "o200k_base": {
           "source": 9107,
           "previous": 7468,
-          "selected": 5436,
+          "selected": 5421,
           "default": 7468,
           "dictionaries": 1,
           "resend": 24114,
@@ -2446,7 +2446,7 @@
         "cl100k_base": {
           "source": 8937,
           "previous": 7376,
-          "selected": 5436,
+          "selected": 5421,
           "default": 7376,
           "dictionaries": 1,
           "resend": 23693,
@@ -2466,7 +2466,7 @@
         "o200k_base": {
           "source": 9596,
           "previous": 8126,
-          "selected": 6482,
+          "selected": 6469,
           "default": 8126,
           "dictionaries": 1,
           "resend": 26137,
@@ -2477,7 +2477,7 @@
         "cl100k_base": {
           "source": 9514,
           "previous": 8099,
-          "selected": 6490,
+          "selected": 6477,
           "default": 8099,
           "dictionaries": 1,
           "resend": 25950,
@@ -2497,24 +2497,24 @@
         "o200k_base": {
           "source": 13733,
           "previous": 13733,
-          "selected": 11819,
-          "default": 11819,
+          "selected": 11478,
+          "default": 11478,
           "dictionaries": 1,
           "resend": 36980,
           "prior_delta": 13789,
           "literal_delta": 13789,
-          "delta": 12001
+          "delta": 11682
         },
         "cl100k_base": {
           "source": 13734,
           "previous": 13734,
-          "selected": 11805,
-          "default": 11805,
+          "selected": 11463,
+          "default": 11463,
           "dictionaries": 1,
           "resend": 37003,
           "prior_delta": 13790,
           "literal_delta": 13790,
-          "delta": 11985
+          "delta": 11666
         }
       }
     },
@@ -2528,24 +2528,24 @@
         "o200k_base": {
           "source": 11143,
           "previous": 11143,
-          "selected": 9466,
-          "default": 9466,
+          "selected": 9380,
+          "default": 9380,
           "dictionaries": 1,
           "resend": 29483,
           "prior_delta": 11199,
           "literal_delta": 11199,
-          "delta": 9662
+          "delta": 9601
         },
         "cl100k_base": {
           "source": 11108,
           "previous": 11108,
-          "selected": 9428,
-          "default": 9428,
+          "selected": 9382,
+          "default": 9382,
           "dictionaries": 1,
           "resend": 29406,
           "prior_delta": 11164,
           "literal_delta": 11164,
-          "delta": 9622
+          "delta": 9597
         }
       }
     },
@@ -2590,7 +2590,7 @@
         "o200k_base": {
           "source": 9576,
           "previous": 8953,
-          "selected": 7262,
+          "selected": 7217,
           "default": 8953,
           "dictionaries": 1,
           "resend": 24629,
@@ -2601,7 +2601,7 @@
         "cl100k_base": {
           "source": 9650,
           "previous": 9032,
-          "selected": 7307,
+          "selected": 7262,
           "default": 9032,
           "dictionaries": 1,
           "resend": 24793,
@@ -2714,24 +2714,24 @@
         "o200k_base": {
           "source": 13978,
           "previous": 13978,
-          "selected": 12055,
-          "default": 12055,
+          "selected": 11866,
+          "default": 11866,
           "dictionaries": 1,
           "resend": 37310,
           "prior_delta": 14034,
           "literal_delta": 14034,
-          "delta": 12482
+          "delta": 12333
         },
         "cl100k_base": {
           "source": 13915,
           "previous": 13915,
-          "selected": 12036,
-          "default": 12036,
+          "selected": 11845,
+          "default": 11845,
           "dictionaries": 1,
           "resend": 37132,
           "prior_delta": 13971,
           "literal_delta": 13971,
-          "delta": 12454
+          "delta": 12306
         }
       }
     },
@@ -2776,24 +2776,24 @@
         "o200k_base": {
           "source": 10860,
           "previous": 10860,
-          "selected": 8943,
-          "default": 8943,
+          "selected": 8791,
+          "default": 8791,
           "dictionaries": 1,
           "resend": 29539,
           "prior_delta": 10916,
           "literal_delta": 10916,
-          "delta": 9096
+          "delta": 8988
         },
         "cl100k_base": {
           "source": 10885,
           "previous": 10885,
-          "selected": 8947,
-          "default": 8947,
+          "selected": 8795,
+          "default": 8795,
           "dictionaries": 1,
           "resend": 29588,
           "prior_delta": 10941,
           "literal_delta": 10941,
-          "delta": 9100
+          "delta": 8992
         }
       }
     },
@@ -2807,24 +2807,24 @@
         "o200k_base": {
           "source": 12448,
           "previous": 12448,
-          "selected": 8431,
-          "default": 8431,
+          "selected": 7966,
+          "default": 7966,
           "dictionaries": 2,
           "resend": 33218,
           "prior_delta": 12505,
           "literal_delta": 12505,
-          "delta": 8480
+          "delta": 8015
         },
         "cl100k_base": {
           "source": 12306,
           "previous": 12306,
-          "selected": 8417,
-          "default": 8417,
+          "selected": 7952,
+          "default": 7952,
           "dictionaries": 2,
           "resend": 32834,
           "prior_delta": 12363,
           "literal_delta": 12363,
-          "delta": 8466
+          "delta": 8001
         }
       }
     },
@@ -2869,24 +2869,24 @@
         "o200k_base": {
           "source": 13130,
           "previous": 13130,
-          "selected": 12110,
-          "default": 12110,
+          "selected": 12111,
+          "default": 12111,
           "dictionaries": 1,
           "resend": 34330,
           "prior_delta": 13186,
           "literal_delta": 13186,
-          "delta": 12381
+          "delta": 12395
         },
         "cl100k_base": {
           "source": 13147,
           "previous": 13147,
-          "selected": 12107,
-          "default": 12107,
+          "selected": 12108,
+          "default": 12108,
           "dictionaries": 1,
           "resend": 34352,
           "prior_delta": 13203,
           "literal_delta": 13203,
-          "delta": 12378
+          "delta": 12392
         }
       }
     },
@@ -2900,7 +2900,7 @@
         "o200k_base": {
           "source": 12168,
           "previous": 11086,
-          "selected": 9845,
+          "selected": 9625,
           "default": 11086,
           "dictionaries": 1,
           "resend": 32364,
@@ -2911,7 +2911,7 @@
         "cl100k_base": {
           "source": 12177,
           "previous": 11099,
-          "selected": 9834,
+          "selected": 9614,
           "default": 11099,
           "dictionaries": 1,
           "resend": 32302,
@@ -2923,5 +2923,5 @@
     }
   ],
   "previous": "0.1.0-dev.2",
-  "current": "0.1.0-dev.4"
+  "current": "0.1.0-dev.5"
 }

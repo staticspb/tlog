@@ -27,7 +27,7 @@ def scale():
                   max_sampled_heap_object_bytes=max(t["max_sampled_heap_object_bytes"] for t in trials))
     groups = report["groups"]
     if (report["schema"] != 1 or report["archives"] != FILES or set(groups) != set(SOURCES)
-            or report["limit"] != LIMIT or report["version"] != "0.1.0-dev.4"):
+            or report["limit"] != LIMIT or report["version"] != "0.1.0-dev.5"):
         raise ValueError("unexpected scale inputs")
     rows = []
     for name in ("Elasticsearch", "Android", "Sock Shop"):
@@ -118,7 +118,7 @@ def volume_chart(rows):
     a,b,n = token_totals(rows)
     size = sum(r["source_bytes"] for r in rows)
     count = sum(r["requests"] for r in rows)
-    title = f"{(a-b)/1e6:,.1f} million fewer tokens"
+    title = (f"{(a-b)/1e9:.2f} billion fewer tokens" if a-b >= 1e9 else f"{(a-b)/1e6:,.1f} million fewer tokens")
     p = [text(32,36,"TLOG  /  LARGE LOGS  ·  o200k_base",16,MUTED,600),
          text(32,87,title,39,INK,700),
          text(1008,82,savings(a,b)+" saved",28,TEAL,700,True),
