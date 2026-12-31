@@ -15,7 +15,7 @@ On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illus
 
 ## Input cost by log volume
 
-![Estimated input savings from 0 to 600 MB for Elasticsearch, Sock Shop and Android](benchmarks/charts/cost.svg)
+![Estimated savings to 600 MB for Elasticsearch (circles), Sock Shop (squares) and Android (diamonds)](benchmarks/charts/cost.svg)
 
 The chart compares the first 600 MB of each collection. The full benchmark above counts all 5,853 chunks with `o200k_base`. Elasticsearch accounts for most of the savings. 23 chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)
 

@@ -130,7 +130,7 @@ if __name__ == "__main__":
         f"from **\\{charts.input_cost(a)}** to **\\{charts.input_cost(b)}** "
         f"for a saving of **\\{charts.input_cost(a-b)}**.\n\n"
         "## Input cost by log volume\n\n"
-        "![Estimated input savings from 0 to 600 MB for Elasticsearch, Sock Shop and Android]"
+        "![Estimated savings to 600 MB for Elasticsearch (circles), Sock Shop (squares) and Android (diamonds)]"
         "(benchmarks/charts/cost.svg)\n\n"
         f"The chart compares the first 600 MB of each collection. "
         f"The full benchmark above counts all {sum(r['requests'] for r in rows):,} chunks "

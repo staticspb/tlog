@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 378" width="1040" height="378" role="img" aria-labelledby="speed-title speed-description" font-family="Segoe UI, Arial, sans-serif">
 <title id="speed-title">211.9 MiB/s</title><desc id="speed-description">Throughput from zero to the fastest trial. Teal marks the median run.</desc>
-<rect x="0" y="0" width="1040.00" height="378" rx="16" fill="#f3f6fa"/>
-<rect x="0" y="0" width="1040.00" height="116" rx="14" fill="#122941"/>
-<rect x="0" y="90" width="1040.00" height="26" rx="0" fill="#122941"/>
+<rect x="0" y="0" width="1040.00" height="378" rx="16" fill="#F0F8F6"/>
+<rect x="0" y="0" width="1040.00" height="116" rx="14" fill="#102940"/>
+<rect x="0" y="90" width="1040.00" height="26" rx="0" fill="#102940"/>
 <text x="32" y="36" fill="#a6c6dc" font-size="16" font-weight="650" text-anchor="start">MEDIAN THROUGHPUT</text>
-<text x="32" y="88" fill="#6ce0c7" font-size="41" font-weight="700" text-anchor="start">211.9 MiB/s</text>
+<text x="32" y="88" fill="#4AE3BB" font-size="41" font-weight="700" text-anchor="start">211.9 MiB/s</text>
 <text x="1006" y="45" fill="#ffffff" font-size="23" font-weight="600" text-anchor="end">Elasticsearch   /   8.57 GB</text>
 <text x="1006" y="84" fill="#c2d8e9" font-size="21" font-weight="500" text-anchor="end">14,001,234 lines    ·    38.54 s median</text>
-<text x="34" y="155" fill="#50667c" font-size="17" font-weight="600" text-anchor="start">Run</text>
-<text x="138" y="155" fill="#50667c" font-size="17" font-weight="600" text-anchor="start">Throughput</text>
-<text x="1000" y="155" fill="#50667c" font-size="17" font-weight="600" text-anchor="end">Elapsed</text>
-<text x="35" y="198" fill="#122941" font-size="20" font-weight="600" text-anchor="start">01</text>
-<rect x="138" y="177" width="562.00" height="25" rx="5" fill="#dfe7ef"/>
-<rect x="138" y="177" width="562.00" height="25" rx="5" fill="#526f99"/>
-<text x="857" y="198" fill="#526f99" font-size="21" font-weight="650" text-anchor="end">217.5 MiB/s</text>
-<text x="1000" y="198" fill="#122941" font-size="21" font-weight="600" text-anchor="end">37.56 s</text>
-<text x="35" y="247" fill="#122941" font-size="20" font-weight="600" text-anchor="start">02</text>
-<rect x="138" y="226" width="562.00" height="25" rx="5" fill="#dfe7ef"/>
-<rect x="138" y="226" width="547.72" height="25" rx="5" fill="#007c70"/>
-<text x="857" y="247" fill="#007c70" font-size="21" font-weight="650" text-anchor="end">211.9 MiB/s</text>
-<text x="1000" y="247" fill="#122941" font-size="21" font-weight="600" text-anchor="end">38.54 s</text>
-<text x="35" y="296" fill="#122941" font-size="20" font-weight="600" text-anchor="start">03</text>
-<rect x="138" y="275" width="562.00" height="25" rx="5" fill="#dfe7ef"/>
-<rect x="138" y="275" width="507.39" height="25" rx="5" fill="#526f99"/>
-<text x="857" y="296" fill="#526f99" font-size="21" font-weight="650" text-anchor="end">196.3 MiB/s</text>
-<text x="1000" y="296" fill="#122941" font-size="21" font-weight="600" text-anchor="end">41.61 s</text>
-<text x="34" y="349" fill="#50667c" font-size="18" font-weight="500" text-anchor="start">One continuous Go call per run    /    Windows x64    /    Intel Core i5-13600KF    /    Go 1.27</text>
+<text x="34" y="155" fill="#49636A" font-size="17" font-weight="600" text-anchor="start">Run</text>
+<text x="138" y="155" fill="#49636A" font-size="17" font-weight="600" text-anchor="start">Throughput</text>
+<text x="1000" y="155" fill="#49636A" font-size="17" font-weight="600" text-anchor="end">Elapsed</text>
+<text x="35" y="198" fill="#102940" font-size="20" font-weight="600" text-anchor="start">01</text>
+<rect x="138" y="177" width="562.00" height="25" rx="5" fill="#D5E6E2"/>
+<rect x="138" y="177" width="562.00" height="25" rx="5" fill="#425D73"/>
+<text x="857" y="198" fill="#425D73" font-size="21" font-weight="650" text-anchor="end">217.5 MiB/s</text>
+<text x="1000" y="198" fill="#102940" font-size="21" font-weight="600" text-anchor="end">37.56 s</text>
+<text x="35" y="247" fill="#102940" font-size="20" font-weight="600" text-anchor="start">02</text>
+<rect x="138" y="226" width="562.00" height="25" rx="5" fill="#D5E6E2"/>
+<rect x="138" y="226" width="547.72" height="25" rx="5" fill="#008675"/>
+<text x="857" y="247" fill="#00695D" font-size="21" font-weight="650" text-anchor="end">211.9 MiB/s</text>
+<text x="1000" y="247" fill="#102940" font-size="21" font-weight="600" text-anchor="end">38.54 s</text>
+<text x="35" y="296" fill="#102940" font-size="20" font-weight="600" text-anchor="start">03</text>
+<rect x="138" y="275" width="562.00" height="25" rx="5" fill="#D5E6E2"/>
+<rect x="138" y="275" width="507.39" height="25" rx="5" fill="#425D73"/>
+<text x="857" y="296" fill="#425D73" font-size="21" font-weight="650" text-anchor="end">196.3 MiB/s</text>
+<text x="1000" y="296" fill="#102940" font-size="21" font-weight="600" text-anchor="end">41.61 s</text>
+<text x="34" y="349" fill="#49636A" font-size="18" font-weight="500" text-anchor="start">One continuous Go call per run    /    Windows x64    /    Intel Core i5-13600KF    /    Go 1.27</text>
 </svg>

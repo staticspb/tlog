@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 328" width="1040" height="328" role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, sans-serif">
 <title id="title">1,000 Go requests</title><desc id="description">Lower is better on both axes. Direct and staged produce the same output.</desc>
-<rect x="0" y="0" width="1040.00" height="328" rx="16" fill="#f3f6fa"/>
-<text x="32" y="49" fill="#122941" font-size="30" font-weight="700" text-anchor="start">1,000 Go requests</text>
-<text x="1008" y="46" fill="#50667c" font-size="16" font-weight="500" text-anchor="end">12 trials     /     Windows x64     /     Go 1.27</text>
-<text x="228" y="95" fill="#50667c" font-size="18" font-weight="600" text-anchor="start">Payload · o200k_base tokens</text>
-<text x="644" y="95" fill="#50667c" font-size="18" font-weight="600" text-anchor="start">Median time · ns per event</text>
-<text x="32" y="143" fill="#122941" font-size="20" font-weight="600" text-anchor="start">Plain JSON</text>
-<rect x="228" y="125" width="273.00" height="21" rx="3" fill="#526f99"/>
-<text x="591" y="143" fill="#122941" font-size="19" font-weight="600" text-anchor="end">39,999</text>
-<rect x="644" y="125" width="59.22" height="21" rx="3" fill="#526f99"/>
-<text x="1008" y="143" fill="#122941" font-size="19" font-weight="600" text-anchor="end">262.7</text>
-<text x="32" y="196" fill="#122941" font-size="20" font-weight="600" text-anchor="start">JSON + TLOG</text>
-<rect x="228" y="178" width="143.79" height="21" rx="3" fill="#526f99"/>
-<text x="591" y="196" fill="#122941" font-size="19" font-weight="600" text-anchor="end">21,068</text>
-<rect x="644" y="178" width="268.00" height="21" rx="3" fill="#526f99"/>
-<text x="1008" y="196" fill="#122941" font-size="19" font-weight="600" text-anchor="end">1,188.9</text>
-<text x="32" y="249" fill="#122941" font-size="20" font-weight="600" text-anchor="start">Direct TLOG</text>
-<rect x="228" y="231" width="143.79" height="21" rx="3" fill="#007c70"/>
-<text x="591" y="249" fill="#122941" font-size="19" font-weight="600" text-anchor="end">21,068</text>
-<rect x="644" y="231" width="84.18" height="21" rx="3" fill="#007c70"/>
-<text x="1008" y="249" fill="#122941" font-size="19" font-weight="600" text-anchor="end">373.5</text>
-<text x="32" y="300" fill="#50667c" font-size="18" font-weight="400" text-anchor="start">Same events and complete delivery. An immediate flush after every event saved zero tokens.</text>
+<rect x="0" y="0" width="1040.00" height="328" rx="16" fill="#F0F8F6"/>
+<text x="32" y="49" fill="#102940" font-size="30" font-weight="700" text-anchor="start">1,000 Go requests</text>
+<text x="1008" y="46" fill="#49636A" font-size="16" font-weight="500" text-anchor="end">12 trials     /     Windows x64     /     Go 1.27</text>
+<text x="228" y="95" fill="#49636A" font-size="18" font-weight="600" text-anchor="start">Payload · o200k_base tokens</text>
+<text x="644" y="95" fill="#49636A" font-size="18" font-weight="600" text-anchor="start">Median time · ns per event</text>
+<text x="32" y="143" fill="#102940" font-size="20" font-weight="600" text-anchor="start">Plain JSON</text>
+<rect x="228" y="125" width="273.00" height="21" rx="3" fill="#425D73"/>
+<text x="591" y="143" fill="#102940" font-size="19" font-weight="600" text-anchor="end">39,999</text>
+<rect x="644" y="125" width="59.22" height="21" rx="3" fill="#425D73"/>
+<text x="1008" y="143" fill="#102940" font-size="19" font-weight="600" text-anchor="end">262.7</text>
+<text x="32" y="196" fill="#102940" font-size="20" font-weight="600" text-anchor="start">JSON + TLOG</text>
+<rect x="228" y="178" width="143.79" height="21" rx="3" fill="#425D73"/>
+<text x="591" y="196" fill="#102940" font-size="19" font-weight="600" text-anchor="end">21,068</text>
+<rect x="644" y="178" width="268.00" height="21" rx="3" fill="#425D73"/>
+<text x="1008" y="196" fill="#102940" font-size="19" font-weight="600" text-anchor="end">1,188.9</text>
+<text x="32" y="249" fill="#102940" font-size="20" font-weight="600" text-anchor="start">Direct TLOG</text>
+<rect x="228" y="231" width="143.79" height="21" rx="3" fill="#008675"/>
+<text x="591" y="249" fill="#102940" font-size="19" font-weight="600" text-anchor="end">21,068</text>
+<rect x="644" y="231" width="84.18" height="21" rx="3" fill="#008675"/>
+<text x="1008" y="249" fill="#102940" font-size="19" font-weight="600" text-anchor="end">373.5</text>
+<text x="32" y="300" fill="#49636A" font-size="18" font-weight="400" text-anchor="start">Same events and complete delivery. An immediate flush after every event saved zero tokens.</text>
 </svg>
