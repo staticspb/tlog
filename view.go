@@ -27,13 +27,17 @@ type Options struct {
 }
 
 type Stats struct {
-	Lines   int64 `json:"lines"`
-	In      int64 `json:"input_bytes"`
-	Out     int64 `json:"output_bytes"`
-	Raw     int64 `json:"literal_lines"`
-	Escaped int64 `json:"escaped_lines"`
-	Runs    int64 `json:"runs"`
-	Tables  int64 `json:"tables"`
+	Lines    int64 `json:"lines"`
+	In       int64 `json:"input_bytes"`
+	Out      int64 `json:"output_bytes"`
+	Raw      int64 `json:"literal_lines"`
+	Escaped  int64 `json:"escaped_lines"`
+	Runs     int64 `json:"runs"`
+	Tables   int64 `json:"tables"`
+	Factored int64 `json:"fixed_tables"`
+	Controls int64 `json:"control_tables"`
+	Prefixes int64 `json:"prefixes"`
+	Cycles   int64 `json:"cycles"`
 }
 
 func (s *Stats) Add(t Stats) {
@@ -44,6 +48,10 @@ func (s *Stats) Add(t Stats) {
 	s.Escaped += t.Escaped
 	s.Runs += t.Runs
 	s.Tables += t.Tables
+	s.Factored += t.Factored
+	s.Controls += t.Controls
+	s.Prefixes += t.Prefixes
+	s.Cycles += t.Cycles
 }
 
 var ErrStrategy = errors.New("strategy must be auto, raw, runs or rows")
@@ -153,6 +161,7 @@ func safe(p []byte) bool {
 }
 
 type record struct {
+	native                     bool
 	raw, literal, keys, values []byte
 	escaped                    bool
 }
@@ -190,6 +199,13 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 			base.Write(r.literal)
 		}
 	}
+	auto := o.Strategy == "" || o.Strategy == "auto"
+	if auto && st.Escaped > 0 {
+		if legend := controlTable(rows, o.FirstLine); legend != nil {
+			compressed.Write(legend)
+			st.Controls++
+		}
+	}
 	for i := 0; i < len(rows); {
 		first := o.FirstLine + int64(i)
 		r := rows[i]
@@ -211,6 +227,22 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 				}
 			}
 		}
+		if auto {
+			if payload, n := cycle(rows[i:], first); n > 0 {
+				compressed.Write(payload)
+				st.Cycles++
+				i += n
+				continue
+			}
+			if !bytes.HasPrefix(r.literal, []byte("@t ")) {
+				if payload, n := prefix(rows[i:], first); n > 0 {
+					compressed.Write(payload)
+					st.Prefixes++
+					i += n
+					continue
+				}
+			}
+		}
 		if r.keys != nil {
 			j = i + 1
 			size := len(r.raw)
@@ -228,6 +260,15 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 					b.Write(v.values)
 					b.WriteByte('\n')
 				}
+				if auto {
+					if p := factored(rows[i:j], first); len(p) > 0 && len(p) < min(size, b.Len()) {
+						compressed.Write(p)
+						st.Tables++
+						st.Factored++
+						i = j
+						continue
+					}
+				}
 				if b.Len() < size {
 					compressed.Write(b.Bytes())
 					st.Tables++
@@ -241,7 +282,7 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		i++
 	}
 	result := compressed.Bytes()
-	if o.Count != nil && (st.Tables+st.Runs) > 0 {
+	if o.Count != nil && (st.Tables+st.Runs+st.Controls+st.Prefixes+st.Cycles) > 0 {
 		a, err := o.Count(base.String())
 		if err != nil {
 			return Stats{}, err
@@ -252,9 +293,7 @@ func renderRecords(w io.Writer, rows []record, o Options) (Stats, error) {
 		}
 		if b >= a {
 			result = base.Bytes()
-			st.Raw = st.Lines
-			st.Runs = 0
-			st.Tables = 0
+			st = Stats{Lines: st.Lines, In: st.In, Raw: st.Lines, Escaped: st.Escaped}
 		}
 	}
 	st.Out = int64(len(result))
@@ -268,7 +307,9 @@ func splitObject(p []byte) ([]byte, []byte) {
 	if len(p) < 3 || p[0] != '{' || !json.Valid(p) {
 		return nil, nil
 	}
-	keys, values := []byte{'['}, []byte{'['}
+	keys, values := make([]byte, 1, min(128, len(p))), make([]byte, 1, min(128, len(p)))
+	keys[0] = '['
+	values[0] = '['
 	depth, start := 0, 1
 	quoted := false
 	for i := 1; i < len(p); i++ {

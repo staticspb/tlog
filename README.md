@@ -10,6 +10,17 @@ ERROR req=A status=504
 INFO req=A status=200
 ```
 
+<!-- measurements -->
+| Input | Original | View | Savings |
+|---|---:|---:|---:|
+| HTTP, 1,000 synthetic | 63,524 | 40,639 | 36.03% |
+| AWS, 1,000 documents | 135,387 | 104,805 | 22.59% |
+| CI, 6 held-out projects | 109,082 | 113,591 | -4.13% |
+| All 38 inputs | 1,186,913 | 1,046,279 | 11.85% |
+
+Whole-text `o200k_base` counts with token selection. 6 of 38 inputs grew. Median savings were 3.03%. The suite includes overlapping representations. See [results and limitations](docs/benchmarks.md). No model accuracy measurements yet.
+<!-- /measurements -->
+
 ## Build and try
 
 Install Go 1.26 or newer. The first build downloads modules. Runtime works offline with no account or configuration.

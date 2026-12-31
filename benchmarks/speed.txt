@@ -1,0 +1,30 @@
+goos: windows
+goarch: amd64
+pkg: github.com/staticspb/tlog
+cpu: 13th Gen Intel(R) Core(TM) i5-13600KF
+BenchmarkEngine/read-20         	   49819	      7257 ns/op	33071.77 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/read-20         	   50386	      7183 ns/op	33411.92 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/read-20         	   50074	      7089 ns/op	33853.37 MB/s	      48 B/op	       1 allocs/op
+BenchmarkEngine/raw-20          	     538	    659225 ns/op	 364.06 MB/s	 1325572 B/op	      69 allocs/op
+BenchmarkEngine/raw-20          	     546	    670492 ns/op	 357.95 MB/s	 1325553 B/op	      69 allocs/op
+BenchmarkEngine/raw-20          	     537	    666649 ns/op	 360.01 MB/s	 1325554 B/op	      69 allocs/op
+BenchmarkEngine/rows-20         	     139	   2572273 ns/op	  93.30 MB/s	 1685930 B/op	    8088 allocs/op
+BenchmarkEngine/rows-20         	     141	   2532531 ns/op	  94.77 MB/s	 1685883 B/op	    8088 allocs/op
+BenchmarkEngine/rows-20         	     139	   2570347 ns/op	  93.37 MB/s	 1685946 B/op	    8088 allocs/op
+BenchmarkEngine/auto-20         	     141	   2507345 ns/op	  95.72 MB/s	 1319321 B/op	    8060 allocs/op
+BenchmarkEngine/auto-20         	     146	   2454196 ns/op	  97.79 MB/s	 1319261 B/op	    8060 allocs/op
+BenchmarkEngine/auto-20         	     134	   2609873 ns/op	  91.96 MB/s	 1319285 B/op	    8060 allocs/op
+BenchmarkEngine/pack-20         	    1718	    202043 ns/op	1187.87 MB/s	  880122 B/op	      20 allocs/op
+BenchmarkEngine/pack-20         	    1767	    209592 ns/op	1145.08 MB/s	  880123 B/op	      20 allocs/op
+BenchmarkEngine/pack-20         	    1759	    214927 ns/op	1116.66 MB/s	  880122 B/op	      20 allocs/op
+BenchmarkEngine/unpack-20       	    3062	    111956 ns/op	2143.71 MB/s	  301489 B/op	      25 allocs/op
+BenchmarkEngine/unpack-20       	    3465	    116590 ns/op	2058.49 MB/s	  301489 B/op	      25 allocs/op
+BenchmarkEngine/unpack-20       	    3236	    132447 ns/op	1812.04 MB/s	  301489 B/op	      25 allocs/op
+BenchmarkWriter/json-20         	  539634	       652.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/json-20         	  609776	       592.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/json-20         	  609280	       601.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkWriter/direct-20       	  471846	       825.3 ns/op	     514 B/op	       1 allocs/op
+BenchmarkWriter/direct-20       	  499450	       883.0 ns/op	     514 B/op	       1 allocs/op
+BenchmarkWriter/direct-20       	  522003	       774.9 ns/op	     514 B/op	       1 allocs/op
+PASS
+ok  	github.com/staticspb/tlog	9.487s

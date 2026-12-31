@@ -14,7 +14,9 @@ The root Go library implements views, archives and file cursors. cmd/tlog contai
 
 Use `go test -run 'TestResume|TestContinuity|TestSuffixCost' .` for focused cursor checks. Set TLOG_STATE_DIR to a private temporary directory for CLI experiments. Never reset a user's cursor as part of tests.
 
-handler.go feeds ordered slog attributes into renderRecords in view.go. Verify with `go run ./examples/direct` and `go test -run 'TestHandler|TestDirect|TestWriteErrors' .`. Keep Flush and Close errors observable. Next, compare measured speed, allocations and actual tokens with simpler baselines.
+handler.go and flat.go feed ordered slog attributes into renderRecords in view.go. Verify with `go run ./examples/direct` and `go test -run 'TestHandler|TestDirect|TestWriteErrors' .`. Keep Flush and Close errors observable.
+
+Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See docs/benchmarks.md for pinned sources, held-out splits and performance budgets. Validate generated tables with `python benchmarks/report.py --check`. Only regenerate them from reviewed full measurements. Do not tune against previously held-out scores. Next, add end-to-end diagnosis checks and validate packaging.
 
 ## Reproduce the current check
 

@@ -149,6 +149,11 @@ func object(fields []field) []byte {
 // Handle resolves values synchronously and creates columns directly from
 // ordered attributes. It never reparses text or retains the original Record.
 func (h *Handler) Handle(_ context.Context, r slog.Record) error {
+	if len(h.groups) == 1 {
+		if row, ok := flatRecord(r, h.groups[0].attrs); ok {
+			return h.sink.push(row)
+		}
+	}
 	var attrs []slog.Attr
 	if !r.Time.IsZero() {
 		attrs = append(attrs, slog.Time(slog.TimeKey, r.Time))
@@ -181,7 +186,7 @@ func (h *Handler) Handle(_ context.Context, r slog.Record) error {
 	if fieldSize(fields) > MaxLine {
 		return h.sink.fail(ErrLimit)
 	}
-	row := record{raw: append(object(fields), '\n'), keys: []byte{'['}, values: []byte{'['}}
+	row := record{native: true, raw: append(object(fields), '\n'), keys: []byte{'['}, values: []byte{'['}}
 	for i, f := range fields {
 		if i > 0 {
 			row.keys = append(row.keys, ',')

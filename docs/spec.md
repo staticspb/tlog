@@ -42,3 +42,13 @@ State is kept under the user configuration directory in `tlog/cursors`, or `TLOG
 All levels are enabled. Context cancellation does not discard log events. Derived handlers share a mutex and a synchronous writer, in lock acquisition order. Slow output blocks producers. A record over 1 MiB, an unsupported value or a write failure makes the first error sticky. Check `Flush` and `Close` because slog.Logger ignores Handle errors. Use the direct Handle API when the caller needs per-record errors. The destination must not re-enter this handler.
 
 Up to 1,024 events or 64 KiB of JSON-equivalent text may be buffered before a flush. Larger individual records are flushed alone. Process failure can lose pending events. Close before shutdown. Output is a readable view and provides no audit durability. The underlying writer is never closed by the handler.
+
+## Automatic view strategies
+
+The view may describe repeated multi-line blocks with `@t cycle Lstart-end xN next P lines` followed by exactly P literal lines, in order, repeated N times. A `@t prefix Lstart-end "prefix"` line introduces one suffix per physical line. Prepend the unquoted prefix to every suffix, including empty ones. Neither transformation sorts occurrences.
+
+For `@t rows Lstart-end keys (objects fixed) [...]`, a singleton object supplies a key and constant value at that position in every event. A string supplies a key consuming the next array value. Rows with identical names preserve separate positions. The schema applies only to the stated range.
+
+An optional `@t controls Lstart-end ~=ESC ^=CR` legend assigns two single-byte aliases absent from the original block. The actual characters may vary. After resolving structure, translate these characters in literal log bodies, including decoded prefixes and suffixes, to ESC and embedded CR. Exclude control syntax and individually escaped records. Never execute reconstructed terminal controls. The legend is scoped by source line span.
+
+Automatic selection considers short periods (up to eight), prefixes, repeated runs and JSON columns. The byte heuristic is local. Explicit token scoring compares a complete block candidate with safe literal output and keeps the literal on ties. Safety escaping and multi-source or session metadata can increase total tokens relative to untrusted raw input.

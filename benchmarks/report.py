@@ -1,0 +1,80 @@
+"""Regenerate release-facing evidence from local machine-readable results."""
+import argparse
+import json
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+ROOT = BASE.parent
+report = json.loads((BASE / "results.json").read_text(encoding="utf8"))
+cases = report["results"]
+stream = json.loads((BASE / "stream.json").read_text(encoding="utf8"))
+start, end = "<!-- measurements -->", "<!-- /measurements -->"
+
+
+def totals(rows, enc):
+    src = sum(r["tokens"][enc]["input"] for r in rows)
+    dst = sum(r["tokens"][enc]["selected"] for r in rows)
+    return f"{src:,} | {dst:,} | {100 * (1 - dst/src):.2f}%"
+
+
+def brief():
+    groups = [
+        ("HTTP, 1,000 synthetic", cases[:1]),
+        ("AWS, 1,000 documents", cases[6:7]),
+        ("CI, 6 held-out projects", [r for r in cases if r.get("split") == "holdout"]),
+        ("All 38 inputs", cases),
+    ]
+    rows = ["| Input | Original | View | Savings |", "|---|---:|---:|---:|"]
+    rows += [f"| {name} | {totals(group, 'o200k_base')} |" for name, group in groups]
+    a = report["aggregate"]["o200k_base"]
+    rows += ["", f"Whole-text `o200k_base` counts with token selection. {a['expanded']} of "
+             f"{a['samples']} inputs grew. Median savings were {a['median']:.2f}%. "
+             "The suite includes overlapping representations. See [results and limitations]"
+             "(docs/benchmarks.md). No model accuracy measurements yet."]
+    return "\n".join(rows)
+
+
+def tables():
+    p = ["| Dataset | Split | o200k in | o200k out | Savings | cl100k in | cl100k out | Savings |",
+         "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for row in cases:
+        p.append(f"| {row['dataset']} | {row.get('split', 'development')} | "
+                 f"{totals([row], 'o200k_base')} | {totals([row], 'cl100k_base')} |")
+    p += ["", "| Encoding | Samples | Weighted savings | Mean | Median | Worst | Best | Grew |",
+          "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for enc, a in report["aggregate"].items():
+        metrics = " | ".join(f"{a[k]:.2f}%" for k in ("weighted", "mean", "median", "worst", "best"))
+        p.append(f"| {enc} | {a['samples']} | {metrics} | {a['expanded']} |")
+    p += ["", "### Synthetic HTTP views by information contract", "",
+          "| Representation | 1,000 events | 3,000 events |", "|---|---:|---:|"]
+    for key in ("input", "runs", "rows", "auto", "selected", "csv", "toon", "ctxfold",
+                "tokenfold", "logpare_summary"):
+        counts = [f"{r['tokens']['o200k_base'][key]:,}" for r in cases[:2]]
+        p.append(f"| {key} | {counts[0]} | {counts[1]} |")
+    p += ["", "### Append latency including a fresh CLI process", "",
+          "| History MiB | Initial ms | Idle p50 ms | One p50 ms | One p95 ms | Burst p50 ms | Max bytes read for one |",
+          "|---:|---:|---:|---:|---:|---:|---:|"]
+    for c in stream["cases"]:
+        p.append(f"| {c['history_mib']} | {c['initial_ms']} | {c['idle']['p50_ms']} | "
+                 f"{c['one']['p50_ms']} | {c['one']['p95_ms']} | {c['burst']['p50_ms']} | "
+                 f"{c['one']['max_read']:,} |")
+    return "\n".join(p)
+
+
+def update(path, content, check):
+    old = path.read_text(encoding="utf8")
+    if old.count(start) != 1 or old.count(end) != 1:
+        raise SystemExit(f"Missing markers in {path.name}")
+    new = old.split(start)[0] + start + "\n" + content + "\n" + end + old.split(end)[1]
+    if check and old != new:
+        raise SystemExit(f"Stale report in {path.name}")
+    if not check:
+        path.write_text(new, encoding="utf8", newline="\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    update(ROOT / "README.md", brief(), args.check)
+    update(ROOT / "docs/benchmarks.md", tables(), args.check)

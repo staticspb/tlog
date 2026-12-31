@@ -39,7 +39,7 @@ func TestCLI(t *testing.T) {
 		t.Fatal("wrong source line")
 	}
 	var m map[string]any
-	if json.Unmarshal([]byte(cli(t, 0, "", "stats", "--json", "../../examples/events.jsonl")), &m) != nil || m["input_tokens"] != float64(200) || m["output_tokens"] != float64(110) {
+	if json.Unmarshal([]byte(cli(t, 0, "", "stats", "--json", "../../examples/events.jsonl")), &m) != nil || m["input_tokens"] != float64(200) || m["output_tokens"] != float64(98) {
 		t.Fatal(m)
 	}
 	cli(t, 2, "", "--missing")
