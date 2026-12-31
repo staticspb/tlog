@@ -39,7 +39,11 @@ Elasticsearch covered 14,001,234 lines in one call. Output fell from 8,565,304,6
 
 ## Estimate input costs
 
-![Estimated savings by log volume](../charts/cost.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../charts/cost-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../charts/cost-light.svg">
+  <img src="../charts/cost-light.svg" width="1040" alt="Estimated savings by log volume">
+</picture>
 
 The [checkpoint series](../data/volume.json) uses the same source order and request boundaries as the full run. At each 25 MB threshold through 600 MB, record the first complete request that reaches the threshold. Each point includes all preceding requests. The horizontal coordinates use actual decimal megabytes, up to 2 MiB beyond the target. Lines connect measured points. Collection order affects these prefixes, so the final point can differ from the full-collection rate.
 
@@ -62,7 +66,11 @@ The view carries the mapping locally, so an agent needs the [entire block](../..
 
 ## Speed and allocation costs
 
-![Three continuous Elasticsearch runs](../charts/speed.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../charts/speed-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../charts/speed-light.svg">
+  <img src="../charts/speed-light.svg" width="1040" alt="Three continuous Elasticsearch runs">
+</picture>
 
 The continuous Elasticsearch run stayed close to the historical dev.4 median of 212.2 MiB/s at 211.9 MiB/s for dev.5. Output changed from 6,996,936,303 to 2,434,363,480 bytes. Peak sampled Go heap objects rose from 3.46 to 3.64 MiB. The three new times ranged from 37.56 to 41.61 seconds. This comparison does not establish a full-stream speedup.
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 682" width="1040" height="682" role="img" aria-labelledby="cost-title cost-description" font-family="Segoe UI, Arial, sans-serif">
+<title id="cost-title">Estimated savings by log volume</title><desc id="cost-description">Estimated USD saved on each collection at about 600 MB. Elasticsearch $200.98, Sock Shop $118.19, Android $69.26</desc>
+<rect x="0" y="0" width="1040.00" height="682" rx="16" fill="#101B27"/>
+<path d="M37 29l9 9-9 9" stroke="#4AE3BB" stroke-width="5" fill="none"/>
+<text x="62" y="44" fill="#F0F7FF" font-size="18" font-weight="700" text-anchor="start">INPUT SAVINGS</text>
+<text x="1004" y="44" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$2 per million input tokens   /   o200k_base</text>
+<defs><linearGradient id="cost-fade" x2="0%" y2="100%"><stop stop-color="#4AE3BB" stop-opacity=".16"/><stop offset="1" stop-color="#4AE3BB" stop-opacity="0"/></linearGradient></defs>
+<rect x="108" y="354" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="360" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$0</text>
+<rect x="108" y="302" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="308" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$50</text>
+<rect x="108" y="250" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="256" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$100</text>
+<rect x="108" y="198" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="204" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$150</text>
+<rect x="108" y="146" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="152" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$200</text>
+<rect x="108" y="94" width="590.00" height="1" rx="3" fill="#324656"/>
+<text x="90" y="100" fill="#B2C6D6" font-size="18" font-weight="500" text-anchor="end">$250</text>
+<text x="118" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">0</text>
+<text x="216" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">100 MB</text>
+<text x="314" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">200 MB</text>
+<text x="412" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">300 MB</text>
+<text x="510" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">400 MB</text>
+<text x="608" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">500 MB</text>
+<text x="706" y="389" fill="#B2C6D6" font-size="17" font-weight="500" text-anchor="end">600 MB</text>
+<polygon points="108.00,354.00 133.86,351.15 157.88,348.51 181.69,345.77 207.98,337.00 230.58,328.12 255.20,318.89 279.86,309.18 304.52,299.50 329.18,289.82 353.83,280.09 378.49,270.38 403.15,260.70 427.81,251.01 452.47,241.30 477.13,231.58 501.79,221.88 526.45,212.17 549.05,203.24 573.71,193.52 598.37,183.79 623.03,174.07 647.69,164.39 672.35,154.70 697.01,144.98 698,354" fill="url(#cost-fade)"/>
+<polyline points="108.00,354.00 133.86,351.15 157.88,348.51 181.69,345.77 207.98,337.00 230.58,328.12 255.20,318.89 279.86,309.18 304.52,299.50 329.18,289.82 353.83,280.09 378.49,270.38 403.15,260.70 427.81,251.01 452.47,241.30 477.13,231.58 501.79,221.88 526.45,212.17 549.05,203.24 573.71,193.52 598.37,183.79 623.03,174.07 647.69,164.39 672.35,154.70 697.01,144.98" fill="none" stroke="#4AE3BB" stroke-width="4.5" stroke-linejoin="round"/>
+<g transform="translate(207.98 337.00)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<g transform="translate(304.52 299.50)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<g transform="translate(403.15 260.70)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<g transform="translate(501.79 221.88)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<g transform="translate(598.37 183.79)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<g transform="translate(697.01 144.98)" fill="#4AE3BB" stroke="#101B27" stroke-width="1.8"><circle r="6"/></g>
+<polyline points="108.00,354.00 133.70,348.57 157.42,343.61 183.23,338.29 207.05,333.30 230.61,328.28 256.23,322.87 279.93,317.93 305.74,312.52 329.50,307.53 353.36,302.56 379.13,297.26 402.97,292.34 426.88,287.24 452.83,281.77 476.54,276.65 500.53,271.55 524.58,266.48 549.43,261.15 574.85,255.91 598.32,251.06 623.83,245.84 647.23,241.13 672.75,236.01 696.25,231.08" fill="none" stroke="#75BAFF" stroke-width="4.5" stroke-linejoin="round"/>
+<g transform="translate(207.05 333.30)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<g transform="translate(305.74 312.52)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<g transform="translate(402.97 292.34)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<g transform="translate(500.53 271.55)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<g transform="translate(598.32 251.06)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<g transform="translate(696.25 231.08)" fill="#75BAFF" stroke="#101B27" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<polyline points="108.00,354.00 133.02,351.54 158.04,349.74 181.76,348.18 207.23,345.45 230.90,340.11 256.39,336.34 281.21,332.23 304.97,328.33 329.03,323.05 354.18,318.94 377.53,313.31 402.57,311.13 427.40,308.97 452.02,306.80 476.84,304.59 501.58,302.48 524.54,300.36 549.00,297.46 574.25,294.53 599.51,291.86 623.21,289.13 647.86,286.39 671.87,284.72 696.55,281.96" fill="none" stroke="#FFC267" stroke-width="4.5" stroke-linejoin="round"/>
+<g transform="translate(207.23 345.45)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<g transform="translate(304.97 328.33)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<g transform="translate(402.57 311.13)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<g transform="translate(501.58 302.48)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<g transform="translate(599.51 291.86)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<g transform="translate(696.55 281.96)" fill="#FFC267" stroke="#101B27" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<text x="726" y="151.98" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Elasticsearch</text>
+<text x="1000" y="151.98" fill="#4AE3BB" font-size="24" font-weight="700" text-anchor="end">$200.98</text>
+<text x="726" y="238.08" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Sock Shop</text>
+<text x="1000" y="238.08" fill="#75BAFF" font-size="24" font-weight="700" text-anchor="end">$118.19</text>
+<text x="726" y="288.96" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Android</text>
+<text x="1000" y="288.96" fill="#FFC267" font-size="24" font-weight="700" text-anchor="end">$69.26</text>
+<rect x="24" y="418" width="992.00" height="199" rx="14" fill="#192B3B"/>
+<text x="48" y="455" fill="#B2C6D6" font-size="18" font-weight="600" text-anchor="start">Collection</text>
+<text x="419" y="455" fill="#B2C6D6" font-size="18" font-weight="600" text-anchor="end">100 MB</text>
+<text x="594" y="455" fill="#B2C6D6" font-size="18" font-weight="600" text-anchor="end">300 MB</text>
+<text x="769" y="455" fill="#B2C6D6" font-size="18" font-weight="600" text-anchor="end">600 MB</text>
+<text x="992" y="455" fill="#B2C6D6" font-size="18" font-weight="600" text-anchor="end">Saved at 600 MB</text>
+<rect x="46" y="473" width="948.00" height="1" rx="3" fill="#324656"/>
+<g transform="translate(55.00 496.00)" fill="#4AE3BB" stroke="#192B3B" stroke-width="1.8"><circle r="6"/></g>
+<text x="76" y="503" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Elasticsearch</text>
+<text x="419" y="503" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$16.34</text>
+<text x="594" y="503" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$89.71</text>
+<text x="769" y="503" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$200.98</text>
+<text x="992" y="503" fill="#4AE3BB" font-size="21" font-weight="700" text-anchor="end">54.07%</text>
+<rect x="46" y="519" width="948.00" height="1" rx="3" fill="#324656"/>
+<g transform="translate(55.00 542.00)" fill="#75BAFF" stroke="#192B3B" stroke-width="1.8"><rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/></g>
+<text x="76" y="549" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Sock Shop</text>
+<text x="419" y="549" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$19.90</text>
+<text x="594" y="549" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$59.29</text>
+<text x="769" y="549" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$118.19</text>
+<text x="992" y="549" fill="#75BAFF" font-size="21" font-weight="700" text-anchor="end">25.98%</text>
+<rect x="46" y="565" width="948.00" height="1" rx="3" fill="#324656"/>
+<g transform="translate(55.00 588.00)" fill="#FFC267" stroke="#192B3B" stroke-width="1.8"><path d="M0 -8 L8 0 0 8 -8 0Z"/></g>
+<text x="76" y="595" fill="#F0F7FF" font-size="20" font-weight="600" text-anchor="start">Android</text>
+<text x="419" y="595" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$8.23</text>
+<text x="594" y="595" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$41.22</text>
+<text x="769" y="595" fill="#F0F7FF" font-size="20" font-weight="500" text-anchor="end">$69.26</text>
+<text x="992" y="595" fill="#FFC267" font-size="21" font-weight="700" text-anchor="end">14.89%</text>
+<text x="36" y="654" fill="#B2C6D6" font-size="18" font-weight="400" text-anchor="start">Cumulative estimates every 25 MB, rounded up to the next complete request (up to 2 MiB).</text>
+</svg>

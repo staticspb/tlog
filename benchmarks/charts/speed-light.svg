@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 454" width="1040" height="454" role="img" aria-labelledby="speed-title speed-description" font-family="Segoe UI, Arial, sans-serif">
+<title id="speed-title">211.9 MiB/s</title><desc id="speed-description">Three runs with bars starting at zero. Green marks the median.</desc>
+<rect x="0" y="0" width="1040.00" height="454" rx="16" fill="#FFFFFF"/>
+<path d="M37 29l9 9-9 9" stroke="#008675" stroke-width="5" fill="none"/>
+<text x="62" y="44" fill="#102940" font-size="18" font-weight="700" text-anchor="start">PROCESSING SPEED</text>
+<text x="1004" y="44" fill="#4D6273" font-size="18" font-weight="500" text-anchor="end">Elasticsearch   /   8.57 GB   /   One continuous read</text>
+<rect x="24" y="72" width="992.00" height="112" rx="14" fill="#F1F6F8"/>
+<text x="48" y="110" fill="#4D6273" font-size="19" font-weight="500" text-anchor="start">Median throughput</text>
+<text x="48" y="159" fill="#00695D" font-size="38" font-weight="700" text-anchor="start">211.9 MiB/s</text>
+<text x="430" y="110" fill="#4D6273" font-size="19" font-weight="500" text-anchor="start">Median time</text>
+<text x="430" y="159" fill="#102940" font-size="38" font-weight="700" text-anchor="start">38.54 s</text>
+<text x="718" y="110" fill="#4D6273" font-size="19" font-weight="500" text-anchor="start">Lines processed</text>
+<text x="718" y="159" fill="#102940" font-size="38" font-weight="700" text-anchor="start">14,001,234</text>
+<rect x="396" y="94" width="1.00" height="68" rx="3" fill="#D9E4E9"/>
+<rect x="686" y="94" width="1.00" height="68" rx="3" fill="#D9E4E9"/>
+<text x="40" y="240" fill="#102940" font-size="21" font-weight="600" text-anchor="start">Run 1</text>
+<rect x="138" y="220" width="532.00" height="24" rx="6" fill="#D9E4E9"/>
+<rect x="138" y="220" width="532.00" height="24" rx="6" fill="#4686B0"/>
+<text x="852" y="240" fill="#102940" font-size="22" font-weight="700" text-anchor="end">217.5 MiB/s</text>
+<text x="996" y="240" fill="#4D6273" font-size="21" font-weight="600" text-anchor="end">37.56 s</text>
+<text x="40" y="296" fill="#102940" font-size="21" font-weight="600" text-anchor="start">Run 2</text>
+<rect x="138" y="276" width="532.00" height="24" rx="6" fill="#D9E4E9"/>
+<rect x="138" y="276" width="518.49" height="24" rx="6" fill="#008675"/>
+<text x="852" y="296" fill="#00695D" font-size="22" font-weight="700" text-anchor="end">211.9 MiB/s</text>
+<text x="996" y="296" fill="#4D6273" font-size="21" font-weight="600" text-anchor="end">38.54 s</text>
+<text x="40" y="352" fill="#102940" font-size="21" font-weight="600" text-anchor="start">Run 3</text>
+<rect x="138" y="332" width="532.00" height="24" rx="6" fill="#D9E4E9"/>
+<rect x="138" y="332" width="480.30" height="24" rx="6" fill="#4686B0"/>
+<text x="852" y="352" fill="#102940" font-size="22" font-weight="700" text-anchor="end">196.3 MiB/s</text>
+<text x="996" y="352" fill="#4D6273" font-size="21" font-weight="600" text-anchor="end">41.61 s</text>
+<rect x="38" y="387" width="964.00" height="1" rx="3" fill="#D9E4E9"/>
+<text x="40" y="425" fill="#4D6273" font-size="18" font-weight="500" text-anchor="start">Go 1.27    /    Windows x64    /    Intel Core i5-13600KF</text>
+<rect x="806" y="411" width="15.00" height="15" rx="4" fill="#008675"/>
+<text x="834" y="425" fill="#102940" font-size="18" font-weight="600" text-anchor="start">Median run</text>
+</svg>

@@ -117,12 +117,12 @@ def rect(x, y, w, h, color, radius=3):
     return f'<rect x="{x}" y="{y}" width="{w:.2f}" height="{h}" rx="{radius}" fill="{color}"/>'
 
 
-def svg(title, desc, height, items, prefix=""):
+def svg(title, desc, height, items, prefix="", theme=None):
     xml = "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 {height}" width="1040" height="{height}" '
         f'role="img" aria-labelledby="{prefix}title {prefix}description" font-family="Segoe UI, Arial, sans-serif">',
         f'<title id="{prefix}title">{escape(title)}</title><desc id="{prefix}description">{escape(desc)}</desc>',
-        rect(0,0,1040,height,PAPER,16), *items, "</svg>", ""])
+        rect(0,0,1040,height,theme["bg"] if theme else PAPER,16), *items, "</svg>", ""])
     root = ElementTree.fromstring(xml)
     if set(root.get("aria-labelledby").split()) != {node.get("id") for node in root if node.get("id")}:
         raise ValueError("invalid chart accessibility labels")
@@ -136,14 +136,21 @@ def input_cost(tokens):
     return f"${tokens * EXAMPLE_USD / 1e6:,.2f}"
 
 
-COLORS = {"Elasticsearch": TEAL, "Sock Shop": PLUM, "Android": CORAL}
+THEMES = {
+    "light": dict(bg="#FFFFFF", panel="#F1F6F8", line="#D9E4E9", ink=INK, muted="#4D6273",
+                  accent=TEAL, bar="#4686B0",
+                  series={"Elasticsearch": TEAL, "Sock Shop": "#206AB7", "Android": "#A45B00"}),
+    "dark": dict(bg="#101B27", panel="#192B3B", line="#324656", ink="#F0F7FF", muted="#B2C6D6",
+                 accent=MINT, bar="#539AD1",
+                 series={"Elasticsearch": MINT, "Sock Shop": "#75BAFF", "Android": "#FFC267"}),
+}
 
 
 def checkpoints(rows):
     report = read("volume.json")
     if (report["version"] != "0.1.0-dev.5" or report["reference"] != "0.14.0"
             or report["archives"] != FILES or report["step"] != STEP
-            or report["limit"] != LIMIT or set(report["groups"]) != set(COLORS)):
+            or report["limit"] != LIMIT or set(report["groups"]) != set(SOURCES)):
         raise ValueError("unexpected volume inputs")
     for r in rows:
         points = report["groups"][r["name"]]
@@ -165,88 +172,104 @@ def checkpoints(rows):
     return report["groups"]
 
 
-def marker(name, x, y):
+def marker(name, x, y, color, bg):
     shapes = {"Elasticsearch": '<circle r="6"/>', "Sock Shop": '<rect x="-5.5" y="-5.5" width="11" height="11" rx="1"/>',
               "Android": '<path d="M0 -8 L8 0 0 8 -8 0Z"/>'}
-    return (f'<g transform="translate({x:.2f} {y:.2f})" fill="{COLORS[name]}" '
-            f'stroke="white" stroke-width="1.6">{shapes[name]}</g>')
+    return (f'<g transform="translate({x:.2f} {y:.2f})" fill="{color}" '
+            f'stroke="{bg}" stroke-width="1.8">{shapes[name]}</g>')
 
 
-def cost_chart(groups, enc):
+def heading(label, detail, t):
+    return [f'<path d="M37 29l9 9-9 9" stroke="{t["accent"]}" stroke-width="5" fill="none"/>',
+            text(62, 44, label, 18, t["ink"], 700),
+            text(1004, 44, detail, 18, t["muted"], 500, True)]
+
+
+def cost_chart(groups, enc, t):
     def saved(point):
         a, b = point["tokens"][enc]
         return (a-b)*EXAMPLE_USD/1e6
 
-    title = "Input savings by log volume"
-    p = [rect(32, 23, 10, 17, TEAL, 2), text(54, 39, "TLOG    /    ESTIMATED COST", 17, DEEP, 700),
-         text(1008, 39, f"${EXAMPLE_USD} per 1M input tokens    ·    {enc}", 18, MUTED, 500, True),
-         text(32, 86, title, 37, INK, 700), rect(26, 108, 988, 345, "#ffffff", 12)]
+    ink, muted, bg, line = (t[k] for k in ("ink", "muted", "bg", "line"))
+    title = "Estimated savings by log volume"
+    p = heading("INPUT SAVINGS", f"${EXAMPLE_USD} per million input tokens   /   {enc}", t)
+    p += [f'<defs><linearGradient id="cost-fade" x2="0%" y2="100%">'
+          f'<stop stop-color="{t["accent"]}" stop-opacity=".16"/>'
+          f'<stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/></linearGradient></defs>']
     peak = max(saved(q) for points in groups.values() for q in points)
     tick = max(1, math.ceil(peak/5/10)*10)
     for i in range(6):
-        y = 390 - i*49
-        p.extend([rect(110, y, 622, 1, GRID), text(93, y+6, f"${tick*i}", 17, MUTED, 500, True)])
+        y = 354 - i*52
+        p.extend([rect(108, y, 590, 1, line), text(90, y+6, f"${tick*i}", 18, muted, 500, True)])
     for i in range(7):
-        x = 110 + 103*i
-        p.append(text(x+6, 426, f"{i*100} MB" if i else "0", 16, MUTED, 500, True))
+        x = 108 + 98*i
+        p.append(text(x+10, 389, f"{i*100} MB" if i else "0", 17, muted, 500, True))
     endpoints = []
-    for name, color in COLORS.items():
-        pts = [(110, 390)] + [(110 + 618*q["source_bytes"]/(STEP*POINTS),
-                               390 - 49*saved(q)/tick) for q in groups[name]]
+    for name, color in t["series"].items():
+        pts = [(108, 354)] + [(108 + 588*q["source_bytes"]/(STEP*POINTS),
+                               354 - 52*saved(q)/tick) for q in groups[name]]
         path = " ".join(f"{x:.2f},{y:.2f}" for x,y in pts)
-        p.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="4" stroke-linejoin="round"/>')
+        if name == "Elasticsearch":
+            p.append(f'<polygon points="{path} 698,354" fill="url(#cost-fade)"/>')
+        p.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="4.5" stroke-linejoin="round"/>')
         for x, y in pts[4::4]:
-            p.append(marker(name, x, y))
+            p.append(marker(name, x, y, color, bg))
         endpoints.append((pts[-1][1], name, color, saved(groups[name][-1])))
-    previous = 90
+    previous = 45
     for y, name, color, amount in sorted(endpoints):
-        pos = round(max(y, previous+46), 2)
+        pos = round(max(y, previous+48), 2)
         previous = pos
-        p.extend([text(753, pos+6, name, 18, color, 650),
-                  text(992, pos+6, f"${amount:,.2f}", 20, color, 700, True)])
-    p.append(text(34, 494, "Estimated savings at each checkpoint", 22, INK, 700))
-    for i, label in enumerate(["100 MB", "300 MB", "600 MB", "Saved at 600 MB"]):
-        p.append(text([405, 580, 755, 994][i], 536, label, 17, MUTED, 600, True))
-    for i, (name, color) in enumerate(COLORS.items()):
-        y = 574+i*44
+        p.extend([text(726, pos+7, name, 20, ink, 600),
+                  text(1000, pos+7, f"${amount:,.2f}", 24, color, 700, True)])
+    p += [rect(24, 418, 992, 199, t["panel"], 14),
+          text(48, 455, "Collection", 18, muted, 600)]
+    for x, label in zip([419, 594, 769, 992], ["100 MB", "300 MB", "600 MB", "Saved at 600 MB"]):
+        p.append(text(x, 455, label, 18, muted, 600, True))
+    for i, (name, color) in enumerate(t["series"].items()):
+        y = 503+i*46
         points = groups[name]
-        p.extend([rect(32, y-27, 974, 1, GRID), marker(name, 45, y-7),
-                  text(66, y, name, 19, INK, 600)])
-        for x, j in zip([405, 580, 755], [4, 12, 24]):
-            p.append(text(x, y, f"${saved(points[j-1]):,.2f}", 20, INK, 500, True))
-        p.append(text(994, y, savings(*points[-1]["tokens"][enc]), 20, color, 700, True))
-    p.append(text(34, 709, "Cumulative reads at 25 MB intervals, rounded up to the next complete request (up to 2 MiB).", 17, MUTED))
+        p.extend([rect(46, y-30, 948, 1, line), marker(name, 55, y-7, color, t["panel"]),
+                  text(76, y, name, 20, ink, 600)])
+        for x, j in zip([419, 594, 769], [4, 12, 24]):
+            p.append(text(x, y, f"${saved(points[j-1]):,.2f}", 20, ink, 500, True))
+        p.append(text(992, y, savings(*points[-1]["tokens"][enc]), 21, color, 700, True))
+    p.append(text(36, 654, "Cumulative estimates every 25 MB, rounded up to the next complete request (up to 2 MiB).", 18, muted))
     desc = "Estimated USD saved on each collection at about 600 MB. " + ", ".join(
         f"{name} ${amount:,.2f}" for _, name, _, amount in endpoints)
-    return svg(title, desc, 736, p)
+    return svg(title, desc, 682, p, "cost-", t)
 
 
-def speed_chart(stream):
+def speed_chart(stream, t):
     size = stream["stats"]["input_bytes"]
     median = stream["elapsed_ns"]
     mb = size/MIB
-    rate = mb*1e9/median
-    title = f"{rate:.1f} MiB/s"
-    p = [rect(0, 0, 1040, 116, INK, 14), rect(0, 90, 1040, 26, INK, 0),
-         text(32, 36, "MEDIAN THROUGHPUT", 16, "#a6c6dc", 650),
-         text(32, 88, title, 41, MINT, 700),
-         text(1006, 45, f"Elasticsearch   /   {size/1e9:.2f} GB", 23, "#ffffff", 600, True),
-         text(1006, 84, f"{stream['stats']['lines']:,} lines    ·    {median/1e9:.2f} s median", 21, "#c2d8e9", 500, True),
-         text(34, 155, "Run", 17, MUTED, 600), text(138, 155, "Throughput", 17, MUTED, 600),
-         text(1000, 155, "Elapsed", 17, MUTED, 600, True)]
+    title = f"{mb*1e9/median:.1f} MiB/s"
+    ink, muted, accent = t["ink"], t["muted"], t["accent"]
+    p = heading("PROCESSING SPEED", f"Elasticsearch   /   {size/1e9:.2f} GB   /   One continuous read", t)
+    p.append(rect(24, 72, 992, 112, t["panel"], 14))
+    for x, label, value, color in [
+            (48, "Median throughput", title, accent),
+            (430, "Median time", f"{median/1e9:.2f} s", ink),
+            (718, "Lines processed", f"{stream['stats']['lines']:,}", ink)]:
+        p.extend([text(x, 110, label, 19, muted, 500), text(x, 159, value, 38, color, 700)])
+    for x in (396, 686):
+        p.append(rect(x, 94, 1, 68, t["line"]))
     durations = [v["elapsed_ns"] for v in read("continuous.json")]
     maximum = mb*1e9/min(durations)
     for i, duration in enumerate(durations):
-        y = 198+49*i
+        y = 240+56*i
         value = mb*1e9/duration
-        color = TEAL if duration == median else SLATE
-        p.extend([text(35, y, f"0{i+1}", 20, INK, 600),
-                  rect(138, y-21, 562, 25, GRID, 5),
-                  rect(138, y-21, 562*value/maximum, 25, color, 5),
-                  text(857, y, f"{value:.1f} MiB/s", 21, color, 650, True),
-                  text(1000, y, f"{duration/1e9:.2f} s", 21, INK, 600, True)])
-    p.append(text(34, 349, "One continuous Go call per run    /    Windows x64    /    Intel Core i5-13600KF    /    Go 1.27", 18, MUTED, 500))
-    return svg(title, "Throughput from zero to the fastest trial. Teal marks the median run.", 378, p, "speed-")
+        selected = duration == median
+        color = accent if selected else t["bar"]
+        p.extend([text(40, y, f"Run {i+1}", 21, ink, 600),
+                  rect(138, y-20, 532, 24, t["line"], 6),
+                  rect(138, y-20, 532*value/maximum, 24, color, 6),
+                  text(852, y, f"{value:.1f} MiB/s", 22, accent if selected else ink, 700, True),
+                  text(996, y, f"{duration/1e9:.2f} s", 21, muted, 600, True)])
+    p.extend([rect(38, 387, 964, 1, t["line"]),
+              text(40, 425, "Go 1.27    /    Windows x64    /    Intel Core i5-13600KF", 18, muted, 500),
+              rect(806, 411, 15, 15, accent, 4), text(834, 425, "Median run", 18, ink, 600)])
+    return svg(title, "Three runs with bars starting at zero. Green marks the median.", 454, p, "speed-", t)
 
 
 def volume_chart(rows):
@@ -322,10 +345,14 @@ def dashboard(rows, stream, cli, latency, costs, speed):
 
 def render(rows, stream, cli, latency, check):
     groups = checkpoints(rows)
-    costs = {enc: cost_chart(groups, enc) for enc in ENC}
-    speed = speed_chart(stream)
-    for name,content in (("charts/cost.svg",costs[O]), ("charts/speed.svg",speed), ("charts/volume.svg",volume_chart(rows)), ("charts/go.svg",go_chart()),
-                         ("index.html",dashboard(rows,stream,cli,latency,costs,speed))):
+    costs = {mode: {enc: cost_chart(groups, enc, t) for enc in ENC} for mode, t in THEMES.items()}
+    speed = {mode: speed_chart(stream, t) for mode, t in THEMES.items()}
+    assets = {"charts/volume.svg": volume_chart(rows), "charts/go.svg": go_chart(),
+              "index.html": dashboard(rows, stream, cli, latency, costs, speed)}
+    for mode in THEMES:
+        assets[f"charts/cost-{mode}.svg"] = costs[mode][O]
+        assets[f"charts/speed-{mode}.svg"] = speed[mode]
+    for name, content in assets.items():
         path = BASE / name
         if check:
             if not path.is_file() or path.read_text(encoding="utf8") != content:

@@ -87,6 +87,12 @@ main{padding-top:20px}.controls{gap:8px}.row label{flex-wrap:wrap}
 }
 @media print{body{background:white}header{background:white;color:var(--ink)}nav,.brand span{display:none}*{print-color-adjust:exact}section,.stat{break-inside:avoid}}
 .figure svg{display:block;width:100%;min-width:700px;height:auto}
+@media screen and (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#0D1117;--ink:#F0F7FF;--muted:#B2C6D6;--line:#324656;--slate:#539AD1;--teal:var(--mint);--deep:var(--mint);--coral:#FFC267;--plum:#75BAFF}
+ header,.stat:first-child{background:#102940;border-color:#30566C}
+ section,.stat,select{background:#101B27;border-color:var(--line)}
+ .tracks div,tr:hover,th{background:#192B3B}
+}
 </style>
 </head>
 <body>
@@ -142,16 +148,19 @@ function layout(title,subtitle,controls,html,method){
  el('content').innerHTML=html
  el('method').textContent=method
 }
+const themeQuery=window.matchMedia('(prefers-color-scheme: dark)')
+themeQuery.addEventListener('change',()=>{if(state.tab==='scale') render()})
 function scale(enc){
+ const theme=themeQuery.matches?'dark':'light'
  const rows=data.scale.map(r=>({...r,...r.tokens[enc]}))
  const a=sum(rows,'source'),b=sum(rows,'view'),s=data.stream
  layout('Full log collections','Default byte selection on all matching log files. Each request ends at a line boundary or EOF, up to 2 MiB. Token counts include the view headers.','',
  stats(card('Tokens saved',rate(a,b),fmt(a-b)+' fewer tokens'),card('Input volume',fmt(sum(rows,'source_bytes')/1e9,2)+' GB',fmt(sum(rows,'lines'))+' lines across '+fmt(sum(rows,'files'))+' files'),card('View tokens',fmt(b),fmt(a)+' original tokens'))+
- '<div class="scroll figure">'+data.costCharts[enc]+'</div>'+
+ '<div class="scroll figure">'+data.costCharts[theme][enc]+'</div>'+
  section('Tokens by collection',pairs(rows.map(r=>[r.name,r.source,r.view]))+note('Bars start at zero and share one scale. Percentages show savings within each collection. Totals weight by token count, so Elasticsearch has the most influence.'),legend('Original','TLOG'))+
  section('Full coverage',grid(['Collection','Files','Lines','Requests','Input tokens','View tokens','Saved','Grew¹'],rows.map(r=>[r.name,fmt(r.files),fmt(r.lines),fmt(r.requests),fmt(r.source),fmt(r.view),change(r.source,r.view),fmt(r.grew)]))+
  '<p class="note">¹ Requests whose view exceeded the source. UTF-8 files only. No deduplication or sampling. Decimal GB.</p>')+
- '<div class="scroll figure">'+data.speedChart+'</div>'+
+ '<div class="scroll figure">'+data.speedChart[theme]+'</div>'+
  section('Elasticsearch in one pass',grid(['Go library','Source bytes','View bytes','Byte savings','Median time','Sampled heap²'],[['One call to View',fmt(s.stats.input_bytes),fmt(s.stats.output_bytes),change(s.stats.input_bytes,s.stats.output_bytes),fmt(s.elapsed_ns/1e9,1)+' s',fmt(s.max_sampled_heap_object_bytes/1048576,1)+' MiB']])+
  '<p class="note">Three continuous runs including decompression and hashing. ² Highest observed Go heap object bytes, sampled every 16 MiB. Peak process memory and tokenizer time are outside this measure.</p>'),
  'dev.5 · Scale and continuous stream')

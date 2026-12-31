@@ -49,7 +49,7 @@ Run `go test ./cmd/tlog -run 'TestTokenCounts|TestWhitespaceParity'` after chang
 
 Keep the Shell wordmark in docs/brand. File names identify the background color. Use the light and dark SVGs in the README picture and retain transparent PNG exports for portable use. The report generator embeds the dark-background SVG in the offline dashboard. Regenerate the report after a logo change.
 
-The benchmark SVGs and HTML share PALETTE in benchmarks/tools/charts.py. Match Shell mint #4AE3BB on navy #102940 and teal #008675 on light surfaces. Keep small teal labels darker for contrast. Retain distinct circle, square and diamond markers alongside the series labels and colors. Check both backgrounds when changing colors.
+Use THEMES in benchmarks/tools/charts.py for paired cost and speed charts. Match the Shell logo accents #4AE3BB on dark and #008675 on light. Keep the blue and amber series distinct by marker shape. Check both picture sources and the light fallback in README.md and benchmarks/guides/scale.md. Exercise both system themes in the standalone dashboard and verify all four SVGs in the ZIP.
 
 Keep the illustrative input price in EXAMPLE_USD in benchmarks/tools/charts.py. Reproduce volume checkpoints with benchmarks/tools/volume.py under Python 3.14. Verify actual bytes and both token counts before refreshing benchmarks/data/volume.json. Use only measured prefixes for the cost curves. Keep full-collection prices separate from prefix estimates. Derive the speed chart from all three continuous trials. Check inline SVGs and packaged assets on both screen sizes.
 

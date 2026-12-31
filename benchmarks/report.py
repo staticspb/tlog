@@ -96,6 +96,14 @@ def tables():
     return "\n".join(p)
 
 
+def picture(kind, alt, root="benchmarks/charts"):
+    return (f'<picture>\n'
+            f'  <source media="(prefers-color-scheme: dark)" srcset="{root}/{kind}-dark.svg">\n'
+            f'  <source media="(prefers-color-scheme: light)" srcset="{root}/{kind}-light.svg">\n'
+            f'  <img src="{root}/{kind}-light.svg" width="1040" alt="{alt}">\n'
+            '</picture>')
+
+
 def update(path, content, check):
     old = path.read_text(encoding="utf8")
     if old.count(start) != 1 or old.count(end) != 1:
@@ -124,21 +132,22 @@ if __name__ == "__main__":
     size = sum(r["source_bytes"] for r in rows)
     es = next(r for r in rows if r["name"] == "Elasticsearch")
     seconds = stream_run["elapsed_ns"] / 1e9
+    cost_fig = picture("cost", "Estimated savings by log volume for Elasticsearch, Sock Shop and Android")
+    speed_fig = picture("speed", f"{es['lines']:,} Elasticsearch lines in {seconds:.2f} seconds "
+                        f"at {es['source_bytes']/charts.MIB/seconds:.1f} MiB/s median")
     overview = (
         f"On **{size/1e9:.2f} GB of public logs**, TLOG cut input tokens by **{charts.savings(a,b)}**. "
         f"At an illustrative USD {charts.EXAMPLE_USD} per million input tokens, that takes the estimated bill "
         f"from **\\{charts.input_cost(a)}** to **\\{charts.input_cost(b)}** "
         f"for a saving of **\\{charts.input_cost(a-b)}**.\n\n"
         "## Input cost by log volume\n\n"
-        "![Estimated savings to 600 MB for Elasticsearch (circles), Sock Shop (squares) and Android (diamonds)]"
-        "(benchmarks/charts/cost.svg)\n\n"
+        f"{cost_fig}\n\n"
         f"The chart compares the first 600 MB of each collection. "
         f"The full benchmark above counts all {sum(r['requests'] for r in rows):,} chunks "
         f"with `o200k_base`. Elasticsearch accounts for most of the savings. "
         f"{n} chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)\n\n"
         "## Processing speed\n\n"
-        f"![{es['lines']:,} Elasticsearch lines in {seconds:.2f} seconds at "
-        f"{es['source_bytes']/charts.MIB/seconds:.1f} MiB/s median](benchmarks/charts/speed.svg)\n\n"
+        f"{speed_fig}\n\n"
         "Timing includes gzip decompression, TLOG processing and hashing. "
         "Token counting and model calls are excluded. "
         "[Test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · "

@@ -15,13 +15,21 @@ On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illus
 
 ## Input cost by log volume
 
-![Estimated savings to 600 MB for Elasticsearch (circles), Sock Shop (squares) and Android (diamonds)](benchmarks/charts/cost.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/cost-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="benchmarks/charts/cost-light.svg">
+  <img src="benchmarks/charts/cost-light.svg" width="1040" alt="Estimated savings by log volume for Elasticsearch, Sock Shop and Android">
+</picture>
 
 The chart compares the first 600 MB of each collection. The full benchmark above counts all 5,853 chunks with `o200k_base`. Elasticsearch accounts for most of the savings. 23 chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)
 
 ## Processing speed
 
-![14,001,234 Elasticsearch lines in 38.54 seconds at 211.9 MiB/s median](benchmarks/charts/speed.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/speed-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="benchmarks/charts/speed-light.svg">
+  <img src="benchmarks/charts/speed-light.svg" width="1040" alt="14,001,234 Elasticsearch lines in 38.54 seconds at 211.9 MiB/s median">
+</picture>
 
 Timing includes gzip decompression, TLOG processing and hashing. Token counting and model calls are excluded. [Test setup](benchmarks/guides/scale.md#how-to-read-the-numbers) · [Incremental updates](benchmarks/guides/field.md)
 <!-- /measurements -->
