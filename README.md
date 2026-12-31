@@ -23,6 +23,8 @@ Whole-text `o200k_base` counts with token selection. 6 of 38 inputs grew. Median
 
 ## Build and try
 
+Already have a portable ZIP? Extract it and open START.md. [Portable instructions](docs/portable.md) include a Windows example that appends a record between polls.
+
 Install Go 1.26 or newer. The first build downloads modules. Runtime works offline with no account or configuration.
 
 ```sh
@@ -88,8 +90,12 @@ The reference replay reconstructed all 798 byte streams, including three that en
 
 ## Continue the work
 
+Run `python scripts/check.py` from the source root for the local build, formatting, tests, documentation and incremental CLI checks. Build a private ZIP with `python scripts/package.py windows/amd64`. Development builds are unsigned. Only Windows x64 has been exercised locally. Release validation remains open.
+
 - [Implementation brief](docs/build-prompt.md) covers scope, design decisions, delivery stages and acceptance tests.
 - [Research notes](docs/research.md) explain the evidence, trade-offs and limitations.
 - [Contributor and agent instructions](AGENTS.md) describe the current checks and documentation rules.
+- [Contributing](CONTRIBUTING.md), [security](SECURITY.md), [roadmap](ROADMAP.md) and [changes](CHANGELOG.md).
+- [Optional diagnostic tasks](evaluation/README.md) distinguish structural checks from model evaluation.
 
-[MIT license](LICENSE). External datasets retain their own terms.
+[MIT license](LICENSE) and [third-party notices](THIRD_PARTY.md). External datasets retain their own terms.

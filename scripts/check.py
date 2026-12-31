@@ -1,0 +1,81 @@
+"""Run local checks without external logs, model calls or optional npm tools."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+
+
+def run(*args, **kw):
+    subprocess.run(args, check=True, **kw)
+
+
+def require(value, message):
+    if not value:
+        raise SystemExit(message)
+
+
+def docs():
+    for doc in [*ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
+        text = doc.read_text(encoding="utf8")
+        require(text.count("```") % 2 == 0, f"incomplete code block in {doc.name}")
+        for link in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" not in link:
+                target = doc.parent / link.split("#")[0]
+                require(target.exists(), f"missing {link} in {doc.name}")
+    run(sys.executable, "benchmarks/report.py", "--check")
+
+
+def smoke(exe, folder):
+    env = dict(os.environ, TLOG_STATE_DIR=folder)
+
+    def cli(*args, data=b""):
+        return subprocess.check_output([exe, *args], input=data, env=env, timeout=30)
+
+    for s in ("--session", "--strategy", "--tokenizer", "--new", "verify"):
+        require(s.encode() in cli("--help"), f"help missing {s}")
+    sample = cli("examples/repeated.log").decode()
+    require(sample in Path("README.md").read_text(encoding="utf8"), "README view drift")
+    require(json.loads(cli("stats", "examples/events.jsonl"))["version"] == 1, "stats schema")
+    b = bytes(range(256)) * 513 + b"\x00\r\n\xff"
+    arc = cli("pack", data=b)
+    cli("verify", data=arc)
+    require(cli("unpack", data=arc) == b, "round trip")
+    log = Path(folder) / "新しい.log"
+    lines = Path("examples/retry.log").read_bytes().splitlines(keepends=True)
+    chunks = [b"".join(lines[:3]), b"", b"", lines[3] + lines[4][:9], lines[4][9:]]
+    for chunk, count in zip(chunks, [3, 0, 0, 1, 1]):
+        with log.open("ab") as f:
+            f.write(chunk)
+        result = cli(log, "--session", "test", "--new")
+        require(len(result.splitlines()) == count + bool(count), "incorrect delta")
+    state = json.loads(cli("--session", "test", "--status"))
+    retrieved = cli("show", log, "--lines", "5", "--session", "test", "--generation", state["generation"])
+    require(retrieved == lines[-1], "wrong evidence")
+    ok = b"INFO worker is healthy\n"
+    rare = b"ERROR id=7 database timeout\n"
+    stress = ok * 499999 + rare + ok * 500000
+    evidence = cli(data=stress)
+    require(evidence.count(rare) == 1 and cli("show", "--lines", "500000", data=stress) == rare,
+            "rare event missing or out of position")
+    run(sys.executable, "evaluation/tasks.py", exe)
+    run(sys.executable, "benchmarks/stream.py", exe, "--count", "2", "--output",
+        Path(folder) / "smoke.json")
+
+
+if __name__ == "__main__":
+    docs()
+    require(not subprocess.check_output(["gofmt", "-l", "."]).strip(), "run gofmt")
+    run("go", "mod", "verify")
+    run("go", "vet", "./...")
+    run("go", "test", "-count=1", "./...")
+    with tempfile.TemporaryDirectory() as folder:
+        exe = Path(folder) / "tlog.exe"
+        run("go", "build", "-trimpath", "-o", exe, "./cmd/tlog")
+        smoke(exe, folder)
+    print("Documentation, tests, CLI and incremental smoke checks passed.")

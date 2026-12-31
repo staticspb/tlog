@@ -10,3 +10,7 @@ __pycache__/
 /.cache/
 /.tlog/
 /datasets/
+/benchmarks/node_modules/
+/demo-state/
+/demo.log
+/restored.log

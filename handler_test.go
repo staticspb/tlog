@@ -85,3 +85,22 @@ func TestWriteErrors(t *testing.T) {
 		t.Fatal("unsupported value")
 	}
 }
+
+func TestScalarPath(t *testing.T) {
+	for _, msg := range []string{"a", "embedded \"quote\"", "<unsafe>", "日本語", strings.Repeat("x", 220)} {
+		var b bytes.Buffer
+		h := NewHandler(&b)
+		entry := slog.NewRecord(time.Date(2026, 1, 2, 3, 4, 5, 6789, time.UTC), slog.LevelInfo, msg, 0)
+		entry.AddAttrs(slog.Int("negative", -42), slog.Bool("flag", true), slog.String("id", "001"))
+		if e := h.Handle(t.Context(), entry); e != nil {
+			t.Fatal(e)
+		}
+		if e := h.Close(); e != nil {
+			t.Fatal(e)
+		}
+		var decoded map[string]any
+		if e := json.Unmarshal(b.Bytes(), &decoded); e != nil || decoded["msg"] != msg || decoded["id"] != "001" || decoded["flag"] != true || decoded["negative"] != float64(-42) {
+			t.Fatalf("scalar event changed: %s", b.String())
+		}
+	}
+}

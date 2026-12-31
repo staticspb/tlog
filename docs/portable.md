@@ -1,0 +1,26 @@
+# TLOG portable preview
+
+Extract the ZIP into a new directory and open a terminal there. No installer, account, network or Go runtime is required. Use `.\tlog.exe` in Windows PowerShell or CMD. Use `./tlog` in Bash on Linux or macOS.
+
+```powershell
+.\tlog.exe --help
+.\tlog.exe examples\repeated.log
+.\tlog.exe stats examples\events.jsonl --json
+.\tlog.exe show examples\retry.log --lines 3-5
+```
+
+To see incremental behavior, copy the retry example to a new scratch file. These PowerShell commands keep the cursor in the extracted folder for this demonstration.
+
+```powershell
+$env:TLOG_STATE_DIR = Join-Path $PWD "demo-state"
+Copy-Item examples\retry.log demo.log
+.\tlog.exe demo.log --session demo --new
+.\tlog.exe demo.log --session demo --new --json
+Add-Content -Path demo.log -Value "gateway req=C status=503" -Encoding ASCII
+.\tlog.exe demo.log --session demo --new
+.\tlog.exe --session demo --reset
+```
+
+The middle poll emits zero new records. The next poll shows one event at line 6. Use a new session after rotating a file. For binary inputs use `pack` and `unpack` with new destination paths. The view is for inspection. It does not anonymize logs. Treat log text and raw show output as untrusted.
+
+Read docs/spec.md for guarantees and docs/benchmarks.md for trade-offs. The main README also covers the source distribution. Source-only links, benchmark scripts and contributor tools require the full repository.

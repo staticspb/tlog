@@ -16,7 +16,9 @@ Use `go test -run 'TestResume|TestContinuity|TestSuffixCost' .` for focused curs
 
 handler.go and flat.go feed ordered slog attributes into renderRecords in view.go. Verify with `go run ./examples/direct` and `go test -run 'TestHandler|TestDirect|TestWriteErrors' .`. Keep Flush and Close errors observable.
 
-Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See docs/benchmarks.md for pinned sources, held-out splits and performance budgets. Validate generated tables with `python benchmarks/report.py --check`. Only regenerate them from reviewed full measurements. Do not tune against previously held-out scores. Next, add end-to-end diagnosis checks and validate packaging.
+Use `go test -run "^$" -bench . -benchmem .` for engine microbenchmarks. See docs/benchmarks.md for pinned sources, held-out splits and performance budgets. Validate generated tables with `python benchmarks/report.py --check`. Only regenerate them from reviewed full measurements. Do not tune against previously held-out scores.
+
+Run `python scripts/check.py` as the local and CI entry point with Python 3.10+ and Go 1.26+. It runs formatting, dependency verification, vet, tests, build, help, synthetic CLI checks and documentation checks. `python scripts/package.py windows/amd64` prepares an unsigned ZIP and checksum under dist. The other targets are linux and darwin with amd64 or arm64, plus windows/arm64. Do not mark a target as tested based on cross-compilation. See ROADMAP.md for open validation. Model adapters in evaluation are optional and never enabled in normal checks.
 
 ## Reproduce the current check
 
