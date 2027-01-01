@@ -5,6 +5,7 @@ These rules apply across the project. Read this file, README.md and any more spe
 ## Start here
 
 - Keep README.md focused on the agent workflow. Lead with measured large-log results generated from reviewed data. Verify the small docs/cli.md example against examples/quickstart/repeated.log with the default view, stats --json (o200k_base) and show --lines 9-10.
+- Keep the opening retry example consistent with examples/quickstart/retry.log. Verify that B succeeds before A recovers on line 5. Compare summaries and ordered views on the same fixture with the output mode, version, tokenizer and evidence check identified. Keep per-collection savings distinct from the weighted total.
 - Put CLI procedures in docs/cli.md and Go usage in docs/logging.md. Check both guides in the portable ZIP after changing navigation or packaging. Maintain the README measurement block through benchmarks/report.py.
 - examples/README.md indexes the quickstart, diagnostic lab and Go examples. Keep the public Go package at the module root and the CLI in cmd/tlog.
 - benchmarks/README.md maps each question to its workload and baseline. Run tools from the repository root. Put reviewed measurements in benchmarks/data, dependencies for external comparisons in benchmarks/baselines and scratch outputs under .cache. Keep benchmark code, model evaluation and corpus acquisition separate from the product.

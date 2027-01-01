@@ -4,6 +4,17 @@ The dev.5 replay matched dev.4 on all 50 token-selected inputs with both encodin
 
 2026-12-31 · Windows x64 · Core i5-13600KF · Go 1.27.0 · Python 3.14.8 · tiktoken 0.14.0 · Node 26.10.0. The CLI was built with `-trimpath -buildvcs=false -ldflags "-s -w"`. These are local observations, not service-level commitments.
 
+## What survives compression?
+
+For a question like “Which requests timed out?”, check the evidence a representation retains. On the same 1,000 synthetic HTTP events, the original JSONL used 63,524 `o200k_base` tokens.
+
+| Output | Tokens | What the check established |
+|---|---:|---|
+| TLOG dev.3, token-selected view | 40,639 | The checker recovered all ordered event values and found all ten `504` responses at their original positions. |
+| LogPare 0.1.0, default summary | 1,468 | The summary contained no literal `504`. This test did not inspect other formats or follow-up retrieval. |
+
+A summary is useful for counting recurring patterns. To verify the sequence of individual requests, retain the ordered events and the source file. This comparison measures one fixture and two specific outputs. It cannot establish model accuracy or rank algorithms across datasets. See the [full comparison](#synthetic-http-views-by-information-contract) and [method](#what-was-measured).
+
 ## Findings
 
 On the 50-input regression suite, dev.3 improves both AWS representations over 26bb0c6. The o200k_base change is concentrated in those two overlapping inputs. Two inputs still grew relative to raw text on o200k_base, and eleven grew on cl100k_base. The [mixed-format replay](field.md) covers three additional public families, four-poll sessions and 16 offline examples.

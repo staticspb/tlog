@@ -75,6 +75,11 @@ def smoke(exe, folder):
     require(cli("unpack", data=arc) == b, "round trip")
     log = Path(folder) / "新しい.log"
     lines = Path("examples/quickstart/retry.log").read_bytes().splitlines(keepends=True)
+    expected = [(b"A", b"504"), (b"B", b"200"), (b"A", b"504"), (b"B", b"200"), (b"A", b"200")]
+    require([re.findall(rb"req=(\w+) .*status=(\d+)", line) for line in lines] == [[pair] for pair in expected],
+            "README retry sequence drift")
+    require(cli("show", "examples/quickstart/retry.log", "--lines", "1-5") == b"".join(lines),
+            "README retry source lookup")
     chunks = [b"".join(lines[:3]), b"", b"", lines[3] + lines[4][:9], lines[4][9:]]
     for chunk, count in zip(chunks, [3, 0, 0, 1, 1]):
         with log.open("ab") as f:

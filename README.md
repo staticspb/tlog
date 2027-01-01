@@ -6,12 +6,14 @@
   </picture>
 </h1>
 
-**Spend fewer tokens on repetitive logs.**
+**Cut log token costs. Keep the sequence of events.**
 
-TLOG compresses logs into readable text for AI agents. The local CLI and Go library keep events in order, let agents verify original lines and send only new events as logs grow.
+TLOG is a local CLI and Go library for AI agents investigating incidents. It shares repeated text and JSON keys across events while preserving source order. An agent can verify any line with `show` and pick up new entries with `--session incident --new`.
+
+**Did the failed request recover, or did a different request succeed?** In the [retry example](examples/quickstart/retry.log), the first `200` belongs to B. Request A returns `504` twice before succeeding on line 5.
 
 <!-- measurements -->
-On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illustrative USD 2 per million input tokens, that takes the estimated bill from **\$6,757.44** to **\$3,482.19** for a saving of **\$3,275.25**.
+On **10.47 GB of public logs**, TLOG used **48.47% fewer input tokens** overall with `o200k_base`. At an illustrative USD 2 per million input tokens, that takes the estimated bill from **\$6,757.44** to **\$3,482.19** for a saving of **\$3,275.25**.
 
 ## Input cost by log volume
 
@@ -21,7 +23,7 @@ On **10.47 GB of public logs**, TLOG cut input tokens by **48.47%**. At an illus
   <img src="benchmarks/charts/cost-light.svg" width="1040" alt="Estimated savings by log volume for Elasticsearch, Sock Shop and Android">
 </picture>
 
-The chart compares the first 600 MB of each collection. The full benchmark above counts all 5,853 chunks with `o200k_base`. Elasticsearch accounts for most of the savings. 23 chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)
+The chart covers the first 600 MB of each collection. Full-collection savings vary by workload (Elasticsearch 56.67%, Android 15.06%, Sock Shop 25.87%). The overall rate weights each collection by its original token count. Elasticsearch dominates the total. Of 5,853 chunks, 23 grew. [Counts and cost assumptions](benchmarks/guides/scale.md#estimate-input-costs)
 
 ## Processing speed
 
@@ -48,11 +50,15 @@ go build -o tlog.exe ./cmd/tlog
 
 The first TLOG command writes a compact view to a new file. Give the agent [complete blocks with their definitions](docs/cli.md#keep-context-across-agent-calls) so it can interpret each row. The second retrieves eleven original lines around the millionth record. Replace that range with the one you need.
 
-The first build may download dependencies. TLOG runs offline. Keep the original log for verification. The view can change formatting and does not redact secrets.
+The first build may download dependencies. TLOG runs offline. Keep the original log for verification. A view preserves file order, even when timestamps arrive out of order. It can change formatting and does not redact secrets.
 
 [Try a bundled example](docs/cli.md#quick-example) · [Reproduce the large-log benchmark](benchmarks/guides/scale.md#reproduce-from-source)
 
 ## Where TLOG fits
+
+Use TLOG when the agent needs to follow a request across retries or check what happened just before an error. A template count can be much smaller when you only need frequencies. For automatic command interception, use a CLI proxy. TLOG runs when you invoke it or wire it into your application.
+
+[Compare an ordered view with a template summary](benchmarks/guides/cli.md#what-survives-compression) on the same 1,000 HTTP events.
 
 | If you want to… | Start here |
 |---|---|

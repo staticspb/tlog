@@ -135,17 +135,19 @@ if __name__ == "__main__":
     cost_fig = picture("cost", "Estimated savings by log volume for Elasticsearch, Sock Shop and Android")
     speed_fig = picture("speed", f"{es['lines']:,} Elasticsearch lines in {seconds:.2f} seconds "
                         f"at {es['source_bytes']/charts.MIB/seconds:.1f} MiB/s median")
+    by_collection = ", ".join(
+        f"{r['name']} {charts.savings(*charts.token_totals([r])[:2])}" for r in rows)
     overview = (
-        f"On **{size/1e9:.2f} GB of public logs**, TLOG cut input tokens by **{charts.savings(a,b)}**. "
+        f"On **{size/1e9:.2f} GB of public logs**, TLOG used **{charts.savings(a,b)} fewer input tokens** overall with `o200k_base`. "
         f"At an illustrative USD {charts.EXAMPLE_USD} per million input tokens, that takes the estimated bill "
         f"from **\\{charts.input_cost(a)}** to **\\{charts.input_cost(b)}** "
         f"for a saving of **\\{charts.input_cost(a-b)}**.\n\n"
         "## Input cost by log volume\n\n"
         f"{cost_fig}\n\n"
-        f"The chart compares the first 600 MB of each collection. "
-        f"The full benchmark above counts all {sum(r['requests'] for r in rows):,} chunks "
-        f"with `o200k_base`. Elasticsearch accounts for most of the savings. "
-        f"{n} chunks grew. [Cost assumptions and exact counts](benchmarks/guides/scale.md#estimate-input-costs)\n\n"
+        f"The chart covers the first 600 MB of each collection. Full-collection savings vary by workload "
+        f"({by_collection}). The overall rate weights each collection by its original token count. "
+        f"Elasticsearch dominates the total. Of {sum(r['requests'] for r in rows):,} chunks, {n} grew. "
+        "[Counts and cost assumptions](benchmarks/guides/scale.md#estimate-input-costs)\n\n"
         "## Processing speed\n\n"
         f"{speed_fig}\n\n"
         "Timing includes gzip decompression, TLOG processing and hashing. "
